@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Sign in mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body>
+<div class="auth">
+  <aside class="auth__aside">
+    <a href="index.html"><img data-logo="lockup" src="assets/logo-dark.svg" alt="Snag" style="width:262px"></a>
+    <div>
+      <p class="auth__quote">Every bug has a story. <em>Snag captures it</em> before it goes cold.</p>
+      <div class="row row--wrap" style="gap:26px;margin-top:34px">
+        <div><div class="stat__value" style="font-size:23px;color:#EAF2FA">1.4M</div><div class="t-xs" style="color:#7E93AC">bugs triaged</div></div>
+        <div><div class="stat__value" style="font-size:23px;color:#EAF2FA">31s</div><div class="t-xs" style="color:#7E93AC">median time to file</div></div>
+        <div><div class="stat__value" style="font-size:23px;color:#EAF2FA">9,200</div><div class="t-xs" style="color:#7E93AC">engineering teams</div></div>
+      </div>
+    </div>
+    <div class="row" style="gap:10px;color:#7E93AC;font-size:12px">
+      <i data-i="shield" style="font-size:15px;color:#22F0E0"></i>
+      <span>SOC 2 Type II · GDPR · SAML SSO · EU &amp; US data residency</span>
+    </div>
+  </aside>
+
+  <main class="auth__main">
+    <div class="auth__card">
+      <div class="row row--between mb24">
+        <img data-logo="word" src="assets/wordmark-dark.svg" alt="Snag" style="width:104px">
+        <button class="btn btn--ghost btn--icon btn--sm" onclick="snagToggleTheme()" aria-label="Toggle theme"><span data-theme-icon></span></button>
+      </div>
+
+      <div class="eyebrow">Welcome back</div>
+      <h1 style="font-size:27px">Sign in to Snag</h1>
+      <p class="t-sm t-dim mt4 mb20">Continue to the <strong class="t-ink">Northwind Robotics</strong> workspace.</p>
+
+      <div class="col" style="gap:8px">
+        <button class="btn btn--lg btn--block"><i data-i="github" style="font-size:16px"></i> Continue with GitHub</button>
+        <div class="grid g2" style="gap:8px">
+          <button class="btn btn--lg"><i data-i="branch" style="font-size:16px"></i> GitLab</button>
+          <button class="btn btn--lg"><i data-i="globe" style="font-size:16px"></i> Google</button>
+        </div>
+      </div>
+
+      <div class="divider">or with email</div>
+
+      <div class="field">
+        <label class="label" for="em">Work email</label>
+        <div class="input-icon"><i data-i="mail"></i><input class="input" id="em" type="email" value="rae@northwind.dev" placeholder="you@company.com"></div>
+      </div>
+
+      <div class="field">
+        <div class="row row--between mb8">
+          <label class="label mb0" for="pw">Password</label>
+          <a href="forgot-password.html" class="t-xs t-accent t-bold">Forgot?</a>
+        </div>
+        <div class="input-icon"><i data-i="lock"></i><input class="input" id="pw" type="password" value="••••••••••••" style="padding-right:40px"></div>
+      </div>
+
+      <div class="callout callout--danger mb16" style="font-size:12.5px">
+        <i data-i="alert"></i><div><strong>Incorrect password.</strong> 3 attempts remaining before this account is locked for 15 minutes.</div>
+      </div>
+
+      <label class="check mb20"><input type="checkbox" checked><span>Keep me signed in for 30 days</span></label>
+
+      <button class="btn btn--lg btn--primary btn--block" onclick="location.href='dashboard.html'">Sign in <i data-i="chevron-right" style="font-size:15px"></i></button>
+
+      <button class="btn btn--lg btn--block mt8" style="border-style:dashed"><i data-i="key" style="font-size:15px"></i> Use a passkey instead</button>
+
+      <div class="panel mt20" style="padding:11px 13px">
+        <div class="row" style="gap:9px">
+          <i data-i="building" style="font-size:15px;color:var(--accent)"></i>
+          <div class="flex1"><div class="t-sm t-bold">Enterprise SSO</div><div class="t-xs t-dim">Sign in with your identity provider</div></div>
+          <button class="btn btn--sm">SAML</button>
+        </div>
+      </div>
+
+      <p class="t-sm t-dim t-center mt24">New to Snag? <a href="register.html" class="t-accent t-bold">Create an account</a></p>
+      <p class="t-xs t-dim2 t-center mt16">By continuing you agree to the Terms of Service and Privacy Policy.</p>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

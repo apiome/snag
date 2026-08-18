@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triage queue · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Triage queue mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="triage">
+<main class="main">
+<div class="container container--wide">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Triage cockpit</div>
+      <h1>Triage queue <span class="pill pill--triage pill--lg num">31 waiting</span></h1>
+      <p>One issue at a time, keyboard only. Median triage time this week: <strong class="t-ink">42 seconds</strong>.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="segmented"><button class="on">Oldest</button><button>Most affected</button><button>AI confidence</button></div>
+      <button class="btn btn--sm"><i data-i="zap"></i> Auto-triage 14 matches</button>
+      <button class="btn btn--primary btn--sm"><i data-i="play"></i> Start session</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Untriaged</div><div class="stat__value">31</div><div class="stat__delta down">+6 today</div></div>
+    <div class="stat"><div class="stat__label">Oldest in queue</div><div class="stat__value">3<span style="font-size:15px;color:var(--ink-3)">d</span></div><div class="stat__delta down">Target &lt; 1d</div></div>
+    <div class="stat"><div class="stat__label">Auto-triaged</div><div class="stat__value">68<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta up">+11pt</div></div>
+    <div class="stat"><div class="stat__label">Duplicate rate</div><div class="stat__value">22<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta flat">Steady</div></div>
+  </div>
+
+  <div class="split split--l">
+    <!-- queue rail -->
+    <div class="card sticky-top">
+      <div class="card__head"><h3>Queue</h3><span class="pill num">31</span></div>
+      <div class="card__body card__body--tight" style="max-height:600px;overflow-y:auto">
+        <div class="panel mb6" style="border-color:var(--accent);background:var(--info-bg)">
+          <div class="row row--between"><span class="mono t-xs t-accent">ATL-4498</span><span class="t-xs t-dim2">3d</span></div>
+          <div class="t-sm mt4">Export CSV truncates at 10k rows</div></div>
+        <div class="panel mb6"><div class="row row--between"><span class="mono t-xs t-dim2">ATL-4497</span><span class="t-xs t-dim2">2d</span></div>
+          <div class="t-sm mt4 truncate">Timezone offset wrong in digest email</div></div>
+        <div class="panel mb6"><div class="row row--between"><span class="mono t-xs t-dim2">ATL-4496</span><span class="t-xs t-dim2">2d</span></div>
+          <div class="t-sm mt4 truncate">Avatar upload fails above 2 MB</div></div>
+        <div class="panel mb6"><div class="row row--between"><span class="mono t-xs t-dim2">ATL-4495</span><span class="t-xs t-dim2">1d</span></div>
+          <div class="t-sm mt4 truncate">Board drag drops card into wrong column</div></div>
+        <div class="panel mb6"><div class="row row--between"><span class="mono t-xs t-dim2">ATL-4494</span><span class="t-xs t-dim2">1d</span></div>
+          <div class="t-sm mt4 truncate">Webhook signature mismatch on replay</div></div>
+        <div class="panel"><div class="row row--between"><span class="mono t-xs t-dim2">ATL-4493</span><span class="t-xs t-dim2">22h</span></div>
+          <div class="t-sm mt4 truncate">Filter chips overflow on 13" screens</div></div>
+      </div>
+      <div class="card__foot"><span class="t-xs">25 more below</span></div>
+    </div>
+
+    <!-- focus pane -->
+    <div class="stack-lg">
+      <div class="card card--glow">
+        <div class="card__head">
+          <span class="mono t-sm t-accent">ATL-4498</span>
+          <h3 class="flex1">Export CSV truncates at 10,000 rows without warning</h3>
+          <span class="pill pill--triage">Untriaged</span>
+          <span class="t-xs t-dim2">3 days in queue</span>
+        </div>
+        <div class="card__body">
+          <div class="row mb12" style="gap:8px"><span class="avatar avatar--sm v6">JK</span>
+            <span class="t-sm t-dim">Reported by <strong class="t-ink">Jun Kim</strong> · via public portal · 3 days ago</span></div>
+          <p class="t-md t-dim" style="line-height:1.7">Exporting a filtered issue list with more than 10k results silently produces a file with exactly 10,000 rows. No warning, no pagination hint. Finance reconciled against a truncated file for two months before anyone noticed.</p>
+          <div class="grid g2 mt16" style="gap:10px">
+            <div class="panel"><div class="t-xs t-dim2 mb4">EXPECTED</div><div class="t-sm">Full export, or an explicit warning plus a background job for large sets.</div></div>
+            <div class="panel"><div class="t-xs t-dim2 mb4">ACTUAL</div><div class="t-sm">Silent truncation at exactly 10,000 rows.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--grad">
+        <div class="card__head"><i data-i="sparkle" style="font-size:15px;color:var(--accent)"></i><h3>AI triage suggestion</h3><span class="pill pill--brand">91% confidence</span></div>
+        <div class="card__body">
+          <div class="grid g4" style="gap:10px">
+            <div class="panel"><div class="t-xs t-dim2 mb4">COMPONENT</div><div class="t-sm t-bold">Reporting &amp; export</div></div>
+            <div class="panel"><div class="t-xs t-dim2 mb4">SEVERITY</div><div class="t-sm t-bold t-warn">S2 · Major</div></div>
+            <div class="panel"><div class="t-xs t-dim2 mb4">PRIORITY</div><div class="t-sm t-bold">High</div></div>
+            <div class="panel"><div class="t-xs t-dim2 mb4">OWNER</div><div class="t-sm t-bold">Milo Tan</div></div>
+          </div>
+          <div class="row row--wrap mt12" style="gap:5px">
+            <span class="t-xs t-dim2">Labels:</span>
+            <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>data-integrity</span>
+            <span class="label-chip" style="color:#2FB6EE;border-color:rgba(47,182,238,.4);background:rgba(47,182,238,.12)"><span class="dot"></span>export</span>
+            <span class="label-chip" style="color:#F472B6;border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.12)"><span class="dot"></span>silent-failure</span>
+          </div>
+          <div class="callout callout--info mt12" style="font-size:12.5px"><i data-i="book"></i>
+            <div><strong>Rationale:</strong> matches 6 historical issues in <em>Reporting &amp; export</em> with silent data truncation; those averaged S2 and were owned by Milo. No open duplicates found.</div></div>
+          <div class="row mt12" style="gap:8px">
+            <button class="btn btn--primary"><i data-i="check"></i> Accept all <kbd style="border:0;background:rgba(0,0,0,.15)">⏎</kbd></button>
+            <button class="btn"><i data-i="edit"></i> Edit before accepting</button>
+            <button class="btn btn--ghost">Reject</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Manual triage</h3><span class="sub">· every control has a shortcut</span></div>
+        <div class="card__body">
+          <div class="grid g3" style="gap:14px">
+            <div class="field mb0"><label class="label">Component <kbd>C</kbd></label><select class="select"><option>Reporting &amp; export</option><option>Checkout</option><option>Dashboard</option></select></div>
+            <div class="field mb0"><label class="label">Priority <kbd>P</kbd></label>
+              <div class="segmented" style="width:100%"><button style="flex:1">Low</button><button style="flex:1">Med</button><button class="on" style="flex:1">High</button><button style="flex:1">Urgent</button></div></div>
+            <div class="field mb0"><label class="label">Assignee <kbd>A</kbd></label><select class="select"><option>Milo Tan</option><option>Rae Okonjo</option><option>Unassigned</option></select></div>
+          </div>
+          <div class="row row--wrap mt16" style="gap:8px">
+            <button class="btn btn--primary"><i data-i="check"></i> Accept &amp; next <kbd style="border:0;background:rgba(0,0,0,.15)">⏎</kbd></button>
+            <button class="btn"><i data-i="merge"></i> Mark duplicate <kbd>D</kbd></button>
+            <button class="btn"><i data-i="comment"></i> Need more info <kbd>N</kbd></button>
+            <button class="btn"><i data-i="clock"></i> Snooze 7d <kbd>S</kbd></button>
+            <button class="btn"><i data-i="archive"></i> Backlog <kbd>B</kbd></button>
+            <button class="btn btn--danger"><i data-i="x"></i> Won't fix <kbd>W</kbd></button>
+            <span class="flex1"></span>
+            <button class="btn btn--ghost">Skip <kbd>→</kbd></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

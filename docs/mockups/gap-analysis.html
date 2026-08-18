@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gap analysis · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Gap analysis mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="gap-analysis">
+<main class="main">
+<div class="container container--wide">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Competitive scope</div>
+      <h1>Gap analysis</h1>
+      <p>Parity target is GitHub Issues. Everything beyond that column is where Snag either matches the heavyweights or does something none of them do. Use this as the backlog seed, not as marketing.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="download"></i> Export matrix</button>
+      <button class="btn btn--sm btn--primary"><i data-i="plus"></i> File a gap</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">GitHub Issues parity</div><div class="stat__value">100<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta up">Baseline met in mockups</div></div>
+    <div class="stat"><div class="stat__label">Jira parity</div><div class="stat__value">78<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta flat">Deliberate omissions</div></div>
+    <div class="stat"><div class="stat__label">Linear parity</div><div class="stat__value">91<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta up">Cycles, palette, speed</div></div>
+    <div class="stat"><div class="stat__label">Snag-only capabilities</div><div class="stat__value t-grad">11</div><div class="stat__delta up">The wedge</div></div>
+  </div>
+
+  <div class="callout callout--info mb20">
+    <i data-i="target"></i>
+    <div><strong>How to read this.</strong> <span class="t-ok">●</span> full support · <span class="t-warn">◐</span> partial or awkward · <span class="t-dim2">○</span> absent · <span class="t-accent">★</span> best-in-class. Snag's design goal is GitHub's simplicity with Jira's depth available only when a team asks for it — every advanced feature is off by default.</div>
+  </div>
+
+  <div class="card mb20">
+    <div class="card__head"><h3>Feature matrix</h3><span class="sub">· 46 capabilities across 7 groups</span></div>
+    <div style="overflow-x:auto">
+    <table class="table" style="min-width:1000px">
+      <thead><tr>
+        <th style="min-width:280px">Capability</th>
+        <th class="t-center">GitHub Issues</th><th class="t-center">GitLab</th><th class="t-center">Jira</th><th class="t-center">Linear</th>
+        <th class="t-center" style="background:var(--info-bg)">Snag</th>
+        <th style="min-width:260px">Note</th>
+      </tr></thead>
+      <tbody>
+        <tr><td colspan="7" style="background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-4)">CORE ISSUE TRACKING</td></tr>
+        <tr><td>Issues, comments, markdown, reactions</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Table stakes; Snag adds slash commands and issue autolinking</td></tr>
+        <tr><td>Labels, assignees, milestones</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Plus components with default owners</td></tr>
+        <tr><td>Custom fields</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-accent">★</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Typed fields that are filterable in SnagQL, capped at 20 per project on purpose</td></tr>
+        <tr><td>Configurable workflow states</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">With a transition matrix, but no BPMN-grade scripting</td></tr>
+        <tr><td>Issue relations (blocks, duplicates, causes)</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">GitHub only has loose references</td></tr>
+        <tr><td>Sub-issues / task hierarchy</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Initiative → epic → issue, three levels, no deeper</td></tr>
+        <tr><td>Bulk edit &amp; multi-select</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-accent">★</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Keyboard-driven with an undo window</td></tr>
+        <tr><td>Saved views &amp; shared filters</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-accent">★</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Personal and team scoped</td></tr>
+        <tr><td>Query language</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-accent">★ JQL</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">● SnagQL</td><td class="t-xs t-dim">Boolean, typed, identical in the UI and the API</td></tr>
+        <tr><td>Issue templates</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Templates drive which fields are required</td></tr>
+
+        <tr><td colspan="7" style="background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-4)">PLANNING</td></tr>
+        <tr><td>Kanban board with WIP limits</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-accent">★</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">GitHub Projects has boards but no enforced limits</td></tr>
+        <tr><td>Sprints / cycles with burndown</td><td class="t-center t-dim2">○</td><td class="t-center t-ok">●</td><td class="t-center t-accent">★</td><td class="t-center t-accent">★</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Scope-change log is surfaced, not buried</td></tr>
+        <tr><td>Roadmap / timeline</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Progress computed from closed points, never hand-typed</td></tr>
+        <tr><td>Capacity &amp; estimates</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Points only; no time tracking (deliberate)</td></tr>
+        <tr><td>Dependency visualisation</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Cross-initiative arrows with slip projection</td></tr>
+
+        <tr><td colspan="7" style="background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-4)">BUG-SPECIFIC — SNAG'S WEDGE</td></tr>
+        <tr><td>In-app reporter widget</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Screenshot annotation, console + network + replay, one SDK call</td></tr>
+        <tr><td>Automatic environment capture</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-dim2">○</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Browser, OS, viewport, release, flags, trace ID as structured fields</td></tr>
+        <tr><td>Session replay attached to the issue</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Rolling 60 s DOM recording, PII-redacted</td></tr>
+        <tr><td>Severity separate from priority</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-dim2">○</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Impact vs scheduling; priority is derived and overridable</td></tr>
+        <tr><td>Reproducibility &amp; affected-user fields</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-dim2">○</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">First-class, filterable, feeds priority suggestion</td></tr>
+        <tr><td>ML duplicate detection at file time</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Stack-frame + text similarity before the form is submitted</td></tr>
+        <tr><td>Dedicated triage cockpit</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">One issue at a time, AI suggestion, keyboard-only, 42 s median</td></tr>
+        <tr><td>Crash-feed ingestion (Sentry, Crashlytics)</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Threshold-based issue creation with grouping and auto-severity</td></tr>
+        <tr><td>Regression tracking against releases</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-dim2">○</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Every version knows what it broke and what it fixed</td></tr>
+        <tr><td>Release gate driven by bug data</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Blocks promotion on new S1s or a crash-rate ceiling</td></tr>
+        <tr><td>SLA policy with pause and escalation</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-accent">★</td><td class="t-center t-dim2">○</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Jira needs Service Management; Snag ships it in the core</td></tr>
+
+        <tr><td colspan="7" style="background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-4)">DEVELOPER WORKFLOW</td></tr>
+        <tr><td>Commit &amp; PR linking, close-on-merge</td><td class="t-center t-accent">★</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">GitHub is native; Snag matches across GitHub, GitLab, Bitbucket</td></tr>
+        <tr><td>Branch creation from an issue</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Names the branch from the issue key and slug</td></tr>
+        <tr><td>CI status on the issue</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Failing test names and artifacts attached automatically</td></tr>
+        <tr><td>Public REST + GraphQL API</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-accent">★</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Dated versions, 24-month support window</td></tr>
+        <tr><td>Webhooks with replay</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Signed, 24 h backoff, one-click replay from the delivery log</td></tr>
+        <tr><td>CLI</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim"><code class="inline">snag issue create</code>, pipe-friendly JSON output</td></tr>
+        <tr><td>Command palette</td><td class="t-center t-warn">◐</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-accent">★</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">⌘K to any page or action in two keystrokes</td></tr>
+
+        <tr><td colspan="7" style="background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-4)">AUTOMATION &amp; INSIGHT</td></tr>
+        <tr><td>No-code automation rules</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">With dry-run, safety limits and self-pausing</td></tr>
+        <tr><td>Built-in analytics</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">MTTR, escape rate, defect density, reopen rate — bug metrics, not story metrics</td></tr>
+        <tr><td>Cumulative flow &amp; ageing</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Click through any chart point to the issue list</td></tr>
+        <tr><td>AI triage &amp; summarisation</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-warn">◐</td><td class="t-center t-accent" style="background:var(--info-bg)">★</td><td class="t-xs t-dim">Suggestions are always previewed and attributed, never silent</td></tr>
+
+        <tr><td colspan="7" style="background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-4)">GOVERNANCE</td></tr>
+        <tr><td>SAML SSO &amp; SCIM</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Included on Team, not gated to Enterprise</td></tr>
+        <tr><td>Granular role matrix</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-accent">★</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Six roles plus custom; additive, project-scoped</td></tr>
+        <tr><td>Audit log</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">24 months, SIEM-streamable</td></tr>
+        <tr><td>Data residency &amp; CMEK</td><td class="t-center t-dim2">○</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-dim2">○</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">EU / US / AU with customer-managed keys</td></tr>
+        <tr><td>Security-restricted issues</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-warn">◐</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Label-triggered visibility restriction on create</td></tr>
+        <tr><td>Public issue portal</td><td class="t-center t-accent">★</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-dim2">○</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Voting, deduplication and a moderated intake queue</td></tr>
+        <tr><td>Import from GitHub / Jira / Linear</td><td class="t-center t-warn">◐</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok" style="background:var(--info-bg)">●</td><td class="t-xs t-dim">Preserves numbers, comments, attachments and close dates</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="card__head"><i data-i="x" style="font-size:15px;color:var(--danger)"></i><h3>Deliberately out of scope</h3></div>
+      <div class="card__body">
+        <p class="t-sm t-dim mb12">The brief says "not as complicated to use". These are the things competitors ship that Snag will not, and the reason why.</p>
+        <div class="col" style="gap:10px">
+          <div class="panel"><div class="t-sm t-bold mb4">Time tracking &amp; worklogs</div>
+            <div class="t-xs t-dim">Jira's biggest source of configuration debt and the field engineers most resent filling in. Estimates in points only.</div></div>
+          <div class="panel"><div class="t-sm t-bold mb4">Scripted workflow engine</div>
+            <div class="t-xs t-dim">A transition matrix covers 95% of real workflows. Groovy-grade scripting turns a tracker into a platform nobody can maintain.</div></div>
+          <div class="panel"><div class="t-sm t-bold mb4">Unlimited hierarchy depth</div>
+            <div class="t-xs t-dim">Three levels — initiative, epic, issue. Deeper trees are how portfolios become unreadable.</div></div>
+          <div class="panel"><div class="t-sm t-bold mb4">Wiki / docs / whiteboards</div>
+            <div class="t-xs t-dim">Adjacent products exist and integrate. Snag stays a bug tracker that is excellent, not a suite that is adequate.</div></div>
+          <div class="panel"><div class="t-sm t-bold mb4">Per-project pricing tiers</div>
+            <div class="t-xs t-dim">Every feature is on every plan. Seats and storage are the only meters.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><i data-i="target" style="font-size:15px;color:var(--accent)"></i><h3>Build order</h3>
+        <span class="sub">· what the mockups imply for sequencing</span></div>
+      <div class="card__body">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+            <div class="tl-item__text"><strong>Phase 1 — Parity core.</strong> Auth, projects, issues CRUD, labels, comments, search, board. NestJS + Postgres schema with the issue key generator and a full-text index.</div>
+            <div class="tl-item__time">Blocks everything else</div></div>
+          <div class="tl-item"><div class="tl-item__dot brand"><i data-i="camera"></i></div>
+            <div class="tl-item__text"><strong>Phase 2 — The wedge.</strong> Reporter SDK, environment capture, attachment pipeline, duplicate detection, triage cockpit. This is what makes Snag worth switching to.</div>
+            <div class="tl-item__time">Highest differentiation per unit of work</div></div>
+          <div class="tl-item"><div class="tl-item__dot brand"><i data-i="branch"></i></div>
+            <div class="tl-item__text"><strong>Phase 3 — Developer loop.</strong> GitHub/GitLab apps, PR linking, CI status, webhooks, REST + GraphQL, CLI.</div>
+            <div class="tl-item__time">Retention driver</div></div>
+          <div class="tl-item"><div class="tl-item__dot"><i data-i="chart"></i></div>
+            <div class="tl-item__text"><strong>Phase 4 — Planning &amp; insight.</strong> Cycles, roadmap, releases, gates, analytics, SLA engine.</div>
+            <div class="tl-item__time">Expands from team to org</div></div>
+          <div class="tl-item" style="padding-bottom:0"><div class="tl-item__dot"><i data-i="shield"></i></div>
+            <div class="tl-item__text"><strong>Phase 5 — Enterprise.</strong> SAML, SCIM, audit streaming, residency, CMEK, custom roles.</div>
+            <div class="tl-item__time">Unlocks larger contracts</div></div>
+        </div>
+        <div class="callout callout--warn mt16"><i data-i="alert"></i>
+          <div><strong>The riskiest assumption</strong> is that teams will install an SDK into their product. If phase 2 adoption stalls, Snag is a nicer-looking GitHub Issues — which is not a business. Validate the reporter widget before building phase 4.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

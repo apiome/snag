@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockups · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Mockups mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body>
+<header class="topbar" style="position:sticky">
+  <a class="topbar__brand" href="index.html" style="min-width:auto">
+    <img src="assets/mark.svg" alt="" width="30" height="30">
+    <span class="brand-word">SN<span class="a">A</span>G</span>
+  </a>
+  <span class="pill pill--outline hide-sm">Mockups v1</span>
+  <div class="topbar__spacer"></div>
+  <div class="topbar__actions">
+    <a class="btn btn--sm btn--ghost" href="design-system.html">Design system</a>
+    <a class="btn btn--sm btn--ghost" href="gap-analysis.html">Gap analysis</a>
+    <button class="btn btn--ghost btn--icon" onclick="snagToggleTheme()" aria-label="Toggle theme"><span data-theme-icon></span></button>
+    <a class="btn btn--sm btn--primary" href="dashboard.html">Enter the app <i data-i="chevron-right"></i></a>
+  </div>
+</header>
+
+<main class="main" style="grid-column:1;padding-top:44px">
+<div class="container">
+
+  <!-- HERO -->
+  <section class="card card--grad card--glow mb32" style="border-radius:var(--r-xl)">
+    <div style="padding:44px 40px;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(560px 340px at 88% 10%,rgba(59,124,246,.18),transparent 62%),
+                   radial-gradient(420px 300px at 8% 90%,rgba(34,240,224,.13),transparent 62%)"></div>
+      <div style="position:relative;display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:center" class="hero-grid">
+        <div>
+          <img data-logo="lockup" src="assets/logo-dark.svg" alt="Snag — bug reporting and issue tracking" style="width:100%;max-width:376px;margin-bottom:26px">
+          <h1 style="font-size:34px;line-height:1.2;max-width:22ch">Interactive mockups for <span class="t-grad">a bug tracker that actually catches bugs</span></h1>
+          <p class="t-md t-dim mt12" style="max-width:62ch;line-height:1.7">
+            Twenty-nine screens covering the whole product: sign-in through onboarding, filing and triaging a bug,
+            planning a cycle, gating a release, wiring integrations and administering a workspace.
+            Built on one stylesheet with full light and dark parity — click the sun to switch.
+          </p>
+          <div class="row row--wrap mt20" style="gap:9px">
+            <a class="btn btn--lg btn--primary" href="dashboard.html">Start at the dashboard <i data-i="chevron-right" style="font-size:15px"></i></a>
+            <a class="btn btn--lg" href="login.html"><i data-i="lock" style="font-size:15px"></i> Start at sign-in</a>
+            <a class="btn btn--lg" href="issue-detail.html"><i data-i="bug" style="font-size:15px"></i> See a bug report</a>
+          </div>
+          <div class="row row--wrap mt20" style="gap:20px">
+            <div><div class="t-lg t-bold" style="font-family:var(--font-display)">29</div><div class="t-xs t-dim2">screens</div></div>
+            <div><div class="t-lg t-bold" style="font-family:var(--font-display)">2</div><div class="t-xs t-dim2">themes, full parity</div></div>
+            <div><div class="t-lg t-bold" style="font-family:var(--font-display)">46</div><div class="t-xs t-dim2">capabilities mapped</div></div>
+            <div><div class="t-lg t-bold" style="font-family:var(--font-display)">0</div><div class="t-xs t-dim2">component libraries</div></div>
+          </div>
+        </div>
+        <div class="hide-sm">
+          <div class="card" style="transform:rotate(2deg);box-shadow:var(--shadow-3)">
+            <div class="card__head" style="padding:10px 12px"><span class="mono t-xs t-accent">ATL-4471</span>
+              <span class="pill pill--critical" style="font-size:10px">SLA −40m</span></div>
+            <div class="card__body" style="padding:12px">
+              <div class="t-sm t-bold mb8" style="line-height:1.4">Checkout crashes when promo code contains a hyphen</div>
+              <div class="row row--wrap mb8" style="gap:4px">
+                <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+                <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>payments</span></div>
+              <pre class="code" style="font-size:10px;padding:8px"><span class="e">TypeError</span>: reading <span class="s">'split'</span>
+  <span class="c">promo.ts:42</span></pre>
+              <div class="row mt8" style="gap:5px"><span class="avatar avatar--sm v4">RO</span><span class="avatar avatar--sm v2">DP</span>
+                <span class="flex1"></span><span class="t-xs t-dim2">31 users</span></div>
+            </div>
+          </div>
+          <div class="card mt12" style="transform:rotate(-1.5deg)">
+            <div class="card__body" style="padding:12px">
+              <div class="row" style="gap:8px"><i data-i="sparkle" style="font-size:15px;color:var(--accent)"></i>
+                <span class="t-xs t-bold flex1">3 duplicates found</span><span class="pill pill--brand" style="font-size:10px">94%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section class="mb32">
+    <div class="eyebrow">Suggested walkthrough</div>
+    <h2 class="mb16">Follow the product the way a user meets it</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px">
+      <a class="card" href="login.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">01</span><i data-i="lock" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">Sign in</div><div class="t-xs t-dim mt4">SSO, passkey, error states</div></div></a>
+      <a class="card" href="onboarding.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">02</span><i data-i="rocket" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">Onboard</div><div class="t-xs t-dim mt4">Workspace, team, first project</div></div></a>
+      <a class="card" href="project-new.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">03</span><i data-i="branch" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">Connect a repo</div><div class="t-xs t-dim mt4">GitHub, GitLab, import</div></div></a>
+      <a class="card" href="reporter-widget.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">04</span><i data-i="camera" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">Install the reporter</div><div class="t-xs t-dim mt4">Capture bugs in-app</div></div></a>
+      <a class="card" href="issue-new.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">05</span><i data-i="plus" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">File a bug</div><div class="t-xs t-dim mt4">Structured, deduplicated</div></div></a>
+      <a class="card" href="triage.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">06</span><i data-i="filter" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">Triage it</div><div class="t-xs t-dim mt4">42 s median</div></div></a>
+      <a class="card" href="issue-detail.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">07</span><i data-i="bug" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">Fix it</div><div class="t-xs t-dim mt4">Trace, replay, linked PR</div></div></a>
+      <a class="card" href="releases.html"><div class="card__body" style="padding:14px">
+        <div class="row row--between mb8"><span class="pill pill--brand">08</span><i data-i="rocket" style="font-size:16px;color:var(--accent)"></i></div>
+        <div class="t-sm t-bold">Ship it</div><div class="t-xs t-dim mt4">Gates and regressions</div></div></a>
+    </div>
+  </section>
+
+  <!-- GENERATED SECTIONS -->
+  <div id="page-gallery"></div>
+
+  <!-- STACK -->
+  <section class="card mt32">
+    <div class="card__head"><i data-i="layers" style="font-size:15px;color:var(--accent)"></i><h3>Intended stack</h3></div>
+    <div class="card__body">
+      <div class="grid g4" style="gap:12px">
+        <div class="panel"><div class="t-sm t-bold mb4">Next.js</div>
+          <div class="t-xs t-dim">App Router, server components for issue lists, streaming for the detail page, route handlers only where a BFF is genuinely needed.</div></div>
+        <div class="panel"><div class="t-sm t-bold mb4">NestJS</div>
+          <div class="t-xs t-dim">REST + GraphQL over the same service layer, BullMQ for capture ingestion and webhook delivery, an outbox table for exactly-once events.</div></div>
+        <div class="panel"><div class="t-sm t-bold mb4">PostgreSQL</div>
+          <div class="t-xs t-dim">Per-project issue-key sequences, <code class="inline">tsvector</code> full text, JSONB for captured environment, partitioned activity log.</div></div>
+        <div class="panel"><div class="t-sm t-bold mb4">This design system</div>
+          <div class="t-xs t-dim">One CSS file, custom properties for theming, no runtime CSS-in-JS. Ports to Tailwind tokens or CSS modules without redesign.</div></div>
+      </div>
+      <div class="callout callout--info mt16"><i data-i="book"></i>
+        <div>These are static HTML mockups — no framework, no build step. Every page loads <code class="inline">assets/snag.css</code>, <code class="inline">assets/nav.js</code> and <code class="inline">assets/shell.js</code>; the shell injects the topbar, sidebar and ⌘K palette so the navigation stays consistent across all 29 screens.</div></div>
+    </div>
+  </section>
+
+  <footer class="t-center mt32" style="padding:32px 0;border-top:1px solid var(--border-soft)">
+    <img data-logo="word" src="assets/wordmark-dark.svg" alt="Snag" style="width:78px;margin:0 auto 12px;opacity:.7">
+    <div class="t-xs t-dim2">Snag — bug reporting &amp; issue tracking · mockups · press <kbd>⌘</kbd><kbd>K</kbd> on any app screen</div>
+  </footer>
+</div>
+</main>
+
+<div class="overlay" id="snag-palette" onclick="if(event.target===this)snagPalette(false)">
+  <div class="palette"><div class="palette__input"><span id="pal-icon"></span>
+    <input placeholder="Type a command or search…" id="snag-palette-input"><kbd>ESC</kbd></div>
+    <div class="palette__list" id="pal-list"></div></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var host = document.getElementById('page-gallery');
+  var groups = [].concat(window.SNAG_NAV, window.SNAG_EXTRA);
+  var html = '';
+  groups.forEach(function (g) {
+    html += '<section class="mb32"><div class="eyebrow">' + g.group + '</div>' +
+      '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:12px">';
+    g.items.forEach(function (it) {
+      html += '<a class="card" href="' + it.href + '"><div class="card__body">' +
+        '<div class="row row--between mb12">' +
+          '<div class="row" style="gap:10px">' +
+            '<div class="empty__icon" style="margin:0;width:34px;height:34px">' + icon(it.icon) + '</div>' +
+            '<div><h3>' + it.label + '</h3><div class="t-xs t-dim2 mono">' + it.href + '</div></div>' +
+          '</div>' +
+          (it.count ? '<span class="pill pill--brand num">' + it.count + '</span>' : '') +
+        '</div>' +
+        '<p class="t-xs t-dim" style="line-height:1.65">' + it.desc + '</p>' +
+        '<div class="row mt12" style="gap:6px;color:var(--accent);font-size:12px;font-weight:600">Open ' + icon('chevron-right') + '</div>' +
+        '</div></a>';
+    });
+    html += '</div></section>';
+  });
+  host.innerHTML = html;
+  host.querySelectorAll('.empty__icon svg').forEach(function (s) { s.style.width = '17px'; s.style.height = '17px'; });
+  host.querySelectorAll('.row svg').forEach(function (s) { if (!s.style.width) { s.style.width = '13px'; s.style.height = '13px'; } });
+
+  // palette for the index page
+  document.getElementById('pal-icon').innerHTML = icon('search');
+  var items = '';
+  groups.forEach(function (g) {
+    items += '<div class="palette__section">' + g.group + '</div>';
+    g.items.forEach(function (it) {
+      items += '<a class="palette__item" href="' + it.href + '">' + icon(it.icon) + '<span>' + it.label + '</span></a>';
+    });
+  });
+  document.getElementById('pal-list').innerHTML = items;
+});
+</script>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design system · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Design system mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="design-system">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Foundations</div>
+      <h1>Snag design system</h1>
+      <p>Everything in these mockups is built from this file — one stylesheet, two themes, zero component libraries.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm" onclick="snagToggleTheme()"><span data-theme-icon></span> Toggle theme</button>
+      <button class="btn btn--sm"><i data-i="download"></i> Tokens JSON</button>
+    </div>
+  </div>
+
+  <!-- LOGO -->
+  <div class="card mb20">
+    <div class="card__head"><i data-i="palette" style="font-size:15px;color:var(--accent)"></i><h3>Brand marks</h3>
+      <span class="sub">· the logo ships in light and dark lockups plus a standalone mark</span></div>
+    <div class="card__body">
+      <div class="grid g2" style="gap:16px">
+        <div class="panel t-center" style="background:#080B10;border-color:#212B3A;padding:26px">
+          <img src="assets/logo-dark.svg" alt="Snag logo, dark backgrounds" style="width:100%;max-width:340px;margin:0 auto">
+          <div class="t-xs mt16" style="color:#6A7B92"><span class="mono">logo-dark.svg</span> · for dark surfaces</div>
+        </div>
+        <div class="panel t-center" style="background:#F3F6FB;border-color:#DEE6F0;padding:26px">
+          <img src="assets/logo-light.svg" alt="Snag logo, light backgrounds" style="width:100%;max-width:340px;margin:0 auto">
+          <div class="t-xs mt16" style="color:#6B7C93"><span class="mono">logo-light.svg</span> · for light surfaces</div>
+        </div>
+      </div>
+      <div class="grid g4 mt16" style="gap:12px">
+        <div class="panel t-center"><img src="assets/mark.svg" style="width:56px;margin:0 auto" alt="Snag mark">
+          <div class="t-xs t-dim2 mt12 mono">mark.svg</div><div class="t-xs t-dim">App icon, avatars, favicon</div></div>
+        <div class="panel t-center" style="background:#080B10;border-color:#212B3A">
+          <img src="assets/wordmark-dark.svg" style="width:96px;margin:14px auto" alt="Snag wordmark">
+          <div class="t-xs mt12 mono" style="color:#6A7B92">wordmark-dark.svg</div></div>
+        <div class="panel t-center" style="background:#F3F6FB;border-color:#DEE6F0">
+          <img src="assets/wordmark-light.svg" style="width:96px;margin:14px auto" alt="Snag wordmark">
+          <div class="t-xs mt12 mono" style="color:#6B7C93">wordmark-light.svg</div></div>
+        <div class="panel t-center"><img src="assets/favicon.svg" style="width:48px;margin:8px auto;border-radius:11px" alt="Favicon">
+          <div class="t-xs t-dim2 mt12 mono">favicon.svg</div><div class="t-xs t-dim">Tile, 15px radius</div></div>
+      </div>
+      <div class="callout callout--info mt16"><i data-i="book"></i>
+        <div><strong>Clear space</strong> equals the height of the hexagon mark on every side. Never recolour the gradient, rotate the mark, or place the dark lockup on a light field.</div></div>
+    </div>
+  </div>
+
+  <!-- COLOR -->
+  <div class="card mb20">
+    <div class="card__head"><h3>Colour</h3><span class="sub">· sampled directly from the logo, then extended into a UI ramp</span></div>
+    <div class="card__body">
+      <div class="t-xs t-dim2 t-700 mb8">BRAND</div>
+      <div class="grid g4 mb20" style="gap:10px">
+        <div><div style="height:66px;border-radius:var(--r);background:#22F0E0"></div>
+          <div class="t-xs t-bold mt8">Cyan</div><div class="t-xs t-dim2 mono">#22F0E0</div></div>
+        <div><div style="height:66px;border-radius:var(--r);background:#28A8E8"></div>
+          <div class="t-xs t-bold mt8">Sky</div><div class="t-xs t-dim2 mono">#28A8E8</div></div>
+        <div><div style="height:66px;border-radius:var(--r);background:#3B7CF6"></div>
+          <div class="t-xs t-bold mt8">Blue</div><div class="t-xs t-dim2 mono">#3B7CF6</div></div>
+        <div><div style="height:66px;border-radius:var(--r);background:#FFB43C"></div>
+          <div class="t-xs t-bold mt8">Amber</div><div class="t-xs t-dim2 mono">#FFB43C</div></div>
+      </div>
+
+      <div class="t-xs t-dim2 t-700 mb8">SIGNATURE GRADIENT</div>
+      <div style="height:56px;border-radius:var(--r);background:var(--grad-brand);margin-bottom:8px"></div>
+      <div class="t-xs t-dim2 mono mb20">linear-gradient(135deg, #22F0E0 0%, #28A8E8 46%, #3B7CF6 100%)</div>
+
+      <div class="t-xs t-dim2 t-700 mb8">SEMANTIC</div>
+      <div class="grid g4 mb20" style="gap:10px">
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--ok)"></div><div class="t-xs t-bold mt6">Success / Open</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--warn)"></div><div class="t-xs t-bold mt6">Warning / Triage</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--danger)"></div><div class="t-xs t-bold mt6">Danger / Breach</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--purple)"></div><div class="t-xs t-bold mt6">Closed / Review</div></div>
+      </div>
+
+      <div class="t-xs t-dim2 t-700 mb8">SURFACES &amp; INK <span class="t-dim">(these swap with the theme)</span></div>
+      <div class="grid g4" style="gap:10px">
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--bg);border:1px solid var(--border)"></div><div class="t-xs mt6 mono">--bg</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border)"></div><div class="t-xs mt6 mono">--surface</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--border)"></div><div class="t-xs mt6 mono">--surface-2</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--surface-3);border:1px solid var(--border)"></div><div class="t-xs mt6 mono">--surface-3</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--ink)"></div><div class="t-xs mt6 mono">--ink</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--ink-2)"></div><div class="t-xs mt6 mono">--ink-2</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--ink-3)"></div><div class="t-xs mt6 mono">--ink-3</div></div>
+        <div><div style="height:44px;border-radius:var(--r-sm);background:var(--ink-4)"></div><div class="t-xs mt6 mono">--ink-4</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPE -->
+  <div class="card mb20">
+    <div class="card__head"><h3>Typography</h3><span class="sub">· Space Grotesk for display, Inter for UI, JetBrains Mono for identifiers</span></div>
+    <div class="card__body">
+      <div style="font-family:var(--font-display);font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.1">Bugs don't hide here</div>
+      <div class="t-xs t-dim2 mono mb20">Space Grotesk 600 · 38 / 42 · −0.03em — page titles and hero numbers</div>
+      <h2>Section heading, 21px</h2><div class="t-xs t-dim2 mono mb16">Space Grotesk 600 · −0.02em</div>
+      <h3>Card heading, 16px</h3><div class="t-xs t-dim2 mono mb16">Space Grotesk 600</div>
+      <p class="t-md">Body copy runs at 13.5–14px with a 1.55 line height and a −0.006em tracking correction. Long-form comment threads relax to 1.7 so stack traces and prose can share a column without fighting each other.</p>
+      <div class="t-xs t-dim2 mono mb16">Inter 400</div>
+      <div class="mono t-md">ATL-4471 · 4.11.2 · snag_pat_7f21…a04c · 99.2%</div>
+      <div class="t-xs t-dim2 mono">JetBrains Mono 400/500 — issue keys, versions, tokens, tabular numbers</div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="grid g2 mb20">
+    <div class="card">
+      <div class="card__head"><h3>Buttons</h3></div>
+      <div class="card__body">
+        <div class="row row--wrap mb12" style="gap:8px">
+          <button class="btn btn--primary">Primary</button><button class="btn">Default</button>
+          <button class="btn btn--outline">Outline</button><button class="btn btn--ghost">Ghost</button>
+          <button class="btn btn--danger">Danger</button>
+        </div>
+        <div class="row row--wrap mb12" style="gap:8px">
+          <button class="btn btn--lg btn--primary"><i data-i="plus"></i> Large</button>
+          <button class="btn"><i data-i="download"></i> With icon</button>
+          <button class="btn btn--sm">Small</button>
+          <button class="btn btn--icon"><i data-i="dots"></i></button>
+        </div>
+        <div class="btn-group"><button class="btn"><i data-i="menu"></i></button><button class="btn"><i data-i="grid"></i></button><button class="btn"><i data-i="columns"></i></button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Status &amp; priority</h3></div>
+      <div class="card__body">
+        <div class="row row--wrap mb12" style="gap:6px">
+          <span class="pill pill--triage"><span class="dot"></span>Triage</span>
+          <span class="pill pill--open"><span class="dot"></span>Open</span>
+          <span class="pill pill--progress"><span class="dot"></span>In progress</span>
+          <span class="pill pill--blocked"><span class="dot"></span>Blocked</span>
+          <span class="pill pill--closed"><span class="dot"></span>Resolved</span>
+        </div>
+        <div class="row row--wrap mb12" style="gap:12px">
+          <span class="row t-xs" style="gap:6px"><span class="prio prio--urgent"><i></i><i></i><i></i></span>Urgent</span>
+          <span class="row t-xs" style="gap:6px"><span class="prio prio--high"><i></i><i></i><i></i></span>High</span>
+          <span class="row t-xs" style="gap:6px"><span class="prio prio--medium"><i></i><i></i><i></i></span>Medium</span>
+          <span class="row t-xs" style="gap:6px"><span class="prio prio--low"><i></i><i></i><i></i></span>Low</span>
+        </div>
+        <div class="row row--wrap" style="gap:5px">
+          <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+          <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>payments</span>
+          <span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4);background:rgba(47,217,165,.12)"><span class="dot"></span>a11y</span>
+          <span class="tag">mono tag</span>
+          <span class="avatar-stack"><span class="avatar avatar--sm v4">RO</span><span class="avatar avatar--sm v2">DP</span><span class="avatar avatar--sm v3">MT</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Inputs</h3></div>
+      <div class="card__body">
+        <div class="field"><label class="label">Text input</label><input class="input" placeholder="Placeholder"></div>
+        <div class="field"><label class="label">With icon</label><div class="input-icon"><i data-i="search"></i><input class="input" value="Focused state below"></div></div>
+        <div class="field"><label class="label">Focused</label><input class="input" value="Cyan ring" style="border-color:var(--accent);box-shadow:var(--ring)"></div>
+        <div class="field"><label class="label">Select</label><select class="select"><option>Choose one</option></select></div>
+        <div class="row row--wrap" style="gap:16px">
+          <label class="check"><input type="checkbox" checked><span>Checkbox</span></label>
+          <label class="check"><input type="radio" checked><span>Radio</span></label>
+          <span class="row" style="gap:8px"><span class="switch on"></span><span class="t-sm">Switch</span></span>
+        </div>
+        <div class="segmented mt12"><button class="on">One</button><button>Two</button><button>Three</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Feedback</h3></div>
+      <div class="card__body">
+        <div class="callout callout--info mb8"><i data-i="book"></i><div>Informational callout with a <strong>bold lead</strong>.</div></div>
+        <div class="callout callout--ok mb8"><i data-i="check"></i><div>Everything passed the regression gate.</div></div>
+        <div class="callout callout--warn mb8"><i data-i="alert"></i><div>Crash rate is 1.8× the previous baseline.</div></div>
+        <div class="callout callout--danger mb12"><i data-i="alert"></i><div>SLA breached 40 minutes ago.</div></div>
+        <div class="toast"><div class="toast__icon" style="background:var(--ok-bg);color:var(--ok)"><i data-i="check" style="font-size:12px"></i></div>
+          <div><div class="t-sm t-bold">Issue resolved</div><div class="t-xs t-dim">ATL-4471 moved to Verify · <span class="t-accent">Undo</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb20">
+    <div class="card__head"><h3>Iconography</h3><span class="sub">· 24 × 24 stroke grid, 1.8 px, round caps and joins</span></div>
+    <div class="card__body">
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px">
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="bug" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">bug</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="inbox" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">inbox</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="filter" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">triage</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="columns" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">board</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="cycle" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">cycle</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="map" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">roadmap</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="rocket" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">release</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="chart" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">reports</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="branch" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">branch</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="merge" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">merge</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="zap" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">automation</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="sparkle" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">ai</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="shield" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">security</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="clock" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">sla</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="camera" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">capture</div></div>
+        <div class="panel t-center" style="padding:12px 6px"><i data-i="target" style="font-size:20px;color:var(--accent)"></i><div class="t-xs t-dim2 mt8">target</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="card__head"><h3>Radii, elevation &amp; motion</h3></div>
+      <div class="card__body">
+        <div class="row row--wrap mb16" style="gap:10px">
+          <div class="t-center"><div style="width:56px;height:44px;background:var(--surface-3);border-radius:6px"></div><div class="t-xs t-dim2 mt6">6 xs</div></div>
+          <div class="t-center"><div style="width:56px;height:44px;background:var(--surface-3);border-radius:8px"></div><div class="t-xs t-dim2 mt6">8 sm</div></div>
+          <div class="t-center"><div style="width:56px;height:44px;background:var(--surface-3);border-radius:11px"></div><div class="t-xs t-dim2 mt6">11 md</div></div>
+          <div class="t-center"><div style="width:56px;height:44px;background:var(--surface-3);border-radius:16px"></div><div class="t-xs t-dim2 mt6">16 lg</div></div>
+          <div class="t-center"><div style="width:56px;height:44px;background:var(--surface-3);border-radius:999px"></div><div class="t-xs t-dim2 mt6">full</div></div>
+        </div>
+        <div class="row row--wrap mb16" style="gap:14px">
+          <div class="t-center"><div style="width:74px;height:48px;background:var(--surface);border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow-1)"></div><div class="t-xs t-dim2 mt6">shadow-1</div></div>
+          <div class="t-center"><div style="width:74px;height:48px;background:var(--surface);border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow-2)"></div><div class="t-xs t-dim2 mt6">shadow-2</div></div>
+          <div class="t-center"><div style="width:74px;height:48px;background:var(--surface);border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow-3)"></div><div class="t-xs t-dim2 mt6">shadow-3</div></div>
+          <div class="t-center"><div style="width:74px;height:48px;background:var(--surface);border-radius:11px;box-shadow:var(--glow)"></div><div class="t-xs t-dim2 mt6">glow</div></div>
+        </div>
+        <table class="table table--compact" style="font-size:12.5px">
+          <tr><td class="t-dim2" style="padding-left:0">Duration</td><td class="t-right mono" style="padding-right:0">170 ms</td></tr>
+          <tr><td class="t-dim2" style="padding-left:0">Easing</td><td class="t-right mono" style="padding-right:0">cubic-bezier(.2,.8,.2,1)</td></tr>
+          <tr><td class="t-dim2" style="padding-left:0">Hover lift</td><td class="t-right mono" style="padding-right:0">translateY(−1px … −2px)</td></tr>
+          <tr><td class="t-dim2" style="padding-left:0">Reduced motion</td><td class="t-right" style="padding-right:0">All transitions disabled</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Accessibility rules</h3></div>
+      <div class="card__body">
+        <div class="col" style="gap:10px">
+          <div class="row" style="gap:9px;align-items:flex-start"><i data-i="check" style="font-size:15px;color:var(--ok);margin-top:2px"></i>
+            <div class="t-sm"><strong class="t-ink">Contrast.</strong> Body text meets 4.5:1 and UI chrome 3:1 in both themes. Status is never conveyed by colour alone — every pill carries a label, every priority a shape.</div></div>
+          <div class="row" style="gap:9px;align-items:flex-start"><i data-i="check" style="font-size:15px;color:var(--ok);margin-top:2px"></i>
+            <div class="t-sm"><strong class="t-ink">Focus.</strong> A 2 px accent outline with a 2 px offset on every interactive element; focus is never removed, only restyled.</div></div>
+          <div class="row" style="gap:9px;align-items:flex-start"><i data-i="check" style="font-size:15px;color:var(--ok);margin-top:2px"></i>
+            <div class="t-sm"><strong class="t-ink">Targets.</strong> 34 px minimum interactive height, 44 px on touch layouts.</div></div>
+          <div class="row" style="gap:9px;align-items:flex-start"><i data-i="check" style="font-size:15px;color:var(--ok);margin-top:2px"></i>
+            <div class="t-sm"><strong class="t-ink">Keyboard.</strong> Every list action has a shortcut; the command palette reaches any page in two keystrokes; no keyboard traps in overlays.</div></div>
+          <div class="row" style="gap:9px;align-items:flex-start"><i data-i="check" style="font-size:15px;color:var(--ok);margin-top:2px"></i>
+            <div class="t-sm"><strong class="t-ink">Motion.</strong> <code class="inline">prefers-reduced-motion</code> disables every transition and the aurora background.</div></div>
+          <div class="row" style="gap:9px;align-items:flex-start"><i data-i="check" style="font-size:15px;color:var(--ok);margin-top:2px"></i>
+            <div class="t-sm"><strong class="t-ink">Zoom.</strong> Layouts reflow to 400% without horizontal scrolling; wide tables scroll inside their own container.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automations · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Automations mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="automations">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">No-code rules</div>
+      <h1>Automations</h1>
+      <p>12 active rules ran 3,481 times this month. Every automated change is attributed to the rule, not to a person.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="activity"></i> Run history</button>
+      <button class="btn btn--sm"><i data-i="book"></i> Templates</button>
+      <button class="btn btn--primary btn--sm"><i data-i="plus"></i> New rule</button>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="stack-lg">
+      <div class="card card--grad">
+        <div class="card__head"><i data-i="zap" style="font-size:15px;color:var(--accent)"></i><h3>Rule builder</h3>
+          <span class="pill pill--brand">Editing: Escalate P1 after 4h</span>
+          <span class="flex1"></span><span class="switch on"></span></div>
+        <div class="card__body">
+
+          <div class="mb16">
+            <div class="row mb8" style="gap:8px"><span class="pill pill--brand pill--lg">WHEN</span><span class="t-xs t-dim2">trigger</span></div>
+            <div class="panel">
+              <div class="grid g2" style="gap:12px">
+                <select class="select"><option>An issue reaches a time threshold</option><option>An issue is created</option><option>A field changes</option><option>A comment is added</option><option>A PR is merged</option><option>On a schedule</option><option>Webhook received</option></select>
+                <select class="select"><option>Unresolved for 4 hours</option><option>Unresolved for 1 day</option><option>No response for 2 hours</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb16">
+            <div class="row mb8" style="gap:8px"><span class="pill pill--lg" style="background:var(--warn-bg);color:var(--warn)">IF</span><span class="t-xs t-dim2">conditions · all must match</span></div>
+            <div class="col" style="gap:8px">
+              <div class="panel row" style="gap:9px;padding:10px 11px">
+                <select class="select" style="width:150px;height:32px"><option>Priority</option><option>Severity</option><option>Component</option><option>Label</option></select>
+                <select class="select" style="width:110px;height:32px"><option>is</option><option>is not</option><option>is one of</option></select>
+                <select class="select flex1" style="height:32px"><option>Urgent</option></select>
+                <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+              <div class="panel row" style="gap:9px;padding:10px 11px">
+                <select class="select" style="width:150px;height:32px"><option>Component</option></select>
+                <select class="select" style="width:110px;height:32px"><option>is one of</option></select>
+                <div class="input flex1 row" style="height:32px;gap:5px;padding:0 8px;align-items:center">
+                  <span class="pill">Checkout</span><span class="pill">Billing</span><span class="t-xs t-dim2">+</span></div>
+                <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+              <div class="panel row" style="gap:9px;padding:10px 11px">
+                <select class="select" style="width:150px;height:32px"><option>Environment</option></select>
+                <select class="select" style="width:110px;height:32px"><option>is</option></select>
+                <select class="select flex1" style="height:32px"><option>Production</option></select>
+                <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+              <button class="btn btn--sm btn--ghost" style="align-self:flex-start"><i data-i="plus"></i> Add condition</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="row mb8" style="gap:8px"><span class="pill pill--lg" style="background:var(--ok-bg);color:var(--ok)">THEN</span><span class="t-xs t-dim2">actions · run in order</span></div>
+            <div class="col" style="gap:8px">
+              <div class="panel row" style="gap:9px;padding:10px 11px"><i data-i="menu" style="font-size:13px;color:var(--ink-4)"></i>
+                <i data-i="users" style="font-size:15px;color:var(--accent)"></i>
+                <span class="t-sm flex1">Page the <strong>on-call rota</strong> via PagerDuty</span>
+                <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+              <div class="panel row" style="gap:9px;padding:10px 11px"><i data-i="menu" style="font-size:13px;color:var(--ink-4)"></i>
+                <i data-i="slack" style="font-size:15px;color:var(--accent)"></i>
+                <span class="t-sm flex1">Post to <code class="inline">#atlas-incidents</code> with the SLA countdown</span>
+                <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+              <div class="panel row" style="gap:9px;padding:10px 11px"><i data-i="menu" style="font-size:13px;color:var(--ink-4)"></i>
+                <i data-i="tag" style="font-size:15px;color:var(--accent)"></i>
+                <span class="t-sm flex1">Add label <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4)"><span class="dot"></span>escalated</span></span>
+                <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+              <div class="panel row" style="gap:9px;padding:10px 11px"><i data-i="menu" style="font-size:13px;color:var(--ink-4)"></i>
+                <i data-i="comment" style="font-size:15px;color:var(--accent)"></i>
+                <span class="t-sm flex1">Comment with the escalation runbook link</span>
+                <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+              <button class="btn btn--sm btn--ghost" style="align-self:flex-start"><i data-i="plus"></i> Add action</button>
+            </div>
+          </div>
+
+          <div class="callout callout--info mt16"><i data-i="shield"></i>
+            <div><strong>Safety limits.</strong> Max 200 actions per hour, no recursive triggering, and a dry-run preview before every save.
+            This rule matched <strong>6 issues</strong> in the last 30 days.</div></div>
+
+          <div class="row mt16" style="gap:8px">
+            <button class="btn btn--primary"><i data-i="check"></i> Save rule</button>
+            <button class="btn"><i data-i="play"></i> Dry run</button>
+            <button class="btn btn--ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>All rules</h3><span class="pill num">12 active · 2 paused</span></div>
+        <table class="table">
+          <thead><tr><th>Rule</th><th>Trigger</th><th>Scope</th><th class="t-right">Runs 30d</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="t-bold">Escalate P1 after 4h</td><td class="t-xs t-dim">Time threshold</td><td class="t-xs t-dim">Atlas Platform</td><td class="t-right num">6</td>
+              <td><span class="pill pill--open"><span class="dot"></span>Active</span></td><td class="t-right"><span class="switch on"></span></td></tr>
+            <tr><td class="t-bold">Auto-assign by component</td><td class="t-xs t-dim">Issue created</td><td class="t-xs t-dim">All projects</td><td class="t-right num">312</td>
+              <td><span class="pill pill--open"><span class="dot"></span>Active</span></td><td class="t-right"><span class="switch on"></span></td></tr>
+            <tr><td class="t-bold">Label regressions from Sentry</td><td class="t-xs t-dim">Webhook</td><td class="t-xs t-dim">Atlas ×2</td><td class="t-right num">88</td>
+              <td><span class="pill pill--open"><span class="dot"></span>Active</span></td><td class="t-right"><span class="switch on"></span></td></tr>
+            <tr><td class="t-bold">Move to In review on PR open</td><td class="t-xs t-dim">PR event</td><td class="t-xs t-dim">All projects</td><td class="t-right num">212</td>
+              <td><span class="pill pill--open"><span class="dot"></span>Active</span></td><td class="t-right"><span class="switch on"></span></td></tr>
+            <tr><td class="t-bold">Request info after 3 days silent</td><td class="t-xs t-dim">Time threshold</td><td class="t-xs t-dim">Public portal</td><td class="t-right num">41</td>
+              <td><span class="pill pill--open"><span class="dot"></span>Active</span></td><td class="t-right"><span class="switch on"></span></td></tr>
+            <tr><td class="t-bold">Weekly stale-backlog digest</td><td class="t-xs t-dim">Schedule · Mon 09:00</td><td class="t-xs t-dim">All projects</td><td class="t-right num">4</td>
+              <td><span class="pill pill--open"><span class="dot"></span>Active</span></td><td class="t-right"><span class="switch on"></span></td></tr>
+            <tr><td class="t-bold">Auto-close stale issues</td><td class="t-xs t-dim">Time threshold</td><td class="t-xs t-dim">All projects</td><td class="t-right num">2,806</td>
+              <td><span class="pill pill--triage"><span class="dot"></span>Paused</span></td><td class="t-right"><span class="switch"></span></td></tr>
+            <tr><td class="t-bold">Notify customer on resolve</td><td class="t-xs t-dim">State change</td><td class="t-xs t-dim">Partner Portal</td><td class="t-right num">12</td>
+              <td><span class="pill pill--triage"><span class="dot"></span>Paused</span></td><td class="t-right"><span class="switch"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack sticky-top">
+      <div class="card">
+        <div class="card__head"><h3>Start from a template</h3></div>
+        <div class="card__body card__body--tight">
+          <button class="panel mb8 row" style="gap:9px;padding:11px;width:100%;text-align:left"><i data-i="user" style="font-size:15px;color:var(--accent)"></i>
+            <div class="flex1"><div class="t-sm t-bold">Round-robin triage</div><div class="t-xs t-dim">Rotate new issues across the team</div></div></button>
+          <button class="panel mb8 row" style="gap:9px;padding:11px;width:100%;text-align:left"><i data-i="merge" style="font-size:15px;color:var(--accent)"></i>
+            <div class="flex1"><div class="t-sm t-bold">Auto-merge duplicates</div><div class="t-xs t-dim">Above 95% similarity</div></div></button>
+          <button class="panel mb8 row" style="gap:9px;padding:11px;width:100%;text-align:left"><i data-i="rocket" style="font-size:15px;color:var(--accent)"></i>
+            <div class="flex1"><div class="t-sm t-bold">Verify after deploy</div><div class="t-xs t-dim">Move resolved issues to Verify</div></div></button>
+          <button class="panel row" style="gap:9px;padding:11px;width:100%;text-align:left"><i data-i="flag" style="font-size:15px;color:var(--accent)"></i>
+            <div class="flex1"><div class="t-sm t-bold">VIP customer priority bump</div><div class="t-xs t-dim">Raise priority for tier-1 accounts</div></div></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Recent runs</h3></div>
+        <div class="card__body">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+              <div class="tl-item__text"><strong>Auto-assign by component</strong> → ATL-4501 to Dev Patel</div><div class="tl-item__time">2 minutes ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot danger"><i data-i="alert"></i></div>
+              <div class="tl-item__text"><strong>Escalate P1 after 4h</strong> → paged on-call for ATL-4471</div><div class="tl-item__time">40 minutes ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+              <div class="tl-item__text"><strong>Move to In review</strong> → ATL-4344 on PR #2198</div><div class="tl-item__time">1 hour ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot"><i data-i="x"></i></div>
+              <div class="tl-item__text"><strong>Auto-close stale issues</strong> paused itself at the safety limit</div><div class="tl-item__time">5 hours ago</div></div>
+            <div class="tl-item" style="padding-bottom:0"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+              <div class="tl-item__text"><strong>Label regressions from Sentry</strong> → 4 issues labelled</div><div class="tl-item__time">6 hours ago</div></div>
+          </div>
+        </div>
+        <div class="card__foot"><a href="#" class="t-accent t-bold t-xs">Full audit log →</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

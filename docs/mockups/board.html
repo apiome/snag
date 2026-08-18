@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Board mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="board">
+<main class="main">
+<div class="container container--wide">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="crumbs"><a href="projects.html">Atlas Platform</a><span class="sep">/</span><span class="t-ink">Board</span></div>
+      <h1>Cycle 24 board</h1>
+      <p>Drag to change state. WIP limits are enforced per column; exceeding one flags the column and notifies the lead.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="avatar-stack"><span class="avatar v4">RO</span><span class="avatar v2">DP</span><span class="avatar v3">MT</span><span class="avatar v5">AR</span><span class="avatar" style="background:var(--surface-3);color:var(--ink-3)">+3</span></div>
+      <button class="filter-chip"><i data-i="layers"></i> Swimlanes: Component</button>
+      <button class="filter-chip"><i data-i="filter"></i> Filters <span class="pill num">2</span></button>
+      <div class="btn-group">
+        <button class="btn btn--sm" onclick="location.href='issues.html'"><i data-i="menu"></i></button>
+        <button class="btn btn--sm"><i data-i="columns"></i></button>
+      </div>
+      <button class="btn btn--primary btn--sm" onclick="location.href='issue-new.html'"><i data-i="plus"></i> New</button>
+    </div>
+  </div>
+
+  <div class="row row--wrap mb16" style="gap:8px">
+    <span class="pill pill--lg pill--outline"><i data-i="clock" style="font-size:11px"></i> 6 days left</span>
+    <span class="pill pill--lg pill--outline">42 of 61 points done</span>
+    <span class="pill pill--lg pill--brand">On track</span>
+    <span class="pill pill--lg pill--critical"><i data-i="alert" style="font-size:11px"></i> 1 WIP limit exceeded</span>
+    <span class="flex1"></span>
+    <span class="meter" style="width:220px"><i style="width:69%;background:var(--grad-brand)"></i></span>
+  </div>
+
+  <div class="board">
+    <!-- Triage -->
+    <div class="board-col">
+      <div class="board-col__head"><span class="swatch" style="background:var(--warn)"></span><h4>Triage</h4><span class="n">5</span>
+        <button class="btn btn--sm btn--ghost btn--icon"><i data-i="plus"></i></button></div>
+      <div class="board-col__body">
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4498</span><span class="prio prio--high"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Export CSV truncates at 10,000 rows</div>
+          <div class="board-card__foot"><span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4)"><span class="dot"></span>data</span><span class="flex1"></span><span class="t-xs t-dim2">3d</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4497</span><span class="prio prio--medium"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Timezone offset wrong in digest email</div>
+          <div class="board-card__foot"><span class="label-chip pill--outline">notifications</span><span class="flex1"></span><span class="t-xs t-dim2">2d</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4496</span><span class="prio prio--low"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Avatar upload fails above 2 MB</div>
+          <div class="board-card__foot"><span class="t-xs t-dim2">2d</span></div></div>
+        <div class="board-card--ghost">+ 2 more</div>
+      </div>
+    </div>
+
+    <!-- Backlog -->
+    <div class="board-col">
+      <div class="board-col__head"><span class="swatch" style="background:var(--ink-4)"></span><h4>Backlog</h4><span class="n">14</span>
+        <button class="btn btn--sm btn--ghost btn--icon"><i data-i="plus"></i></button></div>
+      <div class="board-col__body">
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4320</span><span class="prio prio--high"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Notification digest sends duplicate emails on retry</div>
+          <div class="board-card__foot"><span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4)"><span class="dot"></span>notifications</span><span class="flex1"></span><span class="avatar avatar--sm v3">MT</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4298</span><span class="prio prio--medium"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Keyboard focus lost when closing command palette</div>
+          <div class="board-card__foot"><span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4)"><span class="dot"></span>a11y</span><span class="pill">good first issue</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4241</span><span class="prio prio--low"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Tooltip clips inside overflow containers</div>
+          <div class="board-card__foot"><span class="t-xs t-dim2">2 pts</span></div></div>
+        <div class="board-card--ghost">+ 11 more</div>
+      </div>
+    </div>
+
+    <!-- In progress (WIP exceeded) -->
+    <div class="board-col" style="border-color:color-mix(in srgb,var(--danger) 42%,transparent)">
+      <div class="board-col__head"><span class="swatch" style="background:var(--info)"></span><h4>In progress</h4>
+        <span class="pill pill--critical">6 / 5 WIP</span></div>
+      <div class="board-col__body">
+        <div class="board-card" style="border-color:color-mix(in srgb,var(--danger) 45%,transparent)">
+          <div class="row row--between"><span class="board-card__id">ATL-4471</span><span class="prio prio--urgent"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Checkout crashes when promo code contains a hyphen</div>
+          <div class="row row--wrap mb8" style="gap:4px">
+            <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4)"><span class="dot"></span>regression</span>
+            <span class="pill pill--critical"><i data-i="clock" style="font-size:10px"></i> −40m</span></div>
+          <div class="board-card__foot"><span class="row t-xs t-dim2" style="gap:4px"><i data-i="comment" style="font-size:11px"></i>14</span>
+            <span class="row t-xs t-dim2" style="gap:4px"><i data-i="branch" style="font-size:11px"></i>1</span>
+            <span class="flex1"></span><span class="avatar-stack"><span class="avatar avatar--sm v4">RO</span><span class="avatar avatar--sm v2">DP</span></span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4455</span><span class="prio prio--urgent"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Invoice PDF renders blank for ja-JP locale</div>
+          <div class="board-card__foot"><span class="pill pill--critical">−12m</span><span class="flex1"></span><span class="avatar avatar--sm v5">AR</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4402</span><span class="prio prio--high"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Dark mode: chart axis labels unreadable at 200% zoom</div>
+          <div class="board-card__foot"><span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4)"><span class="dot"></span>a11y</span><span class="flex1"></span><span class="avatar avatar--sm v4">RO</span></div></div>
+        <div class="board-card" style="opacity:.55;border-style:dashed;transform:rotate(-1.5deg)">
+          <div class="row row--between"><span class="board-card__id">ATL-4390</span><span class="prio prio--high"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Webhook retries duplicate on 502</div>
+          <div class="board-card__foot"><span class="t-xs t-dim2">dragging…</span></div></div>
+      </div>
+    </div>
+
+    <!-- In review -->
+    <div class="board-col">
+      <div class="board-col__head"><span class="swatch" style="background:var(--purple)"></span><h4>In review</h4><span class="n">3 / 5</span></div>
+      <div class="board-col__body">
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4344</span><span class="prio prio--high"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Search facet counts drift after bulk label rename</div>
+          <div class="board-card__foot"><span class="pill pill--open"><i data-i="check" style="font-size:10px"></i> PR approved</span><span class="flex1"></span><span class="avatar avatar--sm v4">RO</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4288</span><span class="prio prio--medium"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Rate limit headers missing on 429</div>
+          <div class="board-card__foot"><span class="pill pill--triage">Checks 3/7</span><span class="flex1"></span><span class="avatar avatar--sm v6">JK</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4270</span><span class="prio prio--low"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Empty state copy inconsistent across lists</div>
+          <div class="board-card__foot"><span class="avatar avatar--sm v3">MT</span></div></div>
+      </div>
+    </div>
+
+    <!-- Verify -->
+    <div class="board-col">
+      <div class="board-col__head"><span class="swatch" style="background:var(--brand-cyan)"></span><h4>Verify on staging</h4><span class="n">4</span></div>
+      <div class="board-col__body">
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4201</span><span class="prio prio--urgent"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Clock skew tolerance on EU edge nodes</div>
+          <div class="board-card__foot"><span class="pill pill--brand">staging 4.12.0-rc2</span></div></div>
+        <div class="board-card"><div class="row row--between"><span class="board-card__id">ATL-4188</span><span class="prio prio--medium"><i></i><i></i><i></i></span></div>
+          <div class="board-card__title">Board drag drops card into wrong column at 4k</div>
+          <div class="board-card__foot"><span class="avatar avatar--sm v3">MT</span><span class="flex1"></span><span class="t-xs t-dim2">QA: Milo</span></div></div>
+        <div class="board-card--ghost">+ 2 more</div>
+      </div>
+    </div>
+
+    <!-- Done -->
+    <div class="board-col">
+      <div class="board-col__head"><span class="swatch" style="background:var(--ok)"></span><h4>Done</h4><span class="n">19</span></div>
+      <div class="board-col__body">
+        <div class="board-card" style="opacity:.8"><div class="row row--between"><span class="board-card__id">ATL-4399</span><i data-i="check" style="font-size:13px;color:var(--ok)"></i></div>
+          <div class="board-card__title" style="text-decoration:line-through;color:var(--ink-3)">Session list shows stale device names</div>
+          <div class="board-card__foot"><span class="pill pill--open">v4.12.0</span></div></div>
+        <div class="board-card" style="opacity:.8"><div class="row row--between"><span class="board-card__id">ATL-4377</span><i data-i="check" style="font-size:13px;color:var(--ok)"></i></div>
+          <div class="board-card__title" style="text-decoration:line-through;color:var(--ink-3)">CSV import drops the final row</div>
+          <div class="board-card__foot"><span class="pill pill--open">v4.12.0</span></div></div>
+        <div class="board-card--ghost">+ 17 more</div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

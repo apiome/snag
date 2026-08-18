@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report a bug · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Report a bug mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="issue-new">
+<main class="main">
+<div class="container">
+  <div class="crumbs"><a href="issues.html">Issues</a><span class="sep">/</span><span class="t-ink">New report</span></div>
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">New report</div>
+      <h1>Report a bug</h1>
+      <p>Structured fields beat prose. Everything below maps to a filterable field — nothing here is free-text-only.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="book"></i> Reporting guide</button>
+      <button class="btn btn--sm"><i data-i="clip"></i> Import from Sentry</button>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="stack-lg">
+
+      <!-- template picker -->
+      <div class="card">
+        <div class="card__head"><i data-i="layers" style="font-size:15px;color:var(--accent)"></i><h3>Template</h3><span class="sub">· defines the required fields below</span></div>
+        <div class="card__body">
+          <div class="grid g4" style="gap:9px">
+            <button class="panel t-center" style="border-color:var(--accent);background:var(--info-bg)">
+              <i data-i="bug" style="font-size:19px;color:var(--accent)"></i><div class="t-sm t-bold mt8">Bug report</div></button>
+            <button class="panel t-center"><i data-i="alert" style="font-size:19px;color:var(--ink-3)"></i><div class="t-sm t-bold mt8">Incident</div></button>
+            <button class="panel t-center"><i data-i="sparkle" style="font-size:19px;color:var(--ink-3)"></i><div class="t-sm t-bold mt8">Feature request</div></button>
+            <button class="panel t-center"><i data-i="shield" style="font-size:19px;color:var(--ink-3)"></i><div class="t-sm t-bold mt8">Vulnerability</div></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__body">
+          <div class="field">
+            <label class="label">Title <span class="req">*</span></label>
+            <input class="input" value="Checkout crashes when promo code contains a hyphen" placeholder="What went wrong, in one line">
+            <div class="hint">Good titles name the symptom and the trigger. Avoid “doesn't work”.</div>
+          </div>
+
+          <!-- live duplicate detection -->
+          <div class="callout callout--warn mb16">
+            <i data-i="merge"></i>
+            <div class="flex1">
+              <strong>2 similar issues already exist.</strong>
+              <div class="col mt8" style="gap:6px">
+                <div class="row" style="gap:8px"><span class="pill pill--brand num">94%</span><a href="issue-detail.html" class="mono t-xs t-accent">ATL-4489</a><span class="t-xs flex1 truncate">Promo code with dash breaks cart</span><button class="btn btn--sm btn--ghost">Open</button></div>
+                <div class="row" style="gap:8px"><span class="pill num">76%</span><a href="issue-detail.html" class="mono t-xs t-accent">ATL-4310</a><span class="t-xs flex1 truncate">Cart total does not update with discount</span><button class="btn btn--sm btn--ghost">Open</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="row row--between mb8">
+              <label class="label mb0">Description <span class="req">*</span></label>
+              <div class="row" style="gap:4px">
+                <button class="btn btn--sm btn--ghost"><i data-i="sparkle"></i> Improve with AI</button>
+                <div class="segmented"><button class="on">Write</button><button>Preview</button></div>
+              </div>
+            </div>
+            <textarea class="textarea" style="min-height:160px">## Summary
+Applying any promo code containing a hyphen (e.g. SUMMER-25) throws in the cart reducer and the checkout page white-screens.
+
+## Steps to reproduce
+1. Add any product to the cart
+2. Open Checkout → Have a promo code?
+3. Enter `SUMMER-25` and press Apply
+4. Page turns blank</textarea>
+            <div class="hint">Markdown supported · <code class="inline">/</code> for commands · <code class="inline">#</code> to link an issue · <code class="inline">@</code> to mention</div>
+          </div>
+
+          <div class="grid g2" style="gap:16px">
+            <div class="field mb0"><label class="label">Expected result <span class="req">*</span></label>
+              <textarea class="textarea" style="min-height:78px">Discount applies and the order total updates to $74.25.</textarea></div>
+            <div class="field mb0"><label class="label">Actual result <span class="req">*</span></label>
+              <textarea class="textarea" style="min-height:78px">Blank page, cart state lost, customer must restart the order.</textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="target" style="font-size:15px;color:var(--accent)"></i><h3>Classification</h3></div>
+        <div class="card__body">
+          <div class="grid g3" style="gap:14px">
+            <div class="field mb0"><label class="label">Project <span class="req">*</span></label><select class="select"><option>Atlas Platform (ATL)</option><option>Atlas API (API)</option><option>Mobile (MOB)</option></select></div>
+            <div class="field mb0"><label class="label">Component <span class="req">*</span></label><select class="select"><option>Checkout</option><option>Auth &amp; session</option><option>Billing</option><option>Dashboard</option></select></div>
+            <div class="field mb0"><label class="label">Issue type</label><select class="select"><option>Bug</option><option>Regression</option><option>Crash</option><option>Performance</option></select></div>
+          </div>
+
+          <div class="field mt16 mb0">
+            <label class="label">Severity <span class="req">*</span></label>
+            <div class="grid g4" style="gap:8px">
+              <button class="panel" style="text-align:left;border-color:var(--danger);background:var(--danger-bg)">
+                <div class="t-sm t-bold t-danger">S1 · Critical</div><div class="t-xs t-dim mt4">Data loss, outage or no workaround</div></button>
+              <button class="panel" style="text-align:left"><div class="t-sm t-bold t-warn">S2 · Major</div><div class="t-xs t-dim mt4">Core flow broken, workaround exists</div></button>
+              <button class="panel" style="text-align:left"><div class="t-sm t-bold" style="color:var(--info)">S3 · Minor</div><div class="t-xs t-dim mt4">Secondary feature degraded</div></button>
+              <button class="panel" style="text-align:left"><div class="t-sm t-bold t-dim">S4 · Cosmetic</div><div class="t-xs t-dim mt4">Visual or copy defect</div></button>
+            </div>
+            <div class="hint">Severity describes impact; priority describes scheduling. Snag derives a suggested priority from severity × affected users × SLA tier — currently <strong class="t-ink">Urgent</strong>.</div>
+          </div>
+
+          <div class="grid g3 mt16" style="gap:14px">
+            <div class="field mb0"><label class="label">Reproducibility</label><select class="select"><option>Always (5/5)</option><option>Often</option><option>Intermittent</option><option>Once</option><option>Unable to reproduce</option></select></div>
+            <div class="field mb0"><label class="label">Environment</label><select class="select"><option>Production</option><option>Staging</option><option>Preview</option><option>Local</option></select></div>
+            <div class="field mb0"><label class="label">Affected version</label><input class="input mono" value="4.11.2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="clip" style="font-size:15px;color:var(--accent)"></i><h3>Evidence</h3><span class="sub">· drag &amp; drop, paste, or capture</span></div>
+        <div class="card__body">
+          <div class="board-card--ghost" style="border-radius:var(--r);padding:26px">
+            <i data-i="camera" style="font-size:22px;color:var(--ink-3)"></i>
+            <div class="t-sm mt8"><strong class="t-ink">Drop files</strong> or paste a screenshot · <span class="t-accent">record your screen</span> · <span class="t-accent">attach a HAR</span></div>
+            <div class="t-xs t-dim2 mt4">PNG, JPG, WEBM, MP4, HAR, JSON, LOG, ZIP up to 100 MB</div>
+          </div>
+          <div class="grid g3 mt12" style="gap:9px">
+            <div class="panel row" style="gap:9px;padding:9px"><i data-i="camera" style="font-size:16px;color:var(--accent)"></i>
+              <div class="flex1"><div class="t-xs t-bold truncate">blank-checkout.png</div><div class="t-xs t-dim2">240 KB</div></div>
+              <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+            <div class="panel row" style="gap:9px;padding:9px"><i data-i="play" style="font-size:16px;color:var(--accent)"></i>
+              <div class="flex1"><div class="t-xs t-bold truncate">session-replay.webm</div><div class="t-xs t-dim2">4.1 MB · uploading 62%</div></div></div>
+            <div class="panel row" style="gap:9px;padding:9px"><i data-i="terminal" style="font-size:16px;color:var(--accent)"></i>
+              <div class="flex1"><div class="t-xs t-bold truncate">console.log</div><div class="t-xs t-dim2">18 KB</div></div>
+              <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button></div>
+          </div>
+
+          <div class="field mt16 mb0">
+            <label class="label">Stack trace / logs</label>
+            <textarea class="textarea mono" style="min-height:92px;font-size:12px">TypeError: Cannot read properties of null (reading 'split')
+    at normaliseCode (apps/web/src/cart/promo.ts:42:31)
+    at applyPromotion (apps/web/src/cart/reducer.ts:118:9)</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- sidebar -->
+    <div class="stack sticky-top">
+      <div class="card card--grad">
+        <div class="card__head"><i data-i="sparkle" style="font-size:15px;color:var(--accent)"></i><h3>Report quality</h3></div>
+        <div class="card__body" style="padding:14px">
+          <div class="row row--between mb8"><span class="t-sm t-dim">Completeness</span><span class="t-lg t-bold t-grad" style="font-family:var(--font-display)">86%</span></div>
+          <div class="meter mb16"><i style="width:86%;background:var(--grad-brand)"></i></div>
+          <div class="col" style="gap:7px">
+            <div class="row t-xs" style="gap:7px"><i data-i="check" style="font-size:13px;color:var(--ok)"></i><span>Reproduction steps present</span></div>
+            <div class="row t-xs" style="gap:7px"><i data-i="check" style="font-size:13px;color:var(--ok)"></i><span>Expected vs actual stated</span></div>
+            <div class="row t-xs" style="gap:7px"><i data-i="check" style="font-size:13px;color:var(--ok)"></i><span>Stack trace attached</span></div>
+            <div class="row t-xs" style="gap:7px"><i data-i="check" style="font-size:13px;color:var(--ok)"></i><span>Environment captured</span></div>
+            <div class="row t-xs" style="gap:7px;color:var(--warn)"><i data-i="alert" style="font-size:13px"></i><span>No screen recording yet</span></div>
+            <div class="row t-xs" style="gap:7px;color:var(--warn)"><i data-i="alert" style="font-size:13px"></i><span>Customer impact not quantified</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Assignment</h3></div>
+        <div class="card__body" style="padding:14px">
+          <div class="field"><label class="label">Assignee</label>
+            <select class="select"><option>Auto-route by component owner</option><option>Rae Okonjo</option><option>Dev Patel</option><option>Unassigned</option></select>
+            <div class="hint">Checkout routes to <strong class="t-ink">Dev Patel</strong> during EU hours.</div></div>
+          <div class="field"><label class="label">Labels</label>
+            <div class="row row--wrap" style="gap:5px">
+              <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+              <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>payments</span>
+              <button class="btn btn--sm btn--icon"><i data-i="plus"></i></button>
+            </div>
+            <div class="hint">AI suggested both labels from the trace.</div></div>
+          <div class="field mb0"><label class="label">Cycle / milestone</label>
+            <select class="select"><option>Cycle 24 (current)</option><option>Cycle 25</option><option>Backlog</option></select></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Visibility</h3></div>
+        <div class="card__body" style="padding:6px 14px">
+          <div class="switch-row"><div class="switch-row__text"><strong>Internal only</strong><span>Hide from the public portal</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Redact PII</strong><span>Scrub emails and tokens from logs</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Notify #atlas-bugs</strong><span>Post to Slack on create</span></div><div class="switch on"></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="card__body" style="padding:13px">
+        <button class="btn btn--primary btn--block btn--lg" onclick="location.href='issue-detail.html'">Submit report</button>
+        <div class="row mt8" style="gap:8px">
+          <button class="btn btn--block">Save draft</button>
+          <button class="btn btn--block">Submit &amp; new</button>
+        </div>
+        <div class="t-xs t-dim2 t-center mt12">Will be created as <span class="mono t-accent">ATL-4501</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

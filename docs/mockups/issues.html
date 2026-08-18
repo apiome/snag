@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issues · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Issues mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="issues">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="crumbs"><a href="projects.html">Projects</a><span class="sep">/</span><a href="#">Atlas Platform</a><span class="sep">/</span><span class="t-ink">Issues</span></div>
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <h1>Issues <span class="pill pill--outline pill--lg num">248 open</span> <span class="pill pill--lg num">1,912 closed</span></h1>
+      <p>Everything filed against Atlas Platform. Saved views are shared with your team; personal views stay private.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="download"></i> Export CSV</button>
+      <button class="btn btn--sm"><i data-i="star"></i> Save view</button>
+      <button class="btn btn--primary" onclick="location.href='issue-new.html'"><i data-i="plus"></i> Report bug</button>
+    </div>
+  </div>
+
+  <div class="split split--l">
+    <!-- saved views rail -->
+    <div class="card sticky-top">
+      <div class="card__head"><h3>Views</h3><button class="btn btn--sm btn--ghost btn--icon"><i data-i="plus"></i></button></div>
+      <div class="card__body card__body--tight">
+        <div class="nav-group__label">Shared</div>
+        <a class="nav-item is-active" href="#"><i data-i="bug"></i><span>All open</span><span class="count">248</span></a>
+        <a class="nav-item" href="#"><i data-i="alert"></i><span>SLA at risk</span><span class="count">6</span></a>
+        <a class="nav-item" href="triage.html"><i data-i="filter"></i><span>Needs triage</span><span class="count">31</span></a>
+        <a class="nav-item" href="#"><i data-i="flag"></i><span>Regressions</span><span class="count">18</span></a>
+        <a class="nav-item" href="#"><i data-i="eye"></i><span>Customer-reported</span><span class="count">74</span></a>
+        <a class="nav-item" href="#"><i data-i="rocket"></i><span>Blocking v4.12</span><span class="count">9</span></a>
+        <div class="nav-group__label mt12">Personal</div>
+        <a class="nav-item" href="#"><i data-i="user"></i><span>Assigned to me</span><span class="count">7</span></a>
+        <a class="nav-item" href="#"><i data-i="comment"></i><span>Mentions me</span><span class="count">4</span></a>
+        <a class="nav-item" href="#"><i data-i="star"></i><span>Starred</span><span class="count">11</span></a>
+        <a class="nav-item" href="#"><i data-i="archive"></i><span>Recently closed</span></a>
+      </div>
+      <div class="card__foot" style="display:block">
+        <div class="t-xs t-dim2 mb8">FILTER BY LABEL</div>
+        <div class="row row--wrap" style="gap:5px">
+          <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4)"><span class="dot"></span>regression</span>
+          <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4)"><span class="dot"></span>payments</span>
+          <span class="label-chip" style="color:#A78BFA;border-color:rgba(167,139,250,.4)"><span class="dot"></span>infra</span>
+          <span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4)"><span class="dot"></span>a11y</span>
+          <span class="label-chip" style="color:#2FB6EE;border-color:rgba(47,182,238,.4)"><span class="dot"></span>ux</span>
+          <span class="label-chip" style="color:#F472B6;border-color:rgba(244,114,182,.4)"><span class="dot"></span>security</span>
+          <span class="label-chip pill--outline">+ 24 more</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- list -->
+    <div>
+      <!-- query bar -->
+      <div class="card mb12">
+        <div class="card__body" style="padding:11px 13px">
+          <div class="row" style="gap:8px">
+            <div class="input-icon flex1"><i data-i="search"></i>
+              <input class="input mono" style="font-size:12.5px" value="is:open project:ATL label:regression -assignee:@me sla:<24h sort:priority-desc">
+            </div>
+            <button class="btn"><i data-i="sparkle"></i> Ask AI</button>
+            <button class="btn btn--ghost btn--icon" title="Query syntax help"><i data-i="book"></i></button>
+          </div>
+          <div class="row row--wrap mt12" style="gap:6px">
+            <button class="filter-chip on" data-toggle><i data-i="check"></i> is:open <span class="x">×</span></button>
+            <button class="filter-chip on" data-toggle>label:regression <span class="x">×</span></button>
+            <button class="filter-chip on" data-toggle>sla:&lt;24h <span class="x">×</span></button>
+            <button class="filter-chip" data-toggle><i data-i="plus"></i> Priority</button>
+            <button class="filter-chip" data-toggle><i data-i="plus"></i> Assignee</button>
+            <button class="filter-chip" data-toggle><i data-i="plus"></i> Component</button>
+            <button class="filter-chip" data-toggle><i data-i="plus"></i> Milestone</button>
+            <button class="filter-chip" data-toggle><i data-i="plus"></i> Affected version</button>
+            <button class="filter-chip" data-toggle><i data-i="plus"></i> Reporter type</button>
+            <span class="flex1"></span>
+            <span class="t-xs t-dim2">Matches 43 issues in 12 ms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- bulk bar -->
+      <div class="card mb12" style="border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:var(--info-bg)">
+        <div class="row" style="padding:9px 13px;gap:10px">
+          <label class="check"><input type="checkbox" checked></label>
+          <span class="t-sm t-bold">3 selected</span>
+          <span class="hairline" style="width:1px;height:18px;margin:0"></span>
+          <button class="btn btn--sm btn--ghost"><i data-i="user"></i> Assign</button>
+          <button class="btn btn--sm btn--ghost"><i data-i="tag"></i> Label</button>
+          <button class="btn btn--sm btn--ghost"><i data-i="flag"></i> Priority</button>
+          <button class="btn btn--sm btn--ghost"><i data-i="cycle"></i> Move to cycle</button>
+          <button class="btn btn--sm btn--ghost"><i data-i="merge"></i> Merge</button>
+          <button class="btn btn--sm btn--ghost"><i data-i="check"></i> Close</button>
+          <span class="flex1"></span>
+          <button class="btn btn--sm btn--ghost btn--icon"><i data-i="x"></i></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="list-toolbar">
+          <label class="check"><input type="checkbox"></label>
+          <div class="segmented"><button class="on">Open 248</button><button>Closed 1,912</button><button>All</button></div>
+          <span class="flex1"></span>
+          <button class="filter-chip"><i data-i="layers"></i> Group: Priority</button>
+          <button class="filter-chip"><i data-i="chart"></i> Sort: Updated</button>
+          <button class="filter-chip"><i data-i="columns"></i> Columns</button>
+          <div class="btn-group">
+            <button class="btn btn--sm" title="Comfortable"><i data-i="menu"></i></button>
+            <button class="btn btn--sm" title="Compact"><i data-i="grid"></i></button>
+            <button class="btn btn--sm" title="Board" onclick="location.href='board.html'"><i data-i="columns"></i></button>
+          </div>
+        </div>
+
+        <!-- group: urgent -->
+        <div class="row" style="padding:9px 14px;background:var(--surface-2);gap:8px;border-bottom:1px solid var(--border-soft)">
+          <i data-i="chevron" style="font-size:13px;color:var(--ink-3)"></i>
+          <span class="prio prio--urgent"><i></i><i></i><i></i></span>
+          <span class="t-sm t-bold">Urgent</span><span class="pill num">4</span>
+          <span class="flex1"></span><span class="t-xs t-dim2">avg age 1.2d</span>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox" checked></label>
+          <span class="pill pill--progress" style="flex:0 0 auto"><span class="dot"></span>In progress</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <a href="issue-detail.html">Checkout crashes when promo code contains a hyphen</a>
+              <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+              <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>payments</span>
+              <span class="pill pill--critical"><i data-i="alert" style="font-size:10px"></i> SLA breached</span>
+            </div>
+            <div class="issue-row__meta">
+              <span class="id">ATL-4471</span><span>·</span><span>Bug</span><span>·</span><span>Checkout</span><span>·</span>
+              <span>affects v4.11.2</span><span>·</span><span>opened 4h ago by Milo Tan</span><span>·</span>
+              <span class="row" style="gap:4px"><i data-i="comment" style="font-size:12px"></i>14</span>
+              <span class="row" style="gap:4px"><i data-i="branch" style="font-size:12px"></i>PR #2214</span>
+              <span class="row" style="gap:4px"><i data-i="users" style="font-size:12px"></i>31 affected users</span>
+            </div>
+          </div>
+          <div class="issue-row__right">
+            <span class="pill pill--brand">Cycle 24</span>
+            <span class="avatar-stack"><span class="avatar v4">RO</span><span class="avatar v2">DP</span></span>
+          </div>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox" checked></label>
+          <span class="pill pill--triage" style="flex:0 0 auto"><span class="dot"></span>Needs info</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Invoice PDF renders blank for ja-JP locale</a>
+              <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+              <span class="pill pill--critical"><i data-i="clock" style="font-size:10px"></i> −12m</span></div>
+            <div class="issue-row__meta"><span class="id">ATL-4455</span><span>·</span><span>Billing</span><span>·</span><span>reported via widget</span><span>·</span><span>3 duplicates merged</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--brand">Cycle 24</span><span class="avatar v5">AR</span></div>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox" checked></label>
+          <span class="pill pill--open" style="flex:0 0 auto"><span class="dot"></span>Open</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Rate limiter returns 500 instead of 429 under burst</a>
+              <span class="label-chip" style="color:#A78BFA;border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.12)"><span class="dot"></span>infra</span></div>
+            <div class="issue-row__meta"><span class="id">ATL-4460</span><span>·</span><span>Public API</span><span>·</span><span>from Sentry · 1,204 events</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--outline">Backlog</span><span class="avatar" style="background:var(--surface-3);color:var(--ink-3)">?</span></div>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox"></label>
+          <span class="pill pill--blocked" style="flex:0 0 auto"><span class="dot"></span>Blocked</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Session tokens rejected after clock skew on EU edge nodes</a>
+              <span class="label-chip" style="color:#F472B6;border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.12)"><span class="dot"></span>security</span></div>
+            <div class="issue-row__meta"><span class="id">ATL-4468</span><span>·</span><span>Auth &amp; session</span><span>·</span><span>blocked by ATL-4201</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--brand">Cycle 24</span><span class="avatar v4">RO</span></div>
+        </div>
+
+        <!-- group: high -->
+        <div class="row" style="padding:9px 14px;background:var(--surface-2);gap:8px;border-bottom:1px solid var(--border-soft);border-top:1px solid var(--border-soft)">
+          <i data-i="chevron" style="font-size:13px;color:var(--ink-3)"></i>
+          <span class="prio prio--high"><i></i><i></i><i></i></span>
+          <span class="t-sm t-bold">High</span><span class="pill num">11</span>
+          <span class="flex1"></span><span class="t-xs t-dim2">avg age 5.4d</span>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox"></label>
+          <span class="pill pill--open" style="flex:0 0 auto"><span class="dot"></span>Open</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Dark mode: chart axis labels unreadable at 200% zoom</a>
+              <span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4);background:rgba(47,217,165,.12)"><span class="dot"></span>a11y</span>
+              <span class="label-chip" style="color:#2FB6EE;border-color:rgba(47,182,238,.4);background:rgba(47,182,238,.12)"><span class="dot"></span>ux</span></div>
+            <div class="issue-row__meta"><span class="id">ATL-4402</span><span>·</span><span>Dashboard</span><span>·</span><span>WCAG 1.4.4</span><span>·</span><span class="row" style="gap:4px"><i data-i="clip" style="font-size:12px"></i>2</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--brand">Cycle 24</span><span class="avatar v4">RO</span></div>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox"></label>
+          <span class="pill pill--progress" style="flex:0 0 auto"><span class="dot"></span>In review</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Search facet counts drift after bulk label rename</a></div>
+            <div class="issue-row__meta"><span class="id">ATL-4344</span><span>·</span><span>Search</span><span>·</span><span>PR #2198 approved</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--brand">Cycle 24</span><span class="avatar v4">RO</span></div>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox"></label>
+          <span class="pill pill--open" style="flex:0 0 auto"><span class="dot"></span>Open</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Notification digest sends duplicate emails on retry</a>
+              <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>notifications</span></div>
+            <div class="issue-row__meta"><span class="id">ATL-4320</span><span>·</span><span>Notifications</span><span>·</span><span>12 duplicates linked</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--outline">Backlog</span><span class="avatar v3">MT</span></div>
+        </div>
+
+        <div class="issue-row">
+          <label class="check"><input type="checkbox"></label>
+          <span class="pill pill--open" style="flex:0 0 auto"><span class="dot"></span>Open</span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Keyboard focus lost when closing the command palette</a>
+              <span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4);background:rgba(47,217,165,.12)"><span class="dot"></span>a11y</span></div>
+            <div class="issue-row__meta"><span class="id">ATL-4298</span><span>·</span><span>Shell</span><span>·</span><span>good first issue</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--outline">Backlog</span><span class="avatar" style="background:var(--surface-3);color:var(--ink-3)">?</span></div>
+        </div>
+
+        <div class="card__foot">
+          <span>Showing <strong class="t-ink">1–8</strong> of 43 matching issues</span>
+          <span class="flex1"></span>
+          <div class="btn-group">
+            <button class="btn btn--sm btn--ghost">Previous</button>
+            <button class="btn btn--sm btn--ghost">1</button>
+            <button class="btn btn--sm">2</button>
+            <button class="btn btn--sm btn--ghost">3</button>
+            <button class="btn btn--sm btn--ghost">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout--info mt16">
+        <i data-i="sparkle"></i>
+        <div><strong>Keyboard first.</strong> <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>X</kbd> select · <kbd>A</kbd> assign · <kbd>L</kbd> label · <kbd>P</kbd> priority · <kbd>E</kbd> close · <kbd>⌘K</kbd> command palette. Every list action has a shortcut and a REST equivalent.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

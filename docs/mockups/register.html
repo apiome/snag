@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Create account mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body>
+<div class="auth">
+  <aside class="auth__aside">
+    <a href="index.html"><img data-logo="lockup" src="assets/logo-dark.svg" alt="Snag" style="width:262px"></a>
+    <div>
+      <p class="auth__quote">Set up in <em>four minutes</em>. Your first bug report is one click away.</p>
+      <div class="col mt32" style="gap:14px;max-width:340px">
+        <div class="row" style="gap:11px;align-items:flex-start">
+          <i data-i="check" style="font-size:16px;color:#22F0E0;margin-top:2px"></i>
+          <div><div class="t-sm t-bold" style="color:#EAF2FA">Free for up to 10 collaborators</div><div class="t-xs" style="color:#7E93AC">Unlimited public projects and issues</div></div>
+        </div>
+        <div class="row" style="gap:11px;align-items:flex-start">
+          <i data-i="check" style="font-size:16px;color:#22F0E0;margin-top:2px"></i>
+          <div><div class="t-sm t-bold" style="color:#EAF2FA">Import from anywhere</div><div class="t-xs" style="color:#7E93AC">GitHub, GitLab, Jira and Linear migrations included</div></div>
+        </div>
+        <div class="row" style="gap:11px;align-items:flex-start">
+          <i data-i="check" style="font-size:16px;color:#22F0E0;margin-top:2px"></i>
+          <div><div class="t-sm t-bold" style="color:#EAF2FA">Reporter SDK in every framework</div><div class="t-xs" style="color:#7E93AC">React, Vue, Swift, Kotlin, Unity and plain JS</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="gap:10px;color:#7E93AC;font-size:12px">
+      <i data-i="shield" style="font-size:15px;color:#22F0E0"></i><span>No credit card required · Cancel anytime</span>
+    </div>
+  </aside>
+
+  <main class="auth__main">
+    <div class="auth__card">
+      <div class="row row--between mb24">
+        <img data-logo="word" src="assets/wordmark-dark.svg" alt="Snag" style="width:104px">
+        <button class="btn btn--ghost btn--icon btn--sm" onclick="snagToggleTheme()" aria-label="Toggle theme"><span data-theme-icon></span></button>
+      </div>
+
+      <div class="eyebrow">Step 1 of 2</div>
+      <h1 style="font-size:27px">Create your account</h1>
+      <p class="t-sm t-dim mt4 mb20">Then we'll set up your workspace.</p>
+
+      <div class="grid g2" style="gap:10px">
+        <button class="btn btn--lg"><i data-i="github" style="font-size:16px"></i> GitHub</button>
+        <button class="btn btn--lg"><i data-i="globe" style="font-size:16px"></i> Google</button>
+      </div>
+      <div class="divider">or</div>
+
+      <div class="grid g2" style="gap:12px">
+        <div class="field mb0"><label class="label">First name</label><input class="input" value="Rae"></div>
+        <div class="field mb0"><label class="label">Last name</label><input class="input" value="Okonjo"></div>
+      </div>
+
+      <div class="field mt16">
+        <label class="label">Work email <span class="req">*</span></label>
+        <div class="input-icon"><i data-i="mail"></i><input class="input" type="email" value="rae@northwind.dev"></div>
+        <div class="hint row" style="gap:5px;color:var(--ok)"><i data-i="check" style="font-size:13px"></i> Available — we'll send a verification link.</div>
+      </div>
+
+      <div class="field">
+        <label class="label">Workspace URL <span class="req">*</span></label>
+        <div class="input-group">
+          <input class="input" value="northwind">
+          <span class="addon mono">.snag.build</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Password <span class="req">*</span></label>
+        <div class="input-icon"><i data-i="lock"></i><input class="input" type="password" value="••••••••••••••"></div>
+        <div class="meter mt8" style="gap:3px;background:none">
+          <i style="flex:1;background:var(--ok);border-radius:99px"></i>
+          <i style="flex:1;background:var(--ok);border-radius:99px"></i>
+          <i style="flex:1;background:var(--ok);border-radius:99px"></i>
+          <i style="flex:1;background:var(--surface-3);border-radius:99px"></i>
+        </div>
+        <div class="row row--between mt8">
+          <span class="t-xs" style="color:var(--ok)">Strong password</span>
+          <span class="t-xs t-dim2">14 characters · add a symbol for excellent</span>
+        </div>
+      </div>
+
+      <label class="check mb12"><input type="checkbox" checked><span>Email me product updates and release notes</span></label>
+      <label class="check mb20"><input type="checkbox" checked><span>I agree to the <a href="#" class="t-accent">Terms</a> and <a href="#" class="t-accent">Privacy Policy</a></span></label>
+
+      <button class="btn btn--lg btn--primary btn--block" onclick="location.href='onboarding.html'">Create account <i data-i="chevron-right" style="font-size:15px"></i></button>
+      <p class="t-sm t-dim t-center mt24">Already have an account? <a href="login.html" class="t-accent t-bold">Sign in</a></p>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integrations · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Integrations mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="integrations">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Platform</div>
+      <h1>Integrations</h1>
+      <p>Snag reads from where bugs are born and writes back where work happens. 6 connected, 40+ available.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="input-icon"><i data-i="search"></i><input class="input" style="height:34px;width:220px" placeholder="Search integrations…"></div>
+      <button class="btn btn--sm"><i data-i="code"></i> Build your own</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on">All</button><button class="tab">Connected <span class="count">6</span></button>
+    <button class="tab">Source control</button><button class="tab">Monitoring</button><button class="tab">Chat</button>
+    <button class="tab">Design</button><button class="tab">CI/CD</button><button class="tab">Support</button>
+  </div>
+
+  <div class="card mb20">
+    <div class="card__head"><i data-i="github" style="font-size:16px;color:var(--accent)"></i>
+      <h3>GitHub <span class="sub">· northwind org · connected 3 months ago</span></h3>
+      <span class="pill pill--open"><span class="dot"></span>Healthy</span>
+      <button class="btn btn--sm" style="margin-left:auto"><i data-i="sliders"></i> Configure</button></div>
+    <div class="card__body">
+      <div class="grid g4 mb16" style="gap:10px">
+        <div class="panel"><div class="t-xs t-dim2">REPOSITORIES</div><div class="t-lg t-bold num mt4">14</div></div>
+        <div class="panel"><div class="t-xs t-dim2">ISSUES SYNCED</div><div class="t-lg t-bold num mt4">1,847</div></div>
+        <div class="panel"><div class="t-xs t-dim2">PRs LINKED (30d)</div><div class="t-lg t-bold num mt4">212</div></div>
+        <div class="panel"><div class="t-xs t-dim2">LAST EVENT</div><div class="t-lg t-bold mt4">18 s ago</div></div>
+      </div>
+      <div class="grid g2" style="gap:16px">
+        <div>
+          <div class="t-xs t-dim2 t-700 mb8">SNAG → GITHUB</div>
+          <div class="switch-row" style="padding:9px 0"><div class="switch-row__text"><strong>Mirror issues to repo</strong><span>Two-way body and comment sync</span></div><div class="switch on"></div></div>
+          <div class="switch-row" style="padding:9px 0"><div class="switch-row__text"><strong>Push label changes</strong></div><div class="switch"></div></div>
+          <div class="switch-row" style="padding:9px 0"><div class="switch-row__text"><strong>Create branch from issue</strong><span>Names it <code class="inline">atl-4471-promo-hyphen</code></span></div><div class="switch on"></div></div>
+        </div>
+        <div>
+          <div class="t-xs t-dim2 t-700 mb8">GITHUB → SNAG</div>
+          <div class="switch-row" style="padding:9px 0"><div class="switch-row__text"><strong>Close on commit keyword</strong><span><code class="inline">fixes ATL-123</code></span></div><div class="switch on"></div></div>
+          <div class="switch-row" style="padding:9px 0"><div class="switch-row__text"><strong>Advance state on PR events</strong></div><div class="switch on"></div></div>
+          <div class="switch-row" style="padding:9px 0"><div class="switch-row__text"><strong>Attach failing CI logs</strong></div><div class="switch on"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card__foot"><i data-i="check" style="font-size:13px;color:var(--ok)"></i>
+      <span>Webhook delivering normally · 4,192 events in the last 7 days, 0 failures</span>
+      <a href="api.html" class="t-accent t-bold" style="margin-left:auto">Delivery log →</a></div>
+  </div>
+
+  <div class="grid g3 mb20">
+    <div class="card"><div class="card__body">
+      <div class="row row--between mb12"><div class="row" style="gap:10px">
+        <div class="empty__icon" style="margin:0;width:36px;height:36px"><i data-i="slack" style="font-size:18px"></i></div>
+        <div><h3>Slack</h3><div class="t-xs t-dim2">northwind.slack.com</div></div></div>
+        <span class="pill pill--open">Connected</span></div>
+      <p class="t-xs t-dim mb12">Issue notifications, <code class="inline">/snag</code> slash commands, and file-a-bug from any message.</p>
+      <div class="row row--wrap" style="gap:5px"><span class="tag">#atlas-bugs</span><span class="tag">#atlas-incidents</span><span class="tag">#releases</span></div>
+    </div></div>
+
+    <div class="card"><div class="card__body">
+      <div class="row row--between mb12"><div class="row" style="gap:10px">
+        <div class="empty__icon" style="margin:0;width:36px;height:36px"><i data-i="alert" style="font-size:18px"></i></div>
+        <div><h3>Sentry</h3><div class="t-xs t-dim2">2 projects</div></div></div>
+        <span class="pill pill--open">Connected</span></div>
+      <p class="t-xs t-dim mb12">Creates Snag issues from crash groups above a threshold, with stack traces and breadcrumbs attached.</p>
+      <div class="row row--wrap" style="gap:5px"><span class="tag">≥100 events/h</span><span class="tag">auto-severity</span></div>
+    </div></div>
+
+    <div class="card"><div class="card__body">
+      <div class="row row--between mb12"><div class="row" style="gap:10px">
+        <div class="empty__icon" style="margin:0;width:36px;height:36px"><i data-i="branch" style="font-size:18px"></i></div>
+        <div><h3>GitLab</h3><div class="t-xs t-dim2">self-managed 17.2</div></div></div>
+        <span class="pill pill--open">Connected</span></div>
+      <p class="t-xs t-dim mb12">Merge-request linking, pipeline status on issues, and mirrored milestones.</p>
+      <div class="row row--wrap" style="gap:5px"><span class="tag">3 repos</span><span class="tag">MR sync</span></div>
+    </div></div>
+
+    <div class="card"><div class="card__body">
+      <div class="row row--between mb12"><div class="row" style="gap:10px">
+        <div class="empty__icon" style="margin:0;width:36px;height:36px"><i data-i="palette" style="font-size:18px"></i></div>
+        <div><h3>Figma</h3><div class="t-xs t-dim2">Design QA</div></div></div>
+        <span class="pill pill--open">Connected</span></div>
+      <p class="t-xs t-dim mb12">Attach frames to issues; visual-diff comments become Snag issues with the frame embedded.</p>
+      <div class="row row--wrap" style="gap:5px"><span class="tag">frame embed</span><span class="tag">visual diff</span></div>
+    </div></div>
+
+    <div class="card"><div class="card__body">
+      <div class="row row--between mb12"><div class="row" style="gap:10px">
+        <div class="empty__icon" style="margin:0;width:36px;height:36px"><i data-i="refresh" style="font-size:18px"></i></div>
+        <div><h3>GitHub Actions</h3><div class="t-xs t-dim2">CI</div></div></div>
+        <span class="pill pill--triage">Degraded</span></div>
+      <p class="t-xs t-dim mb12">Posts failing test names and artifacts onto the issue that the branch references.</p>
+      <div class="callout callout--warn" style="padding:8px 10px;font-size:11.5px"><i data-i="alert"></i><div>Rate limited — 3 deliveries queued.</div></div>
+    </div></div>
+
+    <div class="card"><div class="card__body">
+      <div class="row row--between mb12"><div class="row" style="gap:10px">
+        <div class="empty__icon" style="margin:0;width:36px;height:36px"><i data-i="comment" style="font-size:18px"></i></div>
+        <div><h3>Zendesk</h3><div class="t-xs t-dim2">Support</div></div></div>
+        <span class="pill pill--open">Connected</span></div>
+      <p class="t-xs t-dim mb12">Escalate a ticket to a bug in one click; the ticket auto-updates when the bug is resolved.</p>
+      <div class="row row--wrap" style="gap:5px"><span class="tag">74 linked</span><span class="tag">customer field</span></div>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>Available</h3><span class="sub">· one-click install</span></div>
+    <div class="card__body">
+      <div class="grid g4" style="gap:10px">
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="db" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1 t-left">Datadog</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="terminal" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">Jenkins</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="comment" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">MS Teams</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="layers" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">Jira sync</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="target" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">Linear sync</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="book" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">Notion</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="shield" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">PagerDuty</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="camera" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">LogRocket</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="play" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">Playwright</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="globe" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">BrowserStack</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="activity" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">Grafana</span><i data-i="plus" style="font-size:13px"></i></button>
+        <button class="panel row" style="gap:9px;padding:11px"><i data-i="zap" style="font-size:17px;color:var(--ink-3)"></i><span class="t-sm t-bold flex1">Zapier</span><i data-i="plus" style="font-size:13px"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

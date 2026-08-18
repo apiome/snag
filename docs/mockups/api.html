@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API & webhooks · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. API & webhooks mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="api">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Developer platform</div>
+      <h1>API &amp; webhooks</h1>
+      <p>Everything the UI can do, the API can do. REST for CRUD, GraphQL for shaped reads, webhooks for push.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="book"></i> Reference</button>
+      <button class="btn btn--sm"><i data-i="terminal"></i> CLI</button>
+      <button class="btn btn--primary btn--sm"><i data-i="plus"></i> New token</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on">Explorer</button><button class="tab">Tokens <span class="count">4</span></button>
+    <button class="tab">Webhooks <span class="count">3</span></button><button class="tab">Deliveries</button>
+    <button class="tab">SDKs</button><button class="tab">Rate limits</button>
+  </div>
+
+  <div class="split">
+    <div class="stack-lg">
+      <div class="card">
+        <div class="card__head"><i data-i="terminal" style="font-size:15px;color:var(--accent)"></i><h3>Request</h3>
+          <div class="segmented" style="margin-left:auto"><button class="on">REST</button><button>GraphQL</button><button>CLI</button></div></div>
+        <div class="card__body">
+          <div class="row mb12" style="gap:8px">
+            <select class="select" style="width:105px"><option>GET</option><option>POST</option><option>PATCH</option><option>DELETE</option></select>
+            <input class="input mono flex1" value="/v1/projects/ATL/issues?state=open&amp;sla=breached&amp;limit=20">
+            <button class="btn btn--primary"><i data-i="play"></i> Send</button>
+          </div>
+          <pre class="code"><span class="c"># curl</span>
+curl <span class="s">'https://api.snag.build/v1/projects/ATL/issues?state=open&amp;sla=breached'</span> \
+  -H <span class="s">'Authorization: Bearer snag_pat_7f21…a04c'</span> \
+  -H <span class="s">'Snag-Version: 2026-06-01'</span></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Response</h3>
+          <span class="pill pill--open">200 OK</span><span class="pill">86 ms</span><span class="pill mono">x-ratelimit-remaining: 4,912</span></div>
+        <div class="card__body">
+          <pre class="code">{
+  <span class="f">"data"</span>: [
+    {
+      <span class="f">"key"</span>: <span class="s">"ATL-4471"</span>,
+      <span class="f">"title"</span>: <span class="s">"Checkout crashes when promo code contains a hyphen"</span>,
+      <span class="f">"state"</span>: <span class="s">"in_progress"</span>,
+      <span class="f">"priority"</span>: <span class="s">"urgent"</span>,
+      <span class="f">"severity"</span>: <span class="s">"s1"</span>,
+      <span class="f">"component"</span>: <span class="s">"checkout"</span>,
+      <span class="f">"labels"</span>: [<span class="s">"regression"</span>, <span class="s">"payments"</span>],
+      <span class="f">"assignees"</span>: [<span class="s">"rae"</span>, <span class="s">"dev"</span>],
+      <span class="f">"affected_users"</span>: <span class="n">31</span>,
+      <span class="f">"sla"</span>: {
+        <span class="f">"first_response"</span>: { <span class="f">"met"</span>: <span class="n">true</span>, <span class="f">"elapsed_s"</span>: <span class="n">660</span> },
+        <span class="f">"resolution"</span>:     { <span class="f">"met"</span>: <span class="n">false</span>, <span class="f">"breached_by_s"</span>: <span class="n">2400</span> }
+      },
+      <span class="f">"environment"</span>: { <span class="f">"browser"</span>: <span class="s">"Chrome 128"</span>, <span class="f">"release"</span>: <span class="s">"4.11.2"</span> },
+      <span class="f">"links"</span>: { <span class="f">"self"</span>: <span class="s">"/v1/issues/ATL-4471"</span>, <span class="f">"html"</span>: <span class="s">"https://northwind.snag.build/ATL-4471"</span> },
+      <span class="f">"created_at"</span>: <span class="s">"2026-08-17T05:12:44Z"</span>
+    }
+  ],
+  <span class="f">"page"</span>: { <span class="f">"cursor"</span>: <span class="s">"eyJpZCI6NDQ3MX0"</span>, <span class="f">"has_more"</span>: <span class="n">true</span> }
+}</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="link" style="font-size:15px;color:var(--accent)"></i><h3>Webhook endpoints</h3>
+          <button class="btn btn--sm" style="margin-left:auto"><i data-i="plus"></i> Add endpoint</button></div>
+        <table class="table">
+          <thead><tr><th>Endpoint</th><th>Events</th><th class="t-right">Success 24h</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="mono t-xs">https://hooks.northwind.dev/snag</td><td class="t-xs t-dim">issue.*, comment.created</td>
+              <td class="t-right num t-ok">100%</td><td><span class="pill pill--open"><span class="dot"></span>Healthy</span></td>
+              <td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></td></tr>
+            <tr><td class="mono t-xs">https://ci.northwind.dev/snag-gate</td><td class="t-xs t-dim">release.*, issue.resolved</td>
+              <td class="t-right num t-ok">99.4%</td><td><span class="pill pill--open"><span class="dot"></span>Healthy</span></td>
+              <td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></td></tr>
+            <tr><td class="mono t-xs">https://legacy.partner.io/inbound</td><td class="t-xs t-dim">issue.created</td>
+              <td class="t-right num t-danger">62%</td><td><span class="pill pill--critical"><span class="dot"></span>Failing</span></td>
+              <td class="t-right"><button class="btn btn--sm">Replay 14</button></td></tr>
+          </tbody>
+        </table>
+        <div class="card__foot"><i data-i="shield" style="font-size:13px;color:var(--accent)"></i>
+          <span>Payloads are signed with HMAC-SHA256 in <code class="inline">Snag-Signature</code>; failures retry with exponential backoff for 24 hours.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Recent deliveries</h3></div>
+        <table class="table table--compact">
+          <thead><tr><th>Event</th><th>Endpoint</th><th>Code</th><th>Duration</th><th>When</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="mono t-xs">issue.state_changed</td><td class="t-xs t-dim">hooks.northwind.dev</td><td><span class="pill pill--open">200</span></td><td class="num t-xs">112 ms</td><td class="t-xs t-dim">2 min ago</td><td class="t-right"><button class="btn btn--sm btn--ghost t-xs">View</button></td></tr>
+            <tr><td class="mono t-xs">comment.created</td><td class="t-xs t-dim">hooks.northwind.dev</td><td><span class="pill pill--open">200</span></td><td class="num t-xs">88 ms</td><td class="t-xs t-dim">18 min ago</td><td class="t-right"><button class="btn btn--sm btn--ghost t-xs">View</button></td></tr>
+            <tr><td class="mono t-xs">issue.created</td><td class="t-xs t-dim">legacy.partner.io</td><td><span class="pill pill--critical">504</span></td><td class="num t-xs">30.0 s</td><td class="t-xs t-dim">22 min ago</td><td class="t-right"><button class="btn btn--sm t-xs">Replay</button></td></tr>
+            <tr><td class="mono t-xs">release.promoted</td><td class="t-xs t-dim">ci.northwind.dev</td><td><span class="pill pill--open">202</span></td><td class="num t-xs">204 ms</td><td class="t-xs t-dim">2 h ago</td><td class="t-right"><button class="btn btn--sm btn--ghost t-xs">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack sticky-top">
+      <div class="card">
+        <div class="card__head"><h3>Access tokens</h3><span class="pill num">4</span></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb8"><div class="row row--between"><span class="t-sm t-bold">CI pipeline</span><span class="pill pill--open">Active</span></div>
+            <div class="mono t-xs t-dim2 mt4">snag_pat_7f21••••••••a04c</div>
+            <div class="t-xs t-dim mt4">issues:write, releases:write · expires in 82 days</div></div>
+          <div class="panel mb8"><div class="row row--between"><span class="t-sm t-bold">Status page sync</span><span class="pill pill--open">Active</span></div>
+            <div class="mono t-xs t-dim2 mt4">snag_pat_c410••••••••99e1</div>
+            <div class="t-xs t-dim mt4">issues:read · never expires</div></div>
+          <div class="panel" style="border-color:color-mix(in srgb,var(--warn) 32%,transparent)">
+            <div class="row row--between"><span class="t-sm t-bold">Legacy importer</span><span class="pill pill--triage">Expiring</span></div>
+            <div class="mono t-xs t-dim2 mt4">snag_pat_88ba••••••••0f3d</div>
+            <div class="t-xs t-warn mt4">Unused for 90 days · expires in 3 days</div></div>
+        </div>
+        <div class="card__foot"><button class="btn btn--sm btn--block">Manage tokens</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Rate limits</h3></div>
+        <div class="card__body" style="padding:14px">
+          <div class="row row--between mb4"><span class="t-xs t-dim2">REST · 5,000/h</span><span class="t-xs mono">4,912 left</span></div>
+          <div class="meter mb12"><i style="width:2%;background:var(--ok)"></i></div>
+          <div class="row row--between mb4"><span class="t-xs t-dim2">GraphQL · 2,000 points/h</span><span class="t-xs mono">1,640 left</span></div>
+          <div class="meter mb12"><i style="width:18%;background:var(--ok)"></i></div>
+          <div class="row row--between mb4"><span class="t-xs t-dim2">Search · 60/min</span><span class="t-xs mono">51 left</span></div>
+          <div class="meter"><i style="width:15%;background:var(--ok)"></i></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Official SDKs</h3></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb6 row" style="gap:9px;padding:9px 11px"><span class="tag">ts</span><span class="t-sm flex1 mono">@snag/sdk</span><span class="t-xs t-dim2">v3.2.0</span></div>
+          <div class="panel mb6 row" style="gap:9px;padding:9px 11px"><span class="tag">py</span><span class="t-sm flex1 mono">snag-python</span><span class="t-xs t-dim2">v2.8.1</span></div>
+          <div class="panel mb6 row" style="gap:9px;padding:9px 11px"><span class="tag">go</span><span class="t-sm flex1 mono">snag-go</span><span class="t-xs t-dim2">v1.9.4</span></div>
+          <div class="panel row" style="gap:9px;padding:9px 11px"><span class="tag">cli</span><span class="t-sm flex1 mono">snag</span><span class="t-xs t-dim2">v0.14</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Versioning</h3></div>
+        <div class="card__body" style="padding:14px">
+          <p class="t-xs t-dim" style="line-height:1.7">Dated versions via the <code class="inline">Snag-Version</code> header. Breaking changes ship as a new date; old dates stay supported for 24 months.</p>
+          <div class="col mt12" style="gap:5px">
+            <div class="row t-xs" style="gap:7px"><span class="pill pill--brand">current</span><span class="mono">2026-06-01</span></div>
+            <div class="row t-xs" style="gap:7px"><span class="pill">stable</span><span class="mono">2025-11-15</span></div>
+            <div class="row t-xs" style="gap:7px"><span class="pill" style="background:var(--warn-bg);color:var(--warn)">sunset</span><span class="mono">2024-09-01</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

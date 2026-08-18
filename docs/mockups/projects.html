@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Projects mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="projects">
+<main class="main">
+<div class="container container--wide">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Portfolio</div>
+      <h1>Projects</h1>
+      <p>Eight projects across four teams. Health is computed from SLA compliance, regression count and backlog trend.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="segmented"><button class="on">Grid</button><button>Table</button></div>
+      <button class="btn btn--sm"><i data-i="archive"></i> Archived <span class="pill num">3</span></button>
+      <button class="btn btn--primary btn--sm" onclick="location.href='project-new.html'"><i data-i="plus"></i> New project</button>
+    </div>
+  </div>
+
+  <div class="grid g3 mb20">
+    <a class="card card--glow" href="issues.html">
+      <div class="card__body">
+        <div class="row row--between mb12">
+          <div class="row" style="gap:10px">
+            <div class="empty__icon" style="margin:0;width:38px;height:38px"><i data-i="monitor" style="font-size:19px"></i></div>
+            <div><h3>Atlas Platform</h3><div class="t-xs t-dim2 mono">ATL · web</div></div>
+          </div>
+          <span class="pill pill--critical">At risk</span>
+        </div>
+        <div class="grid g3 mb12" style="gap:8px">
+          <div><div class="t-xs t-dim2">OPEN</div><div class="t-lg t-bold num">248</div></div>
+          <div><div class="t-xs t-dim2">SLA</div><div class="t-lg t-bold num t-danger">81%</div></div>
+          <div><div class="t-xs t-dim2">MTTR</div><div class="t-lg t-bold num">2.4d</div></div>
+        </div>
+        <div class="meter mb12"><i style="width:52%;background:var(--danger)"></i><i style="width:20%;background:var(--warn)"></i><i style="width:28%;background:var(--ok)"></i></div>
+        <div class="row row--between">
+          <div class="row" style="gap:6px"><i data-i="github" style="font-size:13px;color:var(--ink-3)"></i><span class="t-xs t-dim mono">northwind/atlas-web</span></div>
+          <div class="avatar-stack"><span class="avatar avatar--sm v4">RO</span><span class="avatar avatar--sm v2">DP</span><span class="avatar avatar--sm v3">MT</span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="issues.html">
+      <div class="card__body">
+        <div class="row row--between mb12">
+          <div class="row" style="gap:10px">
+            <div class="empty__icon" style="margin:0;width:38px;height:38px"><i data-i="db" style="font-size:19px"></i></div>
+            <div><h3>Atlas API</h3><div class="t-xs t-dim2 mono">API · backend</div></div>
+          </div>
+          <span class="pill pill--open">Healthy</span>
+        </div>
+        <div class="grid g3 mb12" style="gap:8px">
+          <div><div class="t-xs t-dim2">OPEN</div><div class="t-lg t-bold num">64</div></div>
+          <div><div class="t-xs t-dim2">SLA</div><div class="t-lg t-bold num t-ok">99%</div></div>
+          <div><div class="t-xs t-dim2">MTTR</div><div class="t-lg t-bold num">1.9d</div></div>
+        </div>
+        <div class="meter mb12"><i style="width:14%;background:var(--danger)"></i><i style="width:16%;background:var(--warn)"></i><i style="width:70%;background:var(--ok)"></i></div>
+        <div class="row row--between">
+          <div class="row" style="gap:6px"><i data-i="branch" style="font-size:13px;color:var(--ink-3)"></i><span class="t-xs t-dim mono">gitlab/atlas-api</span></div>
+          <div class="avatar-stack"><span class="avatar avatar--sm v2">DP</span><span class="avatar avatar--sm v6">JK</span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="issues.html">
+      <div class="card__body">
+        <div class="row row--between mb12">
+          <div class="row" style="gap:10px">
+            <div class="empty__icon" style="margin:0;width:38px;height:38px"><i data-i="smartphone" style="font-size:19px"></i></div>
+            <div><h3>Northwind Mobile</h3><div class="t-xs t-dim2 mono">MOB · ios + android</div></div>
+          </div>
+          <span class="pill pill--triage">Watch</span>
+        </div>
+        <div class="grid g3 mb12" style="gap:8px">
+          <div><div class="t-xs t-dim2">OPEN</div><div class="t-lg t-bold num">112</div></div>
+          <div><div class="t-xs t-dim2">SLA</div><div class="t-lg t-bold num t-warn">91%</div></div>
+          <div><div class="t-xs t-dim2">CRASH-FREE</div><div class="t-lg t-bold num">99.4%</div></div>
+        </div>
+        <div class="meter mb12"><i style="width:30%;background:var(--danger)"></i><i style="width:24%;background:var(--warn)"></i><i style="width:46%;background:var(--ok)"></i></div>
+        <div class="row row--between">
+          <div class="row" style="gap:6px"><i data-i="github" style="font-size:13px;color:var(--ink-3)"></i><span class="t-xs t-dim mono">northwind/mobile</span></div>
+          <div class="avatar-stack"><span class="avatar avatar--sm v5">AR</span><span class="avatar avatar--sm v3">MT</span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="issues.html">
+      <div class="card__body">
+        <div class="row row--between mb12">
+          <div class="row" style="gap:10px">
+            <div class="empty__icon" style="margin:0;width:38px;height:38px"><i data-i="palette" style="font-size:19px"></i></div>
+            <div><h3>Design System</h3><div class="t-xs t-dim2 mono">DS · library</div></div>
+          </div>
+          <span class="pill pill--open">Healthy</span>
+        </div>
+        <div class="grid g3 mb12" style="gap:8px">
+          <div><div class="t-xs t-dim2">OPEN</div><div class="t-lg t-bold num">18</div></div>
+          <div><div class="t-xs t-dim2">SLA</div><div class="t-lg t-bold num t-ok">100%</div></div>
+          <div><div class="t-xs t-dim2">MTTR</div><div class="t-lg t-bold num">0.9d</div></div>
+        </div>
+        <div class="meter mb12"><i style="width:6%;background:var(--danger)"></i><i style="width:10%;background:var(--warn)"></i><i style="width:84%;background:var(--ok)"></i></div>
+        <div class="row row--between">
+          <div class="row" style="gap:6px"><i data-i="github" style="font-size:13px;color:var(--ink-3)"></i><span class="t-xs t-dim mono">northwind/ds</span></div>
+          <div class="avatar-stack"><span class="avatar avatar--sm v6">JK</span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="issues.html">
+      <div class="card__body">
+        <div class="row row--between mb12">
+          <div class="row" style="gap:10px">
+            <div class="empty__icon" style="margin:0;width:38px;height:38px"><i data-i="terminal" style="font-size:19px"></i></div>
+            <div><h3>Data Pipeline</h3><div class="t-xs t-dim2 mono">DAT · internal</div></div>
+          </div>
+          <span class="pill pill--open">Healthy</span>
+        </div>
+        <div class="grid g3 mb12" style="gap:8px">
+          <div><div class="t-xs t-dim2">OPEN</div><div class="t-lg t-bold num">31</div></div>
+          <div><div class="t-xs t-dim2">SLA</div><div class="t-lg t-bold num t-ok">96%</div></div>
+          <div><div class="t-xs t-dim2">MTTR</div><div class="t-lg t-bold num">3.2d</div></div>
+        </div>
+        <div class="meter mb12"><i style="width:10%;background:var(--danger)"></i><i style="width:22%;background:var(--warn)"></i><i style="width:68%;background:var(--ok)"></i></div>
+        <div class="row row--between">
+          <div class="row" style="gap:6px"><i data-i="branch" style="font-size:13px;color:var(--ink-3)"></i><span class="t-xs t-dim mono">gitlab/pipeline</span></div>
+          <div class="avatar-stack"><span class="avatar avatar--sm v6">JK</span><span class="avatar avatar--sm v2">DP</span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="project-new.html" style="border-style:dashed;background:transparent;display:grid;place-items:center;min-height:210px">
+      <div class="t-center">
+        <div class="empty__icon"><i data-i="plus" style="font-size:24px"></i></div>
+        <h3>New project</h3>
+        <p class="t-xs t-dim mt4">Start from a template or import from GitHub, Jira or Linear</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>All projects</h3><span class="sub">· sortable table view</span></div>
+    <table class="table">
+      <thead><tr><th>Project</th><th>Key</th><th>Lead</th><th>Repositories</th><th class="t-right">Open</th><th class="t-right">Triage</th>
+        <th class="t-right">Regressions</th><th class="t-right">SLA</th><th>Health</th></tr></thead>
+      <tbody>
+        <tr><td class="t-bold">Atlas Platform</td><td class="mono t-dim">ATL</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v4">RO</span>Rae Okonjo</span></td>
+          <td class="t-dim t-xs mono">atlas-web, atlas-ui</td><td class="t-right num">248</td><td class="t-right num t-warn">31</td><td class="t-right num t-danger">18</td>
+          <td class="t-right num t-danger">81%</td><td><span class="pill pill--critical">At risk</span></td></tr>
+        <tr><td class="t-bold">Atlas API</td><td class="mono t-dim">API</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v2">DP</span>Dev Patel</span></td>
+          <td class="t-dim t-xs mono">atlas-api</td><td class="t-right num">64</td><td class="t-right num">4</td><td class="t-right num">2</td>
+          <td class="t-right num t-ok">99%</td><td><span class="pill pill--open">Healthy</span></td></tr>
+        <tr><td class="t-bold">Northwind Mobile</td><td class="mono t-dim">MOB</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v5">AR</span>Ana Ruiz</span></td>
+          <td class="t-dim t-xs mono">mobile</td><td class="t-right num">112</td><td class="t-right num t-warn">19</td><td class="t-right num">7</td>
+          <td class="t-right num t-warn">91%</td><td><span class="pill pill--triage">Watch</span></td></tr>
+        <tr><td class="t-bold">Design System</td><td class="mono t-dim">DS</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v6">JK</span>Jun Kim</span></td>
+          <td class="t-dim t-xs mono">ds</td><td class="t-right num">18</td><td class="t-right num">1</td><td class="t-right num">0</td>
+          <td class="t-right num t-ok">100%</td><td><span class="pill pill--open">Healthy</span></td></tr>
+        <tr><td class="t-bold">Data Pipeline</td><td class="mono t-dim">DAT</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v6">JK</span>Jun Kim</span></td>
+          <td class="t-dim t-xs mono">pipeline, dbt-models</td><td class="t-right num">31</td><td class="t-right num">3</td><td class="t-right num">1</td>
+          <td class="t-right num t-ok">96%</td><td><span class="pill pill--open">Healthy</span></td></tr>
+        <tr><td class="t-bold">Marketing Site</td><td class="mono t-dim">WWW</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v3">MT</span>Milo Tan</span></td>
+          <td class="t-dim t-xs mono">www</td><td class="t-right num">9</td><td class="t-right num">0</td><td class="t-right num">0</td>
+          <td class="t-right num t-ok">100%</td><td><span class="pill pill--open">Healthy</span></td></tr>
+        <tr><td class="t-bold">Partner Portal <span class="pill pill--outline">Public</span></td><td class="mono t-dim">PTL</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v5">AR</span>Ana Ruiz</span></td>
+          <td class="t-dim t-xs mono">portal</td><td class="t-right num">47</td><td class="t-right num t-warn">12</td><td class="t-right num">3</td>
+          <td class="t-right num">94%</td><td><span class="pill pill--triage">Watch</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

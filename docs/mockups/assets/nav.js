@@ -1,0 +1,81 @@
+/* SNAG — single source of truth for navigation + the index gallery. */
+window.SNAG_NAV = [
+  { group: "Workspace", items: [
+    { id:"dashboard",   href:"dashboard.html",   label:"Dashboard",   icon:"home",
+      desc:"Personal command centre: assigned work, SLA breaches, mentions, deploy health and a live activity river." },
+    { id:"inbox",       href:"inbox.html",       label:"Inbox",       icon:"inbox", count:"12",
+      desc:"Unified notification inbox with subscription reasons, snooze, bulk triage and keyboard-only flow." },
+    { id:"search",      href:"search.html",      label:"Search",      icon:"search",
+      desc:"Global search with the SnagQL query language, saved views, facets and cross-project scope." },
+  ]},
+  { group: "Work", items: [
+    { id:"issues",      href:"issues.html",      label:"Issues",      icon:"bug", count:"248",
+      desc:"The core issue list: grouping, saved filters, inline edit, bulk actions, density modes and column config." },
+    { id:"issue-detail",href:"issue-detail.html",label:"Issue detail",icon:"file",
+      desc:"A single bug: reproduction steps, stack trace, session replay, linked PRs, duplicates, activity and comments." },
+    { id:"issue-new",   href:"issue-new.html",   label:"Report a bug",icon:"plus",
+      desc:"Structured report composer with templates, environment capture, severity matrix and duplicate detection." },
+    { id:"triage",      href:"triage.html",      label:"Triage queue", icon:"filter", count:"31",
+      desc:"Rapid triage cockpit — one issue at a time, keyboard shortcuts, ML duplicate/severity suggestions." },
+    { id:"board",       href:"board.html",       label:"Board",       icon:"columns",
+      desc:"Kanban with swimlanes, WIP limits, drag-and-drop and inline card composition." },
+    { id:"cycles",      href:"cycles.html",      label:"Cycles",      icon:"cycle",
+      desc:"Time-boxed sprints with burndown, scope-change tracking, capacity planning and auto-rollover." },
+    { id:"roadmap",     href:"roadmap.html",     label:"Roadmap",     icon:"map",
+      desc:"Quarter timeline of initiatives and epics with dependency arrows, health signals and progress bars." },
+    { id:"releases",    href:"releases.html",    label:"Releases",    icon:"rocket",
+      desc:"Version registry: release notes, regression gates, affected/fixed versions and rollout status." },
+  ]},
+  { group: "Insight", items: [
+    { id:"reports",     href:"reports.html",     label:"Reports",     icon:"chart",
+      desc:"Analytics: bug flow, MTTR, escape rate, defect density by component, SLA compliance, cohort ageing." },
+  ]},
+  { group: "Projects", items: [
+    { id:"projects",    href:"projects.html",    label:"All projects", icon:"folder",
+      desc:"Portfolio view of every project with health, open bug counts, owners and connected repositories." },
+    { id:"project-new", href:"project-new.html", label:"New project",  icon:"plus-square",
+      desc:"Guided project creation: key, template, repository linking, issue types and default workflow." },
+    { id:"project-settings", href:"project-settings.html", label:"Project settings", icon:"sliders",
+      desc:"Per-project config: labels, components, issue types, custom fields, workflow states, SLAs, templates." },
+  ]},
+  { group: "Platform", items: [
+    { id:"integrations",href:"integrations.html",label:"Integrations",icon:"plug",
+      desc:"Directory of GitHub, GitLab, Slack, Sentry, Figma, CI and chat connectors with per-repo mapping." },
+    { id:"automations", href:"automations.html", label:"Automations", icon:"zap",
+      desc:"No-code rule builder — when/if/then triggers, SLA escalation, auto-assign and scheduled jobs." },
+    { id:"api",         href:"api.html",         label:"API & webhooks",icon:"code",
+      desc:"REST + GraphQL explorer, SDK snippets, personal access tokens, webhook deliveries and replay." },
+    { id:"reporter",    href:"reporter-widget.html", label:"Reporter SDK", icon:"monitor",
+      desc:"Embeddable in-app bug reporter: screenshot annotation, console/network capture, session metadata." },
+  ]},
+  { group: "Organisation", items: [
+    { id:"team",        href:"team.html",        label:"Team & roles", icon:"users",
+      desc:"Members, groups, granular role matrix, invitations, SCIM provisioning and audit of access changes." },
+    { id:"workspace-settings", href:"workspace-settings.html", label:"Workspace", icon:"building",
+      desc:"Org profile, billing and plans, SSO/SAML, security policy, data residency, audit log, export." },
+    { id:"profile-settings",   href:"profile-settings.html",   label:"My settings", icon:"user",
+      desc:"Profile, notification matrix, theme, keyboard map, connected accounts and active sessions." },
+  ]},
+];
+
+/* Pages that live outside the app shell (auth, marketing, reference). */
+window.SNAG_EXTRA = [
+  { group:"Entry & identity", items:[
+    { id:"login",    href:"login.html",    label:"Sign in",        icon:"lock",
+      desc:"Email + password, passkey, and SSO sign-in with a branded split-screen and error states." },
+    { id:"register", href:"register.html", label:"Create account", icon:"user-plus",
+      desc:"Registration with live password strength, workspace slug reservation and OAuth shortcuts." },
+    { id:"forgot",   href:"forgot-password.html", label:"Password recovery", icon:"key",
+      desc:"Reset request, email-sent confirmation, new-password form and 2FA challenge, all in one flow." },
+    { id:"onboarding", href:"onboarding.html", label:"Onboarding wizard", icon:"rocket",
+      desc:"Five-step setup: workspace, teammates, first project, repository connect and reporter install." },
+  ]},
+  { group:"Reference", items:[
+    { id:"design-system", href:"design-system.html", label:"Design system", icon:"palette",
+      desc:"Brand marks in light and dark, colour ramp, type scale, component inventory and motion rules." },
+    { id:"mobile",        href:"mobile.html",        label:"Mobile & responsive", icon:"smartphone",
+      desc:"Phone-sized frames for inbox, issue detail, quick capture and the on-call triage flow." },
+    { id:"gap-analysis",  href:"gap-analysis.html",  label:"Gap analysis", icon:"grid",
+      desc:"Feature parity matrix against GitHub Issues, GitLab, Jira and Linear, plus Snag's differentiators." },
+  ]},
+];

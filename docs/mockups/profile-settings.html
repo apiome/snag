@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My settings · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. My settings mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="profile-settings">
+<main class="main">
+<div class="container container--narrow">
+  <div class="page-head">
+    <div class="page-head__text"><h1>My settings</h1><p>Preferences apply everywhere you use Snag.</p></div>
+    <div class="page-head__actions"><button class="btn btn--primary btn--sm">Save</button></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on">Profile</button><button class="tab">Notifications</button><button class="tab">Appearance</button>
+    <button class="tab">Keyboard</button><button class="tab">Connected accounts</button><button class="tab">Sessions</button>
+  </div>
+
+  <div class="stack-lg">
+    <div class="card">
+      <div class="card__head"><h3>Profile</h3></div>
+      <div class="card__body">
+        <div class="row mb20" style="gap:16px">
+          <span class="avatar avatar--xl v4">RO</span>
+          <div class="flex1">
+            <div class="row" style="gap:8px"><button class="btn btn--sm">Upload photo</button><button class="btn btn--sm btn--ghost">Remove</button></div>
+            <div class="hint">PNG or JPG, at least 256 × 256. Falls back to your initials on a brand gradient.</div>
+          </div>
+        </div>
+        <div class="grid g2" style="gap:16px">
+          <div class="field mb0"><label class="label">Display name</label><input class="input" value="Rae Okonjo"></div>
+          <div class="field mb0"><label class="label">Username</label><div class="input-group"><input class="input mono" value="rae"><span class="addon">@northwind</span></div></div>
+        </div>
+        <div class="grid g2 mt16" style="gap:16px">
+          <div class="field mb0"><label class="label">Email</label><input class="input" value="rae@northwind.dev" disabled style="opacity:.65">
+            <div class="hint">Managed by SSO · change it in Okta</div></div>
+          <div class="field mb0"><label class="label">Job title</label><input class="input" value="Staff Engineer, Platform"></div>
+        </div>
+        <div class="grid g2 mt16" style="gap:16px">
+          <div class="field mb0"><label class="label">Timezone</label><select class="select"><option>Europe/Berlin (UTC+2)</option><option>UTC</option></select></div>
+          <div class="field mb0"><label class="label">Working hours</label><input class="input" value="09:00 – 18:00, Mon–Fri">
+            <div class="hint">Used for SLA business-hours and auto-assignment</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Notification matrix</h3><span class="sub">· per event, per channel</span></div>
+      <div style="overflow-x:auto">
+      <table class="table" style="min-width:640px">
+        <thead><tr><th>Event</th><th class="t-center">In-app</th><th class="t-center">Email</th><th class="t-center">Slack</th><th class="t-center">Push</th></tr></thead>
+        <tbody>
+          <tr><td class="t-bold">Assigned to me</td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td></tr>
+          <tr><td class="t-bold">Mentioned</td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td></tr>
+          <tr><td class="t-bold">SLA breach on my issues</td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td></tr>
+          <tr><td class="t-bold">Comment on watched issue</td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td></tr>
+          <tr><td class="t-bold">State changed</td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td></tr>
+          <tr><td class="t-bold">Release promoted</td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td></tr>
+          <tr><td class="t-bold">Daily digest</td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td><td class="t-center"><span class="switch on" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td><td class="t-center"><span class="switch" style="margin:0 auto"></span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="card__foot"><i data-i="clock" style="font-size:13px;color:var(--accent)"></i>
+        <span>Quiet hours 20:00–08:00 — only SLA breaches and on-call pages break through.</span>
+        <span class="switch on" style="margin-left:auto"></span></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card__head"><h3>Appearance</h3></div>
+        <div class="card__body">
+          <div class="field"><label class="label">Theme</label>
+            <div class="grid g3" style="gap:9px">
+              <button class="panel t-center" style="border-color:var(--accent)">
+                <div style="height:44px;border-radius:6px;background:linear-gradient(135deg,#080B10,#161D28);border:1px solid var(--border);margin-bottom:8px"></div>
+                <span class="t-xs t-bold">Dark</span></button>
+              <button class="panel t-center">
+                <div style="height:44px;border-radius:6px;background:linear-gradient(135deg,#F3F6FB,#fff);border:1px solid var(--border);margin-bottom:8px"></div>
+                <span class="t-xs t-bold">Light</span></button>
+              <button class="panel t-center">
+                <div style="height:44px;border-radius:6px;background:linear-gradient(135deg,#080B10 50%,#F3F6FB 50%);border:1px solid var(--border);margin-bottom:8px"></div>
+                <span class="t-xs t-bold">System</span></button>
+            </div>
+            <button class="btn btn--sm btn--block mt12" onclick="snagToggleTheme()">Toggle theme now</button>
+          </div>
+          <div class="field"><label class="label">Density</label>
+            <div class="segmented" style="width:100%"><button style="flex:1">Comfortable</button><button class="on" style="flex:1">Compact</button><button style="flex:1">Dense</button></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Reduce motion</strong><span>Disables transitions and parallax</span></div><div class="switch"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>High contrast</strong><span>Stronger borders and focus rings</span></div><div class="switch"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Show priority as icons</strong><span>Otherwise text labels</span></div><div class="switch on"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Keyboard shortcuts</h3><button class="btn btn--sm btn--ghost" style="margin-left:auto">Reset</button></div>
+        <div class="card__body">
+          <table class="table table--compact" style="font-size:12.5px">
+            <tr><td style="padding-left:0">Command palette</td><td class="t-right" style="padding-right:0"><kbd>⌘</kbd> <kbd>K</kbd></td></tr>
+            <tr><td style="padding-left:0">New issue</td><td class="t-right" style="padding-right:0"><kbd>C</kbd></td></tr>
+            <tr><td style="padding-left:0">Go to my issues</td><td class="t-right" style="padding-right:0"><kbd>G</kbd> <kbd>A</kbd></td></tr>
+            <tr><td style="padding-left:0">Go to inbox</td><td class="t-right" style="padding-right:0"><kbd>G</kbd> <kbd>I</kbd></td></tr>
+            <tr><td style="padding-left:0">Triage mode</td><td class="t-right" style="padding-right:0"><kbd>T</kbd></td></tr>
+            <tr><td style="padding-left:0">Assign</td><td class="t-right" style="padding-right:0"><kbd>A</kbd></td></tr>
+            <tr><td style="padding-left:0">Label</td><td class="t-right" style="padding-right:0"><kbd>L</kbd></td></tr>
+            <tr><td style="padding-left:0">Priority</td><td class="t-right" style="padding-right:0"><kbd>P</kbd></td></tr>
+            <tr><td style="padding-left:0">Close issue</td><td class="t-right" style="padding-right:0"><kbd>E</kbd></td></tr>
+            <tr><td style="padding-left:0">Toggle theme</td><td class="t-right" style="padding-right:0"><kbd>⌘</kbd> <kbd>\</kbd></td></tr>
+          </table>
+          <div class="hint">Vim-style bindings available in the keymap dropdown.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card__head"><h3>Connected accounts</h3></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb8 row" style="gap:10px;padding:11px"><i data-i="github" style="font-size:17px"></i>
+            <div class="flex1"><div class="t-sm t-bold">GitHub</div><div class="t-xs t-dim2 mono">@raeokonjo</div></div>
+            <button class="btn btn--sm btn--ghost">Disconnect</button></div>
+          <div class="panel mb8 row" style="gap:10px;padding:11px"><i data-i="slack" style="font-size:17px"></i>
+            <div class="flex1"><div class="t-sm t-bold">Slack</div><div class="t-xs t-dim2">northwind.slack.com</div></div>
+            <button class="btn btn--sm btn--ghost">Disconnect</button></div>
+          <div class="panel row" style="gap:10px;padding:11px"><i data-i="branch" style="font-size:17px;color:var(--ink-4)"></i>
+            <div class="flex1"><div class="t-sm t-bold t-dim">GitLab</div><div class="t-xs t-dim2">Not connected</div></div>
+            <button class="btn btn--sm">Connect</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Active sessions</h3></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb8" style="border-color:var(--accent)"><div class="row" style="gap:9px">
+            <i data-i="monitor" style="font-size:15px;color:var(--accent)"></i>
+            <div class="flex1"><div class="t-sm t-bold">MacBook Pro · Chrome 128</div><div class="t-xs t-dim2">Berlin, DE · 82.14.x.x</div></div>
+            <span class="pill pill--open">This device</span></div></div>
+          <div class="panel mb8"><div class="row" style="gap:9px">
+            <i data-i="smartphone" style="font-size:15px;color:var(--ink-3)"></i>
+            <div class="flex1"><div class="t-sm t-bold">iPhone 15 · Snag iOS</div><div class="t-xs t-dim2">Berlin, DE · 2 hours ago</div></div>
+            <button class="btn btn--sm btn--ghost">Revoke</button></div></div>
+          <div class="panel"><div class="row" style="gap:9px">
+            <i data-i="monitor" style="font-size:15px;color:var(--ink-3)"></i>
+            <div class="flex1"><div class="t-sm t-bold">Linux · Firefox 130</div><div class="t-xs t-dim2">Amsterdam, NL · 6 days ago</div></div>
+            <button class="btn btn--sm btn--ghost">Revoke</button></div></div>
+        </div>
+        <div class="card__foot"><button class="btn btn--sm btn--danger btn--block">Sign out everywhere</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

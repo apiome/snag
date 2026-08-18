@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Dashboard mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="dashboard">
+<main class="main">
+<div class="container">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Tuesday, 17 August</div>
+      <h1>Good morning, Rae</h1>
+      <p>You have <strong class="t-ink">7 issues</strong> assigned, <strong class="t-danger">2 breaching SLA</strong> today, and 3 pull requests waiting on your review.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="segmented"><button class="on">Me</button><button>Team</button><button>Workspace</button></div>
+      <button class="btn"><i data-i="download"></i> Export</button>
+      <button class="btn btn--primary" onclick="location.href='issue-new.html'"><i data-i="plus"></i> Report bug</button>
+    </div>
+  </div>
+
+  <!-- KPI row -->
+  <div class="stat-grid mb20">
+    <div class="stat">
+      <div class="stat__label"><i data-i="bug" style="font-size:13px"></i> Open bugs</div>
+      <div class="stat__value">248</div>
+      <div class="stat__delta down"><i data-i="chevron" style="font-size:12px"></i> 12% vs last week</div>
+      <svg class="stat__spark" viewBox="0 0 96 38" preserveAspectRatio="none"><defs><linearGradient id="sp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FB6EE" stop-opacity=".45"/><stop offset="1" stop-color="#2FB6EE" stop-opacity="0"/></linearGradient></defs><path d="M0 26 12 22 24 28 36 18 48 21 60 12 72 16 84 8 96 11 96 38 0 38Z" fill="url(#sp1)"/><path d="M0 26 12 22 24 28 36 18 48 21 60 12 72 16 84 8 96 11" fill="none" stroke="#2FB6EE" stroke-width="1.8"/></svg>
+    </div>
+    <div class="stat">
+      <div class="stat__label"><i data-i="clock" style="font-size:13px"></i> Median time to fix</div>
+      <div class="stat__value">2.4<span style="font-size:15px;color:var(--ink-3)">d</span></div>
+      <div class="stat__delta up"><i data-i="arrow" style="font-size:12px"></i> 0.6d faster</div>
+      <svg class="stat__spark" viewBox="0 0 96 38" preserveAspectRatio="none"><path d="M0 10 12 14 24 11 36 19 48 16 60 24 72 21 84 27 96 25" fill="none" stroke="#2FD9A5" stroke-width="1.8"/></svg>
+    </div>
+    <div class="stat">
+      <div class="stat__label"><i data-i="alert" style="font-size:13px"></i> SLA at risk</div>
+      <div class="stat__value t-danger">6</div>
+      <div class="stat__delta down">2 already breached</div>
+      <svg class="stat__spark" viewBox="0 0 96 38" preserveAspectRatio="none"><path d="M0 30 12 28 24 24 36 26 48 20 60 22 72 14 84 12 96 6" fill="none" stroke="#FF5F6D" stroke-width="1.8"/></svg>
+    </div>
+    <div class="stat">
+      <div class="stat__label"><i data-i="target" style="font-size:13px"></i> Escape rate</div>
+      <div class="stat__value">3.1<span style="font-size:15px;color:var(--ink-3)">%</span></div>
+      <div class="stat__delta flat">Target ≤ 4%</div>
+      <svg class="stat__spark" viewBox="0 0 96 38" preserveAspectRatio="none"><path d="M0 20 12 18 24 22 36 19 48 20 60 17 72 19 84 16 96 18" fill="none" stroke="#A78BFA" stroke-width="1.8"/></svg>
+    </div>
+  </div>
+
+  <div class="split">
+    <!-- LEFT -->
+    <div class="stack-lg">
+
+      <div class="card">
+        <div class="card__head">
+          <i data-i="bug" style="font-size:15px;color:var(--accent)"></i>
+          <h3>Assigned to you <span class="sub">· 7 open</span></h3>
+          <div class="segmented"><button class="on">Priority</button><button>Updated</button><button>SLA</button></div>
+          <a href="issues.html" class="btn btn--sm btn--ghost">View all <i data-i="chevron-right"></i></a>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--urgent" title="Urgent"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <a href="issue-detail.html">Checkout crashes when promo code contains a hyphen</a>
+              <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+              <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>payments</span>
+            </div>
+            <div class="issue-row__meta">
+              <span class="id">ATL-4471</span><span>·</span><span>opened 4h ago by Milo T.</span><span>·</span>
+              <span class="row" style="gap:4px"><i data-i="comment" style="font-size:12px"></i> 14</span>
+              <span class="row" style="gap:4px"><i data-i="branch" style="font-size:12px"></i> 2</span>
+              <span class="row" style="gap:4px;color:var(--danger)"><i data-i="clock" style="font-size:12px"></i> SLA breached 40m ago</span>
+            </div>
+          </div>
+          <div class="issue-row__right">
+            <span class="pill pill--progress"><span class="dot"></span>In progress</span>
+            <span class="avatar v4">RO</span>
+          </div>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--urgent"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <a href="issue-detail.html">Session tokens rejected after clock skew on EU edge nodes</a>
+              <span class="label-chip" style="color:#A78BFA;border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.12)"><span class="dot"></span>infra</span>
+            </div>
+            <div class="issue-row__meta"><span class="id">ATL-4468</span><span>·</span><span>updated 25m ago</span><span>·</span>
+              <span class="row" style="gap:4px;color:var(--warn)"><i data-i="clock" style="font-size:12px"></i> 2h to SLA</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--triage"><span class="dot"></span>Needs info</span><span class="avatar v4">RO</span></div>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--high"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Dark mode: chart axis labels unreadable at 200% zoom</a>
+              <span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4);background:rgba(47,217,165,.12)"><span class="dot"></span>a11y</span></div>
+            <div class="issue-row__meta"><span class="id">ATL-4402</span><span>·</span><span>in cycle 24</span><span>·</span><span class="row" style="gap:4px"><i data-i="comment" style="font-size:12px"></i> 3</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--open"><span class="dot"></span>Open</span><span class="avatar v4">RO</span></div>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--high"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Webhook retries duplicate on 502 from customer endpoint</a></div>
+            <div class="issue-row__meta"><span class="id">ATL-4390</span><span>·</span><span>blocked by ATL-4201</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--blocked"><span class="dot"></span>Blocked</span><span class="avatar v4">RO</span></div>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--medium"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Search facet counts drift after bulk label rename</a></div>
+            <div class="issue-row__meta"><span class="id">ATL-4344</span><span>·</span><span>awaiting review</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--progress"><span class="dot"></span>In review</span><span class="avatar v4">RO</span></div>
+        </div>
+
+        <div class="card__foot"><span>Showing 5 of 7</span><a href="issues.html" class="t-accent t-bold" style="margin-left:auto">Open the full queue →</a></div>
+      </div>
+
+      <!-- Bug flow chart -->
+      <div class="card">
+        <div class="card__head">
+          <i data-i="chart" style="font-size:15px;color:var(--accent)"></i>
+          <h3>Bug flow <span class="sub">· opened vs. resolved, last 14 days</span></h3>
+          <div class="row" style="gap:12px;margin-left:auto">
+            <span class="row t-xs t-dim" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#FF5F6D"></span>Opened</span>
+            <span class="row t-xs t-dim" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#2FD9A5"></span>Resolved</span>
+            <span class="row t-xs t-dim" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#2FB6EE"></span>Backlog</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <svg viewBox="0 0 720 190" style="width:100%;height:auto">
+            <defs>
+              <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FB6EE" stop-opacity=".28"/><stop offset="1" stop-color="#2FB6EE" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g stroke="currentColor" stroke-opacity=".08" stroke-width="1">
+              <line x1="0" y1="20" x2="720" y2="20"/><line x1="0" y1="60" x2="720" y2="60"/>
+              <line x1="0" y1="100" x2="720" y2="100"/><line x1="0" y1="140" x2="720" y2="140"/>
+            </g>
+            <path d="M10 150 C 60 140, 90 120, 140 128 S 230 96, 290 108 S 400 74, 460 84 S 590 52, 640 46 L 710 40 L 710 160 L 10 160 Z" fill="url(#bl)"/>
+            <path d="M10 150 C 60 140, 90 120, 140 128 S 230 96, 290 108 S 400 74, 460 84 S 590 52, 640 46 L 710 40" fill="none" stroke="#2FB6EE" stroke-width="2.2"/>
+            <g fill="#FF5F6D" fill-opacity=".85">
+              <rect x="18" y="118" width="14" height="42" rx="3"/><rect x="68" y="106" width="14" height="54" rx="3"/>
+              <rect x="118" y="128" width="14" height="32" rx="3"/><rect x="168" y="98" width="14" height="62" rx="3"/>
+              <rect x="218" y="112" width="14" height="48" rx="3"/><rect x="268" y="124" width="14" height="36" rx="3"/>
+              <rect x="318" y="92" width="14" height="68" rx="3"/><rect x="368" y="118" width="14" height="42" rx="3"/>
+              <rect x="418" y="104" width="14" height="56" rx="3"/><rect x="468" y="130" width="14" height="30" rx="3"/>
+              <rect x="518" y="110" width="14" height="50" rx="3"/><rect x="568" y="122" width="14" height="38" rx="3"/>
+              <rect x="618" y="100" width="14" height="60" rx="3"/><rect x="668" y="116" width="14" height="44" rx="3"/>
+            </g>
+            <g fill="#2FD9A5" fill-opacity=".85">
+              <rect x="34" y="130" width="14" height="30" rx="3"/><rect x="84" y="118" width="14" height="42" rx="3"/>
+              <rect x="134" y="110" width="14" height="50" rx="3"/><rect x="184" y="102" width="14" height="58" rx="3"/>
+              <rect x="234" y="96" width="14" height="64" rx="3"/><rect x="284" y="114" width="14" height="46" rx="3"/>
+              <rect x="334" y="86" width="14" height="74" rx="3"/><rect x="384" y="104" width="14" height="56" rx="3"/>
+              <rect x="434" y="92" width="14" height="68" rx="3"/><rect x="484" y="112" width="14" height="48" rx="3"/>
+              <rect x="534" y="88" width="14" height="72" rx="3"/><rect x="584" y="100" width="14" height="60" rx="3"/>
+              <rect x="634" y="80" width="14" height="80" rx="3"/><rect x="684" y="94" width="14" height="66" rx="3"/>
+            </g>
+            <line x1="0" y1="160" x2="720" y2="160" stroke="currentColor" stroke-opacity=".18"/>
+            <g fill="currentColor" fill-opacity=".4" font-size="10" font-family="JetBrains Mono, monospace">
+              <text x="18" y="177">4 Aug</text><text x="218" y="177">8 Aug</text><text x="418" y="177">12 Aug</text><text x="618" y="177">16 Aug</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card__foot">
+          <span><strong class="t-ink">Net −34</strong> this fortnight — the backlog is shrinking for the first time since May.</span>
+          <a href="reports.html" class="t-accent t-bold" style="margin-left:auto">Full reports →</a>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card__head"><i data-i="rocket" style="font-size:15px;color:var(--accent)"></i><h3>Release health</h3></div>
+          <div class="card__body">
+            <div class="row row--between mb8"><span class="t-sm t-bold">v4.12.0 <span class="pill pill--brand">Canary 25%</span></span><span class="t-xs t-dim mono">2h ago</span></div>
+            <div class="meter mb4"><i style="width:78%;background:var(--ok)"></i><i style="width:14%;background:var(--warn)"></i><i style="width:8%;background:var(--danger)"></i></div>
+            <div class="row row--between t-xs t-dim mb16"><span>41 fixed · 7 known issues · 3 regressions</span><span class="t-warn">Gate: warn</span></div>
+
+            <div class="row row--between mb8"><span class="t-sm t-bold">v4.11.3 <span class="pill pill--open">Stable</span></span><span class="t-xs t-dim mono">6d ago</span></div>
+            <div class="meter mb4"><i style="width:96%;background:var(--ok)"></i><i style="width:4%;background:var(--warn)"></i></div>
+            <div class="row row--between t-xs t-dim"><span>112 fixed · 2 known issues</span><span class="t-ok">Gate: pass</span></div>
+          </div>
+          <div class="card__foot"><a href="releases.html" class="t-accent t-bold">All releases →</a></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><i data-i="layers" style="font-size:15px;color:var(--accent)"></i><h3>Defects by component</h3></div>
+          <div class="card__body">
+            <div class="bar-row"><span class="name">Checkout</span><span class="track"><i style="width:88%"></i></span><span class="val">64</span></div>
+            <div class="bar-row"><span class="name">Auth &amp; session</span><span class="track"><i style="width:62%;background:linear-gradient(90deg,#FF9E2C,#FFD24C)"></i></span><span class="val">45</span></div>
+            <div class="bar-row"><span class="name">Dashboard</span><span class="track"><i style="width:47%"></i></span><span class="val">34</span></div>
+            <div class="bar-row"><span class="name">Notifications</span><span class="track"><i style="width:33%"></i></span><span class="val">24</span></div>
+            <div class="bar-row"><span class="name">Billing</span><span class="track"><i style="width:26%;background:linear-gradient(90deg,#FF5F6D,#F472B6)"></i></span><span class="val">19</span></div>
+            <div class="bar-row"><span class="name">Public API</span><span class="track"><i style="width:14%"></i></span><span class="val">10</span></div>
+          </div>
+          <div class="card__foot"><span>Checkout has 3× the defect density of the median component.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT RAIL -->
+    <div class="stack-lg sticky-top">
+
+      <div class="card card--grad">
+        <div class="card__head"><i data-i="sparkle" style="font-size:15px;color:var(--accent)"></i><h3>Snag AI digest</h3><span class="pill pill--brand">Beta</span></div>
+        <div class="card__body">
+          <p class="t-sm t-dim" style="line-height:1.7">Three unlinked reports about <strong class="t-ink">promo-code parsing</strong> look like the same defect as <a href="issue-detail.html" class="t-accent mono">ATL-4471</a>. Merging them would close 2 SLA clocks.</p>
+          <div class="row mt12" style="gap:7px">
+            <button class="btn btn--sm btn--primary"><i data-i="merge"></i> Review merge</button>
+            <button class="btn btn--sm btn--ghost">Dismiss</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="alert" style="font-size:15px;color:var(--danger)"></i><h3>SLA watchlist</h3><span class="pill pill--critical">6</span></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb8" style="border-color:color-mix(in srgb,var(--danger) 30%,transparent);background:var(--danger-bg)">
+            <div class="row row--between"><span class="mono t-xs t-danger">ATL-4471</span><span class="t-xs t-danger t-bold">−40m</span></div>
+            <div class="t-sm mt4 truncate">Checkout crashes on hyphenated promo code</div>
+          </div>
+          <div class="panel mb8" style="border-color:color-mix(in srgb,var(--danger) 30%,transparent);background:var(--danger-bg)">
+            <div class="row row--between"><span class="mono t-xs t-danger">ATL-4455</span><span class="t-xs t-danger t-bold">−12m</span></div>
+            <div class="t-sm mt4 truncate">Invoice PDF renders blank for JP locale</div>
+          </div>
+          <div class="panel mb8"><div class="row row--between"><span class="mono t-xs t-warn">ATL-4468</span><span class="t-xs t-warn t-bold">2h left</span></div>
+            <div class="t-sm mt4 truncate">Session tokens rejected on EU edge</div></div>
+          <div class="panel"><div class="row row--between"><span class="mono t-xs t-warn">ATL-4460</span><span class="t-xs t-warn t-bold">5h left</span></div>
+            <div class="t-sm mt4 truncate">Rate limiter returns 500 instead of 429</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="activity" style="font-size:15px;color:var(--accent)"></i><h3>Activity</h3>
+          <button class="btn btn--sm btn--ghost btn--icon"><i data-i="refresh"></i></button></div>
+        <div class="card__body">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+              <div class="tl-item__text"><strong>Dev Patel</strong> closed <a href="issue-detail.html" class="mono t-accent">ATL-4399</a> as fixed in <span class="mono">v4.12.0</span></div>
+              <div class="tl-item__time">6 minutes ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot brand"><i data-i="branch"></i></div>
+              <div class="tl-item__text"><strong>PR #2214</strong> linked to <a href="issue-detail.html" class="mono t-accent">ATL-4471</a> — checks running</div>
+              <div class="tl-item__time">18 minutes ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot danger"><i data-i="alert"></i></div>
+              <div class="tl-item__text">Sentry raised <strong>47 new events</strong> matching <span class="mono">TypeError: split of null</span></div>
+              <div class="tl-item__time">32 minutes ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot"><i data-i="comment"></i></div>
+              <div class="tl-item__text"><strong>Ana Ruiz</strong> mentioned you on <a href="issue-detail.html" class="mono t-accent">ATL-4402</a></div>
+              <div class="tl-item__time">1 hour ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot"><i data-i="zap"></i></div>
+              <div class="tl-item__text">Automation <strong>Escalate P1 after 4h</strong> paged the on-call rota</div>
+              <div class="tl-item__time">2 hours ago</div></div>
+            <div class="tl-item" style="padding-bottom:0"><div class="tl-item__dot"><i data-i="merge"></i></div>
+              <div class="tl-item__text"><strong>Milo Tan</strong> merged 3 duplicates into <a href="issue-detail.html" class="mono t-accent">ATL-4340</a></div>
+              <div class="tl-item__time">3 hours ago</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="users" style="font-size:15px;color:var(--accent)"></i><h3>Team load</h3></div>
+        <div class="card__body card__body--tight">
+          <div class="row" style="padding:7px 6px;gap:9px"><span class="avatar v4">RO</span><span class="flex1 t-sm">Rae Okonjo</span><span class="meter" style="width:74px"><i style="width:70%;background:var(--grad-brand)"></i></span><span class="t-xs t-dim mono">7</span></div>
+          <div class="row" style="padding:7px 6px;gap:9px"><span class="avatar v2">DP</span><span class="flex1 t-sm">Dev Patel</span><span class="meter" style="width:74px"><i style="width:95%;background:var(--danger)"></i></span><span class="t-xs t-dim mono">11</span></div>
+          <div class="row" style="padding:7px 6px;gap:9px"><span class="avatar v3">MT</span><span class="flex1 t-sm">Milo Tan</span><span class="meter" style="width:74px"><i style="width:40%;background:var(--grad-brand)"></i></span><span class="t-xs t-dim mono">4</span></div>
+          <div class="row" style="padding:7px 6px;gap:9px"><span class="avatar v5">AR</span><span class="flex1 t-sm">Ana Ruiz</span><span class="meter" style="width:74px"><i style="width:55%;background:var(--grad-brand)"></i></span><span class="t-xs t-dim mono">6</span></div>
+          <div class="row" style="padding:7px 6px;gap:9px"><span class="avatar v6">JK</span><span class="flex1 t-sm">Jun Kim</span><span class="meter" style="width:74px"><i style="width:18%;background:var(--ok)"></i></span><span class="t-xs t-dim mono">2</span></div>
+        </div>
+        <div class="card__foot"><span>Dev Patel is over the WIP limit of 8.</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

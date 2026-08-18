@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project settings · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Project settings mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="project-settings">
+<main class="main">
+<div class="container">
+  <div class="crumbs"><a href="projects.html">Projects</a><span class="sep">/</span><a href="issues.html">Atlas Platform</a><span class="sep">/</span><span class="t-ink">Settings</span></div>
+  <div class="page-head">
+    <div class="page-head__text"><h1>Project settings</h1>
+      <p>Atlas Platform · key <span class="mono t-ink">ATL</span> · 248 open issues</p></div>
+    <div class="page-head__actions"><button class="btn btn--sm"><i data-i="copy"></i> Clone config</button>
+      <button class="btn btn--primary btn--sm">Save changes</button></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab">General</button><button class="tab on">Workflow</button><button class="tab">Fields</button>
+    <button class="tab">Labels</button><button class="tab">Components</button><button class="tab">SLA</button>
+    <button class="tab">Templates</button><button class="tab">Access</button><button class="tab">Danger zone</button>
+  </div>
+
+  <div class="stack-lg">
+    <div class="card">
+      <div class="card__head"><i data-i="columns" style="font-size:15px;color:var(--accent)"></i><h3>Workflow states</h3>
+        <span class="sub">· drag to reorder · each state maps to open, closed or in-between</span>
+        <button class="btn btn--sm" style="margin-left:auto"><i data-i="plus"></i> Add state</button></div>
+      <div class="card__body">
+        <div class="col" style="gap:7px">
+          <div class="panel row" style="gap:11px;padding:11px 12px"><i data-i="menu" style="font-size:14px;color:var(--ink-4);cursor:grab"></i>
+            <span class="swatch" style="width:11px;height:11px;border-radius:3px;background:var(--warn)"></span>
+            <div class="flex1"><div class="t-sm t-bold">Triage</div><div class="t-xs t-dim">Entry state · unassigned by default · SLA clock starts</div></div>
+            <span class="pill pill--outline">Open</span><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></div>
+          <div class="panel row" style="gap:11px;padding:11px 12px"><i data-i="menu" style="font-size:14px;color:var(--ink-4);cursor:grab"></i>
+            <span class="swatch" style="width:11px;height:11px;border-radius:3px;background:var(--ink-4)"></span>
+            <div class="flex1"><div class="t-sm t-bold">Backlog</div><div class="t-xs t-dim">SLA paused · auto-archives after 180 days idle</div></div>
+            <span class="pill pill--outline">Open</span><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></div>
+          <div class="panel row" style="gap:11px;padding:11px 12px"><i data-i="menu" style="font-size:14px;color:var(--ink-4);cursor:grab"></i>
+            <span class="swatch" style="width:11px;height:11px;border-radius:3px;background:var(--info)"></span>
+            <div class="flex1"><div class="t-sm t-bold">In progress</div><div class="t-xs t-dim">WIP limit 5 · requires an assignee</div></div>
+            <span class="pill pill--outline">Open</span><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></div>
+          <div class="panel row" style="gap:11px;padding:11px 12px"><i data-i="menu" style="font-size:14px;color:var(--ink-4);cursor:grab"></i>
+            <span class="swatch" style="width:11px;height:11px;border-radius:3px;background:var(--purple)"></span>
+            <div class="flex1"><div class="t-sm t-bold">In review</div><div class="t-xs t-dim">Entered automatically when a linked PR opens</div></div>
+            <span class="pill pill--outline">Open</span><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></div>
+          <div class="panel row" style="gap:11px;padding:11px 12px"><i data-i="menu" style="font-size:14px;color:var(--ink-4);cursor:grab"></i>
+            <span class="swatch" style="width:11px;height:11px;border-radius:3px;background:var(--brand-cyan)"></span>
+            <div class="flex1"><div class="t-sm t-bold">Verify on staging</div><div class="t-xs t-dim">Requires QA role to advance · blocks release gate</div></div>
+            <span class="pill pill--outline">Open</span><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></div>
+          <div class="panel row" style="gap:11px;padding:11px 12px"><i data-i="menu" style="font-size:14px;color:var(--ink-4);cursor:grab"></i>
+            <span class="swatch" style="width:11px;height:11px;border-radius:3px;background:var(--ok)"></span>
+            <div class="flex1"><div class="t-sm t-bold">Resolved</div><div class="t-xs t-dim">Requires a fix version · stops the SLA clock</div></div>
+            <span class="pill pill--closed">Closed</span><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></div>
+          <div class="panel row" style="gap:11px;padding:11px 12px"><i data-i="menu" style="font-size:14px;color:var(--ink-4);cursor:grab"></i>
+            <span class="swatch" style="width:11px;height:11px;border-radius:3px;background:var(--ink-4)"></span>
+            <div class="flex1"><div class="t-sm t-bold">Won't fix / Duplicate</div><div class="t-xs t-dim">Requires a reason and a linked issue for duplicates</div></div>
+            <span class="pill pill--closed">Closed</span><button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button></div>
+        </div>
+        <div class="callout callout--info mt16"><i data-i="alert"></i>
+          <div><strong>Transition rules apply.</strong> Backlog → Resolved is blocked; issues must pass through review and verification. Edit the transition matrix to change this.</div>
+          <button class="btn btn--sm" style="margin-left:auto;flex:0 0 auto">Edit matrix</button></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card__head"><i data-i="tag" style="font-size:15px;color:var(--accent)"></i><h3>Labels</h3><span class="pill num">31</span>
+          <button class="btn btn--sm" style="margin-left:auto"><i data-i="plus"></i></button></div>
+        <div class="card__body">
+          <div class="col" style="gap:6px">
+            <div class="row" style="gap:9px"><span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+              <span class="t-xs t-dim flex1 truncate">Worked in a previous release</span><span class="t-xs t-dim2 mono">18</span></div>
+            <div class="row" style="gap:9px"><span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>payments</span>
+              <span class="t-xs t-dim flex1 truncate">Touches the payment path</span><span class="t-xs t-dim2 mono">44</span></div>
+            <div class="row" style="gap:9px"><span class="label-chip" style="color:#A78BFA;border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.12)"><span class="dot"></span>infra</span>
+              <span class="t-xs t-dim flex1 truncate">Platform and deployment</span><span class="t-xs t-dim2 mono">27</span></div>
+            <div class="row" style="gap:9px"><span class="label-chip" style="color:#2FD9A5;border-color:rgba(47,217,165,.4);background:rgba(47,217,165,.12)"><span class="dot"></span>a11y</span>
+              <span class="t-xs t-dim flex1 truncate">Accessibility defect</span><span class="t-xs t-dim2 mono">22</span></div>
+            <div class="row" style="gap:9px"><span class="label-chip" style="color:#F472B6;border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.12)"><span class="dot"></span>security</span>
+              <span class="t-xs t-dim flex1 truncate">Restricted visibility on create</span><span class="t-xs t-dim2 mono">6</span></div>
+            <div class="row" style="gap:9px"><span class="label-chip" style="color:#2FB6EE;border-color:rgba(47,182,238,.4);background:rgba(47,182,238,.12)"><span class="dot"></span>good first issue</span>
+              <span class="t-xs t-dim flex1 truncate">Shown on the public portal</span><span class="t-xs t-dim2 mono">14</span></div>
+          </div>
+        </div>
+        <div class="card__foot"><span>25 more · <a href="#" class="t-accent">bulk rename</a> · <a href="#" class="t-accent">merge labels</a></span></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="layers" style="font-size:15px;color:var(--accent)"></i><h3>Components &amp; owners</h3>
+          <button class="btn btn--sm" style="margin-left:auto"><i data-i="plus"></i></button></div>
+        <div class="card__body">
+          <table class="table table--compact">
+            <thead><tr><th style="padding-left:0">Component</th><th>Default owner</th><th class="t-right" style="padding-right:0">Open</th></tr></thead>
+            <tbody>
+              <tr><td class="t-bold" style="padding-left:0">Checkout</td><td><span class="row" style="gap:5px"><span class="avatar avatar--sm v2">DP</span><span class="t-xs">Dev Patel</span></span></td><td class="t-right num" style="padding-right:0">64</td></tr>
+              <tr><td class="t-bold" style="padding-left:0">Auth &amp; session</td><td><span class="row" style="gap:5px"><span class="avatar avatar--sm v4">RO</span><span class="t-xs">Rae Okonjo</span></span></td><td class="t-right num" style="padding-right:0">45</td></tr>
+              <tr><td class="t-bold" style="padding-left:0">Dashboard</td><td><span class="row" style="gap:5px"><span class="avatar avatar--sm v3">MT</span><span class="t-xs">Milo Tan</span></span></td><td class="t-right num" style="padding-right:0">34</td></tr>
+              <tr><td class="t-bold" style="padding-left:0">Notifications</td><td><span class="row" style="gap:5px"><span class="avatar avatar--sm v5">AR</span><span class="t-xs">Ana Ruiz</span></span></td><td class="t-right num" style="padding-right:0">24</td></tr>
+              <tr><td class="t-bold" style="padding-left:0">Billing</td><td><span class="row" style="gap:5px"><span class="avatar avatar--sm v6">JK</span><span class="t-xs">Jun Kim</span></span></td><td class="t-right num" style="padding-right:0">19</td></tr>
+              <tr><td class="t-bold" style="padding-left:0">Public API</td><td><span class="row" style="gap:5px"><span class="avatar avatar--sm v2">DP</span><span class="t-xs">Dev Patel</span></span></td><td class="t-right num" style="padding-right:0">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card__foot"><span>Auto-routing sends new issues to the component owner.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><i data-i="sliders" style="font-size:15px;color:var(--accent)"></i><h3>Custom fields</h3>
+        <span class="sub">· appear on the report form and are filterable in SnagQL</span>
+        <button class="btn btn--sm" style="margin-left:auto"><i data-i="plus"></i> Add field</button></div>
+      <table class="table">
+        <thead><tr><th>Field</th><th>Type</th><th>Applies to</th><th>Required</th><th>SnagQL key</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="t-bold">Severity</td><td><span class="pill">Select</span></td><td>Bug, Crash</td><td><span class="pill pill--open">Yes</span></td><td class="mono t-xs t-accent">severity:</td><td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="edit"></i></button></td></tr>
+          <tr><td class="t-bold">Reproducibility</td><td><span class="pill">Select</span></td><td>Bug</td><td><span class="pill pill--open">Yes</span></td><td class="mono t-xs t-accent">repro:</td><td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="edit"></i></button></td></tr>
+          <tr><td class="t-bold">Affected users</td><td><span class="pill">Number</span></td><td>All types</td><td><span class="pill">No</span></td><td class="mono t-xs t-accent">affected:</td><td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="edit"></i></button></td></tr>
+          <tr><td class="t-bold">Customer account</td><td><span class="pill">Lookup</span></td><td>All types</td><td><span class="pill">No</span></td><td class="mono t-xs t-accent">account:</td><td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="edit"></i></button></td></tr>
+          <tr><td class="t-bold">Browser / device</td><td><span class="pill">Auto-captured</span></td><td>Bug, Crash</td><td><span class="pill">No</span></td><td class="mono t-xs t-accent">env.browser:</td><td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="edit"></i></button></td></tr>
+          <tr><td class="t-bold">Revenue at risk</td><td><span class="pill">Currency</span></td><td>Incident</td><td><span class="pill">No</span></td><td class="mono t-xs t-accent">revenue:</td><td class="t-right"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="edit"></i></button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><i data-i="clock" style="font-size:15px;color:var(--accent)"></i><h3>SLA policy</h3></div>
+      <table class="table">
+        <thead><tr><th>Priority</th><th>First response</th><th>Resolution</th><th>Business hours</th><th>Escalates to</th></tr></thead>
+        <tbody>
+          <tr><td><span class="row" style="gap:7px"><span class="prio prio--urgent"><i></i><i></i><i></i></span>Urgent</span></td>
+            <td class="num">15 min</td><td class="num">4 h</td><td><span class="pill">24 × 7</span></td><td>On-call rota + #atlas-incidents</td></tr>
+          <tr><td><span class="row" style="gap:7px"><span class="prio prio--high"><i></i><i></i><i></i></span>High</span></td>
+            <td class="num">1 h</td><td class="num">2 business days</td><td><span class="pill">Mon–Fri 08–20 UTC</span></td><td>Component owner</td></tr>
+          <tr><td><span class="row" style="gap:7px"><span class="prio prio--medium"><i></i><i></i><i></i></span>Medium</span></td>
+            <td class="num">1 business day</td><td class="num">10 business days</td><td><span class="pill">Mon–Fri 08–20 UTC</span></td><td>Project lead (weekly digest)</td></tr>
+          <tr><td><span class="row" style="gap:7px"><span class="prio prio--low"><i></i><i></i><i></i></span>Low</span></td>
+            <td class="num">3 business days</td><td><span class="t-dim">No target</span></td><td><span class="pill">Mon–Fri</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="card__foot"><span>SLA clocks pause in Backlog and Needs-info, and resume on the next state change.</span>
+        <button class="btn btn--sm" style="margin-left:auto">Edit policy</button></div>
+    </div>
+
+    <div class="card" style="border-color:color-mix(in srgb,var(--danger) 35%,transparent)">
+      <div class="card__head"><i data-i="alert" style="font-size:15px;color:var(--danger)"></i><h3 class="t-danger">Danger zone</h3></div>
+      <div class="card__body" style="padding:6px 16px">
+        <div class="switch-row"><div class="switch-row__text"><strong>Transfer project</strong><span>Move Atlas Platform to another workspace</span></div><button class="btn btn--sm">Transfer</button></div>
+        <div class="switch-row"><div class="switch-row__text"><strong>Archive project</strong><span>Read-only; issues stay searchable</span></div><button class="btn btn--sm">Archive</button></div>
+        <div class="switch-row"><div class="switch-row__text"><strong>Delete project</strong><span>Permanently removes 2,160 issues and all attachments</span></div><button class="btn btn--sm btn--danger">Delete…</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

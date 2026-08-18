@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Search mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="search">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">SnagQL</div>
+      <h1>Search everything</h1>
+      <p>One query language across issues, comments, attachments, projects, people and releases.</p>
+    </div>
+  </div>
+
+  <div class="card card--grad mb16">
+    <div class="card__body" style="padding:13px">
+      <div class="input-icon"><i data-i="search"></i>
+        <input class="input mono" style="height:46px;font-size:14px" value='label:regression AND component:"Checkout" AND created:>2026-07-01 AND NOT assignee:@me'>
+      </div>
+      <div class="row row--wrap mt12" style="gap:6px">
+        <span class="t-xs t-dim2">Try:</span>
+        <button class="filter-chip mono">is:open sla:breached</button>
+        <button class="filter-chip mono">reporter:customer sort:votes-desc</button>
+        <button class="filter-chip mono">has:attachment type:crash</button>
+        <button class="filter-chip mono">closed:last-7d fix-version:4.12.0</button>
+        <button class="filter-chip mono">text:"cannot read properties"</button>
+        <span class="flex1"></span>
+        <button class="btn btn--sm"><i data-i="sparkle"></i> Natural language</button>
+        <button class="btn btn--sm btn--primary"><i data-i="star"></i> Save as view</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <div class="tabs" style="margin-bottom:0">
+        <button class="tab on">Issues <span class="count">43</span></button>
+        <button class="tab">Comments <span class="count">218</span></button>
+        <button class="tab">Attachments <span class="count">31</span></button>
+        <button class="tab">Projects <span class="count">2</span></button>
+        <button class="tab">People <span class="count">5</span></button>
+        <button class="tab">Releases <span class="count">4</span></button>
+      </div>
+
+      <div class="card">
+        <div class="list-toolbar">
+          <span class="t-sm t-dim flex1"><strong class="t-ink">43 results</strong> in 12 ms</span>
+          <button class="filter-chip"><i data-i="chart"></i> Relevance</button>
+          <button class="filter-chip"><i data-i="download"></i> Export</button>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--urgent"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Checkout crashes when promo code contains a hyphen</a>
+              <span class="pill pill--brand num">99</span></div>
+            <div class="t-sm t-dim mt4">…the <mark style="background:rgba(47,182,238,.25);color:inherit;border-radius:3px;padding:0 3px">regression</mark> was introduced in 4.11.2 when <code class="inline">normaliseCode</code> dropped the hyphen class from its <mark style="background:rgba(47,182,238,.25);color:inherit;border-radius:3px;padding:0 3px">Checkout</mark> parser…</div>
+            <div class="issue-row__meta"><span class="id">ATL-4471</span><span>·</span><span>Checkout</span><span>·</span><span>opened 4h ago</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--progress"><span class="dot"></span>In progress</span></div>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--urgent"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Invoice PDF renders blank for ja-JP locale</a><span class="pill num">87</span></div>
+            <div class="t-sm t-dim mt4">…flagged as a <mark style="background:rgba(47,182,238,.25);color:inherit;border-radius:3px;padding:0 3px">regression</mark> against 4.11.2; the font subset for CJK was dropped from the <mark style="background:rgba(47,182,238,.25);color:inherit;border-radius:3px;padding:0 3px">Checkout</mark> receipt bundle…</div>
+            <div class="issue-row__meta"><span class="id">ATL-4455</span><span>·</span><span>Billing</span><span>·</span><span>1d ago</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--triage"><span class="dot"></span>Needs info</span></div>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--high"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Cart total does not update after discount removal</a><span class="pill num">72</span></div>
+            <div class="t-sm t-dim mt4">…possible duplicate cluster in <mark style="background:rgba(47,182,238,.25);color:inherit;border-radius:3px;padding:0 3px">Checkout</mark>; three reports share the same reducer frame…</div>
+            <div class="issue-row__meta"><span class="id">ATL-4310</span><span>·</span><span>Checkout</span><span>·</span><span>3w ago</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--open"><span class="dot"></span>Open</span></div>
+        </div>
+
+        <div class="issue-row">
+          <span class="prio prio--medium"><i></i><i></i><i></i></span>
+          <div class="issue-row__main">
+            <div class="issue-row__title"><a href="issue-detail.html">Apple Pay sheet dismisses on first tap in Safari 17</a><span class="pill num">64</span></div>
+            <div class="t-sm t-dim mt4">…only reproducible in <mark style="background:rgba(47,182,238,.25);color:inherit;border-radius:3px;padding:0 3px">Checkout</mark> when the wallet flag is enabled…</div>
+            <div class="issue-row__meta"><span class="id">ATL-4225</span><span>·</span><span>Checkout</span><span>·</span><span>5w ago</span></div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--open"><span class="dot"></span>Open</span></div>
+        </div>
+
+        <div class="card__foot"><span>Showing 4 of 43</span><span class="flex1"></span><button class="btn btn--sm">Load more</button></div>
+      </div>
+    </div>
+
+    <div class="stack sticky-top">
+      <div class="card">
+        <div class="card__head"><h3>Facets</h3><button class="btn btn--sm btn--ghost t-xs">Clear</button></div>
+        <div class="card__body">
+          <div class="t-xs t-dim2 t-700 mb8">STATUS</div>
+          <div class="col mb16" style="gap:5px">
+            <label class="check"><input type="checkbox" checked><span class="flex1">Open</span><span class="t-xs t-dim2 mono">43</span></label>
+            <label class="check"><input type="checkbox"><span class="flex1">Closed</span><span class="t-xs t-dim2 mono">126</span></label>
+          </div>
+          <div class="t-xs t-dim2 t-700 mb8">COMPONENT</div>
+          <div class="col mb16" style="gap:5px">
+            <label class="check"><input type="checkbox" checked><span class="flex1">Checkout</span><span class="t-xs t-dim2 mono">28</span></label>
+            <label class="check"><input type="checkbox"><span class="flex1">Billing</span><span class="t-xs t-dim2 mono">9</span></label>
+            <label class="check"><input type="checkbox"><span class="flex1">Auth</span><span class="t-xs t-dim2 mono">6</span></label>
+          </div>
+          <div class="t-xs t-dim2 t-700 mb8">SOURCE</div>
+          <div class="col mb16" style="gap:5px">
+            <label class="check"><input type="checkbox"><span class="flex1">Reporter widget</span><span class="t-xs t-dim2 mono">19</span></label>
+            <label class="check"><input type="checkbox"><span class="flex1">Sentry</span><span class="t-xs t-dim2 mono">12</span></label>
+            <label class="check"><input type="checkbox"><span class="flex1">Support</span><span class="t-xs t-dim2 mono">8</span></label>
+          </div>
+          <div class="t-xs t-dim2 t-700 mb8">CREATED</div>
+          <div class="segmented" style="width:100%"><button style="flex:1">7d</button><button style="flex:1">30d</button><button class="on" style="flex:1">90d</button><button style="flex:1">All</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="book" style="font-size:14px;color:var(--accent)"></i><h3>SnagQL cheatsheet</h3></div>
+        <div class="card__body">
+          <table class="table table--compact" style="font-size:11.8px">
+            <tr><td class="mono t-accent" style="padding-left:0">is:</td><td class="t-dim">open, closed, triaged, duplicate</td></tr>
+            <tr><td class="mono t-accent" style="padding-left:0">sla:</td><td class="t-dim">breached, &lt;24h, met</td></tr>
+            <tr><td class="mono t-accent" style="padding-left:0">has:</td><td class="t-dim">attachment, pr, replay, trace</td></tr>
+            <tr><td class="mono t-accent" style="padding-left:0">reporter:</td><td class="t-dim">customer, internal, bot, @user</td></tr>
+            <tr><td class="mono t-accent" style="padding-left:0">affects-version:</td><td class="t-dim">4.11.2, &gt;=4.10</td></tr>
+            <tr><td class="mono t-accent" style="padding-left:0">text:</td><td class="t-dim">"exact phrase" (full-text)</td></tr>
+            <tr><td class="mono t-accent" style="padding-left:0">AND OR NOT ( )</td><td class="t-dim">boolean grouping</td></tr>
+          </table>
+        </div>
+        <div class="card__foot"><a href="api.html" class="t-accent t-bold t-xs">Same syntax in the API →</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cycles · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Cycles mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="cycles">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Cycle 24 · 4–18 August</div>
+      <h1>Cycles</h1>
+      <p>Two-week time boxes. Unfinished work rolls forward automatically and scope changes are recorded, not hidden.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="archive"></i> Past cycles</button>
+      <button class="btn btn--sm"><i data-i="sliders"></i> Cycle settings</button>
+      <button class="btn btn--primary btn--sm"><i data-i="plus"></i> Plan cycle 25</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Scope</div><div class="stat__value">61<span style="font-size:15px;color:var(--ink-3)">pts</span></div><div class="stat__delta down">+9 added mid-cycle</div></div>
+    <div class="stat"><div class="stat__label">Completed</div><div class="stat__value">42<span style="font-size:15px;color:var(--ink-3)">pts</span></div><div class="stat__delta up">69% of scope</div></div>
+    <div class="stat"><div class="stat__label">Days remaining</div><div class="stat__value">6</div><div class="stat__delta flat">of 14</div></div>
+    <div class="stat"><div class="stat__label">Projected finish</div><div class="stat__value">94<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta up">On track</div></div>
+  </div>
+
+  <div class="split">
+    <div class="stack-lg">
+      <div class="card">
+        <div class="card__head"><i data-i="chart" style="font-size:15px;color:var(--accent)"></i><h3>Burndown</h3>
+          <div class="row" style="gap:12px;margin-left:auto">
+            <span class="row t-xs t-dim" style="gap:5px"><span style="width:14px;height:2px;background:var(--ink-4)"></span>Ideal</span>
+            <span class="row t-xs t-dim" style="gap:5px"><span style="width:14px;height:2px;background:#2FB6EE"></span>Actual</span>
+            <span class="row t-xs t-dim" style="gap:5px"><span style="width:14px;height:2px;background:#FFB43C;"></span>Scope</span>
+          </div></div>
+        <div class="card__body">
+          <svg viewBox="0 0 700 220" style="width:100%;height:auto">
+            <defs><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FB6EE" stop-opacity=".3"/><stop offset="1" stop-color="#2FB6EE" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="currentColor" stroke-opacity=".08"><line x1="40" y1="20" x2="690" y2="20"/><line x1="40" y1="65" x2="690" y2="65"/><line x1="40" y1="110" x2="690" y2="110"/><line x1="40" y1="155" x2="690" y2="155"/><line x1="40" y1="190" x2="690" y2="190"/></g>
+            <g fill="currentColor" fill-opacity=".38" font-size="10" font-family="JetBrains Mono,monospace">
+              <text x="8" y="24">61</text><text x="8" y="69">45</text><text x="8" y="114">30</text><text x="8" y="159">15</text><text x="12" y="194">0</text>
+              <text x="40" y="210">4 Aug</text><text x="240" y="210">8 Aug</text><text x="440" y="210">13 Aug</text><text x="630" y="210">18 Aug</text>
+            </g>
+            <!-- scope line (steps up) -->
+            <path d="M45 20 L200 20 L200 8 L420 8 L420 2 L690 2" fill="none" stroke="#FFB43C" stroke-width="1.6" stroke-dasharray="1 0" opacity=".8"/>
+            <!-- ideal -->
+            <line x1="45" y1="20" x2="690" y2="190" stroke="currentColor" stroke-opacity=".28" stroke-width="1.6" stroke-dasharray="5 5"/>
+            <!-- actual -->
+            <path d="M45 20 L90 24 L135 18 L180 40 L225 46 L270 44 L315 70 L360 82 L405 78 L450 96 L495 120 L540 118 L560 116 L560 220 L45 220 Z" fill="url(#bd)"/>
+            <path d="M45 20 L90 24 L135 18 L180 40 L225 46 L270 44 L315 70 L360 82 L405 78 L450 96 L495 120 L540 118 L560 116" fill="none" stroke="#2FB6EE" stroke-width="2.4"/>
+            <!-- projection -->
+            <path d="M560 116 L690 176" fill="none" stroke="#2FB6EE" stroke-width="2" stroke-dasharray="4 4" opacity=".55"/>
+            <circle cx="560" cy="116" r="4" fill="#2FB6EE"/>
+            <g font-size="10" font-family="Inter,sans-serif"><text x="566" y="108" fill="#2FB6EE">today · 19 pts left</text></g>
+          </svg>
+        </div>
+        <div class="card__foot"><i data-i="alert" style="font-size:13px;color:var(--warn)"></i>
+          <span><strong class="t-ink">Scope grew twice</strong> — 9 points added on 8 and 13 August, both P1 escalations from Checkout.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Cycle contents</h3><span class="sub">· 24 issues</span>
+          <div class="segmented" style="margin-left:auto"><button class="on">By status</button><button>By assignee</button><button>By component</button></div></div>
+        <table class="table">
+          <thead><tr><th>Issue</th><th>Status</th><th>Assignee</th><th class="t-right">Points</th><th class="t-right">Age</th></tr></thead>
+          <tbody>
+            <tr><td><div class="row" style="gap:8px"><span class="prio prio--urgent"><i></i><i></i><i></i></span><span class="mono t-xs t-dim2">ATL-4471</span><a href="issue-detail.html" class="t-bold">Checkout crashes on hyphenated promo code</a></div></td>
+              <td><span class="pill pill--progress"><span class="dot"></span>In progress</span></td><td><span class="avatar avatar--sm v4">RO</span></td><td class="t-right num">3</td><td class="t-right num t-dim">4h</td></tr>
+            <tr><td><div class="row" style="gap:8px"><span class="prio prio--urgent"><i></i><i></i><i></i></span><span class="mono t-xs t-dim2">ATL-4455</span><a href="issue-detail.html" class="t-bold">Invoice PDF blank for ja-JP</a></div></td>
+              <td><span class="pill pill--triage"><span class="dot"></span>Needs info</span></td><td><span class="avatar avatar--sm v5">AR</span></td><td class="t-right num">5</td><td class="t-right num t-dim">1d</td></tr>
+            <tr><td><div class="row" style="gap:8px"><span class="prio prio--high"><i></i><i></i><i></i></span><span class="mono t-xs t-dim2">ATL-4402</span><a href="issue-detail.html" class="t-bold">Chart axis labels unreadable at 200% zoom</a></div></td>
+              <td><span class="pill pill--progress"><span class="dot"></span>In progress</span></td><td><span class="avatar avatar--sm v4">RO</span></td><td class="t-right num">2</td><td class="t-right num t-dim">6d</td></tr>
+            <tr><td><div class="row" style="gap:8px"><span class="prio prio--high"><i></i><i></i><i></i></span><span class="mono t-xs t-dim2">ATL-4344</span><a href="issue-detail.html" class="t-bold">Search facet counts drift</a></div></td>
+              <td><span class="pill pill--progress"><span class="dot"></span>In review</span></td><td><span class="avatar avatar--sm v4">RO</span></td><td class="t-right num">3</td><td class="t-right num t-dim">9d</td></tr>
+            <tr><td><div class="row" style="gap:8px"><span class="prio prio--medium"><i></i><i></i><i></i></span><span class="mono t-xs t-dim2">ATL-4288</span><a href="issue-detail.html" class="t-bold">Rate limit headers missing on 429</a></div></td>
+              <td><span class="pill pill--progress"><span class="dot"></span>In review</span></td><td><span class="avatar avatar--sm v6">JK</span></td><td class="t-right num">2</td><td class="t-right num t-dim">11d</td></tr>
+            <tr><td><div class="row" style="gap:8px"><span class="prio prio--medium"><i></i><i></i><i></i></span><span class="mono t-xs t-dim2">ATL-4188</span><a href="issue-detail.html" class="t-bold">Board drag drops card into wrong column</a></div></td>
+              <td><span class="pill pill--brand"><span class="dot"></span>Verify</span></td><td><span class="avatar avatar--sm v3">MT</span></td><td class="t-right num">3</td><td class="t-right num t-dim">12d</td></tr>
+            <tr><td><div class="row" style="gap:8px"><span class="prio prio--low"><i></i><i></i><i></i></span><span class="mono t-xs t-dim2">ATL-4399</span><a href="issue-detail.html" style="color:var(--ink-3);text-decoration:line-through">Session list shows stale device names</a></div></td>
+              <td><span class="pill pill--closed"><span class="dot"></span>Done</span></td><td><span class="avatar avatar--sm v2">DP</span></td><td class="t-right num">2</td><td class="t-right num t-dim">—</td></tr>
+          </tbody>
+        </table>
+        <div class="card__foot"><span>Showing 7 of 24</span><a href="issues.html" class="t-accent t-bold" style="margin-left:auto">Open in list view →</a></div>
+      </div>
+    </div>
+
+    <div class="stack sticky-top">
+      <div class="card">
+        <div class="card__head"><h3>Capacity</h3></div>
+        <div class="card__body card__body--tight">
+          <div style="padding:8px 6px"><div class="row row--between mb4"><span class="t-sm">Rae Okonjo</span><span class="t-xs t-dim mono">14 / 16 pts</span></div><div class="meter"><i style="width:88%;background:var(--grad-brand)"></i></div></div>
+          <div style="padding:8px 6px"><div class="row row--between mb4"><span class="t-sm">Dev Patel</span><span class="t-xs t-danger mono">19 / 16 pts</span></div><div class="meter"><i style="width:100%;background:var(--danger)"></i></div></div>
+          <div style="padding:8px 6px"><div class="row row--between mb4"><span class="t-sm">Milo Tan</span><span class="t-xs t-dim mono">9 / 16 pts</span></div><div class="meter"><i style="width:56%;background:var(--grad-brand)"></i></div></div>
+          <div style="padding:8px 6px"><div class="row row--between mb4"><span class="t-sm">Ana Ruiz</span><span class="t-xs t-dim mono">11 / 14 pts</span></div><div class="meter"><i style="width:78%;background:var(--grad-brand)"></i></div></div>
+          <div style="padding:8px 6px"><div class="row row--between mb4"><span class="t-sm">Jun Kim</span><span class="t-xs t-dim mono">8 / 16 pts</span></div><div class="meter"><i style="width:50%;background:var(--ok)"></i></div></div>
+        </div>
+        <div class="card__foot"><span>Dev is 3 points over. Rebalance?</span><button class="btn btn--sm" style="margin-left:auto">Suggest</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Scope changes</h3><span class="pill num">4</span></div>
+        <div class="card__body">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-item__dot danger"><i data-i="plus"></i></div>
+              <div class="tl-item__text"><strong>+5 pts</strong> — ATL-4455 added by Ana Ruiz</div><div class="tl-item__time">13 Aug · P1 escalation</div></div>
+            <div class="tl-item"><div class="tl-item__dot danger"><i data-i="plus"></i></div>
+              <div class="tl-item__text"><strong>+3 pts</strong> — ATL-4471 added by automation</div><div class="tl-item__time">17 Aug · SLA rule</div></div>
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="x"></i></div>
+              <div class="tl-item__text"><strong>−2 pts</strong> — ATL-4241 moved to cycle 25</div><div class="tl-item__time">11 Aug</div></div>
+            <div class="tl-item" style="padding-bottom:0"><div class="tl-item__dot danger"><i data-i="plus"></i></div>
+              <div class="tl-item__text"><strong>+3 pts</strong> — ATL-4402 pulled from backlog</div><div class="tl-item__time">8 Aug</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Upcoming</h3></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb8"><div class="row row--between"><span class="t-sm t-bold">Cycle 25</span><span class="pill pill--outline">Planned</span></div>
+            <div class="t-xs t-dim mt4">18 Aug – 1 Sep · 18 issues · 54 pts</div></div>
+          <div class="panel"><div class="row row--between"><span class="t-sm t-bold">Cycle 26</span><span class="pill">Draft</span></div>
+            <div class="t-xs t-dim mt4">1 – 15 Sep · 6 issues · 14 pts</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

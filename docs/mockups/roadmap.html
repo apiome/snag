@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Roadmap mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="roadmap">
+<main class="main">
+<div class="container container--wide">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Q3 – Q4 2026</div>
+      <h1>Roadmap</h1>
+      <p>Initiatives roll up epics, which roll up issues. Progress is computed from closed points, never typed in by hand.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="segmented"><button>Month</button><button class="on">Quarter</button><button>Year</button></div>
+      <button class="filter-chip"><i data-i="layers"></i> Group: Team</button>
+      <button class="btn btn--primary btn--sm"><i data-i="plus"></i> New initiative</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="list-toolbar">
+      <span class="t-sm t-bold flex1">6 initiatives · 23 epics</span>
+      <span class="row t-xs t-dim" style="gap:12px">
+        <span class="row" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:var(--ok)"></span>On track</span>
+        <span class="row" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:var(--warn)"></span>At risk</span>
+        <span class="row" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:var(--danger)"></span>Off track</span>
+        <span class="row" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:var(--ink-4)"></span>Not started</span>
+      </span>
+    </div>
+
+    <div style="overflow-x:auto">
+    <div style="min-width:1080px;padding:0 0 18px">
+      <!-- month header -->
+      <div style="display:grid;grid-template-columns:290px repeat(6,1fr);border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:2">
+        <div style="padding:10px 14px" class="t-xs t-dim2 t-700">INITIATIVE</div>
+        <div style="padding:10px;border-left:1px solid var(--border-soft)" class="t-xs t-dim2 t-700">JUL</div>
+        <div style="padding:10px;border-left:1px solid var(--border-soft)" class="t-xs t-dim2 t-700">AUG</div>
+        <div style="padding:10px;border-left:1px solid var(--border-soft)" class="t-xs t-dim2 t-700">SEP</div>
+        <div style="padding:10px;border-left:1px solid var(--border-soft)" class="t-xs t-dim2 t-700">OCT</div>
+        <div style="padding:10px;border-left:1px solid var(--border-soft)" class="t-xs t-dim2 t-700">NOV</div>
+        <div style="padding:10px;border-left:1px solid var(--border-soft)" class="t-xs t-dim2 t-700">DEC</div>
+      </div>
+
+      <div style="position:relative">
+        <!-- vertical grid -->
+        <div style="position:absolute;inset:0;display:grid;grid-template-columns:290px repeat(6,1fr);pointer-events:none">
+          <div></div><div style="border-left:1px solid var(--border-soft)"></div><div style="border-left:1px solid var(--border-soft)"></div>
+          <div style="border-left:1px solid var(--border-soft)"></div><div style="border-left:1px solid var(--border-soft)"></div>
+          <div style="border-left:1px solid var(--border-soft)"></div><div style="border-left:1px solid var(--border-soft)"></div>
+        </div>
+        <!-- today marker -->
+        <div style="position:absolute;top:0;bottom:0;left:calc(290px + (100% - 290px) * 0.245);width:2px;background:linear-gradient(180deg,var(--brand-cyan),transparent);z-index:1">
+          <span class="pill pill--brand" style="position:absolute;top:-1px;left:-24px;font-size:10px">today</span></div>
+
+        <!-- rows -->
+        <div style="display:grid;grid-template-columns:290px 1fr;align-items:center;padding:11px 0;border-bottom:1px solid var(--border-soft)">
+          <div style="padding:0 14px"><div class="row" style="gap:8px"><span class="pill" style="background:var(--danger-bg);color:var(--danger)">P0</span>
+            <div class="flex1"><div class="t-sm t-bold">Checkout reliability</div><div class="t-xs t-dim2">8 epics · 61 issues · Payments team</div></div></div></div>
+          <div style="position:relative;height:34px">
+            <div style="position:absolute;left:2%;width:44%;top:5px;height:24px;border-radius:7px;background:linear-gradient(90deg,rgba(255,95,109,.9),rgba(255,95,109,.55));display:flex;align-items:center;padding:0 10px;gap:8px;box-shadow:var(--shadow-1)">
+              <span class="t-xs t-700" style="color:#180508">Zero-crash checkout</span>
+              <span class="meter" style="flex:1;max-width:90px;background:rgba(0,0,0,.25)"><i style="width:38%;background:#fff"></i></span>
+              <span class="t-xs mono" style="color:#180508">38%</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:290px 1fr;align-items:center;padding:11px 0;border-bottom:1px solid var(--border-soft)">
+          <div style="padding:0 14px"><div class="row" style="gap:8px"><span class="pill pill--brand">P1</span>
+            <div class="flex1"><div class="t-sm t-bold">Accessibility to WCAG 2.2 AA</div><div class="t-xs t-dim2">5 epics · 34 issues · Design systems</div></div></div></div>
+          <div style="position:relative;height:34px">
+            <div style="position:absolute;left:14%;width:52%;top:5px;height:24px;border-radius:7px;background:linear-gradient(90deg,rgba(47,217,165,.9),rgba(47,217,165,.5));display:flex;align-items:center;padding:0 10px;gap:8px">
+              <span class="t-xs t-700" style="color:#04150F">AA compliance</span>
+              <span class="meter" style="flex:1;max-width:90px;background:rgba(0,0,0,.25)"><i style="width:64%;background:#fff"></i></span>
+              <span class="t-xs mono" style="color:#04150F">64%</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:290px 1fr;align-items:center;padding:11px 0;border-bottom:1px solid var(--border-soft)">
+          <div style="padding:0 14px"><div class="row" style="gap:8px"><span class="pill pill--brand">P1</span>
+            <div class="flex1"><div class="t-sm t-bold">Public API v2</div><div class="t-xs t-dim2">4 epics · 28 issues · Platform</div></div></div></div>
+          <div style="position:relative;height:34px">
+            <div style="position:absolute;left:30%;width:46%;top:5px;height:24px;border-radius:7px;background:linear-gradient(90deg,rgba(255,180,60,.9),rgba(255,180,60,.5));display:flex;align-items:center;padding:0 10px;gap:8px">
+              <span class="t-xs t-700" style="color:#1A1000">GraphQL + webhooks</span>
+              <span class="meter" style="flex:1;max-width:80px;background:rgba(0,0,0,.25)"><i style="width:21%;background:#fff"></i></span>
+              <span class="t-xs mono" style="color:#1A1000">21%</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:290px 1fr;align-items:center;padding:11px 0;border-bottom:1px solid var(--border-soft)">
+          <div style="padding:0 14px"><div class="row" style="gap:8px"><span class="pill">P2</span>
+            <div class="flex1"><div class="t-sm t-bold">Mobile crash-free 99.9%</div><div class="t-xs t-dim2">3 epics · 19 issues · Mobile</div></div></div></div>
+          <div style="position:relative;height:34px">
+            <div style="position:absolute;left:46%;width:34%;top:5px;height:24px;border-radius:7px;background:linear-gradient(90deg,rgba(47,182,238,.9),rgba(47,182,238,.5));display:flex;align-items:center;padding:0 10px;gap:8px">
+              <span class="t-xs t-700" style="color:#03131C">Crash-free push</span>
+              <span class="meter" style="flex:1;max-width:70px;background:rgba(0,0,0,.25)"><i style="width:8%;background:#fff"></i></span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:290px 1fr;align-items:center;padding:11px 0;border-bottom:1px solid var(--border-soft)">
+          <div style="padding:0 14px"><div class="row" style="gap:8px"><span class="pill">P2</span>
+            <div class="flex1"><div class="t-sm t-bold">Data residency (EU + AU)</div><div class="t-xs t-dim2">2 epics · 11 issues · Infra</div></div></div></div>
+          <div style="position:relative;height:34px">
+            <div style="position:absolute;left:62%;width:32%;top:5px;height:24px;border-radius:7px;border:1.5px dashed var(--border-strong);display:flex;align-items:center;padding:0 10px">
+              <span class="t-xs t-bold t-dim">Not started</span></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:290px 1fr;align-items:center;padding:11px 0">
+          <div style="padding:0 14px"><div class="row" style="gap:8px"><span class="pill">P3</span>
+            <div class="flex1"><div class="t-sm t-bold">Self-serve migration tooling</div><div class="t-xs t-dim2">1 epic · 7 issues · Growth</div></div></div></div>
+          <div style="position:relative;height:34px">
+            <div style="position:absolute;left:76%;width:22%;top:5px;height:24px;border-radius:7px;border:1.5px dashed var(--border-strong);display:flex;align-items:center;padding:0 10px">
+              <span class="t-xs t-bold t-dim">Proposed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="card__foot"><i data-i="link" style="font-size:13px;color:var(--accent)"></i>
+      <span><strong class="t-ink">Public API v2</strong> depends on <strong class="t-ink">Checkout reliability</strong> finishing first — the current slip puts it 3 weeks at risk.</span>
+      <button class="btn btn--sm" style="margin-left:auto">View dependencies</button></div>
+  </div>
+
+  <div class="grid g3 mt20">
+    <div class="card"><div class="card__head"><h3>Checkout reliability</h3><span class="pill pill--critical">Off track</span></div>
+      <div class="card__body">
+        <div class="row row--between mb8"><span class="t-xs t-dim2">PROGRESS</span><span class="t-xs mono">23 / 61 issues</span></div>
+        <div class="meter mb16"><i style="width:38%;background:var(--danger)"></i></div>
+        <div class="col" style="gap:7px">
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Promo engine rewrite</span><span class="t-dim2 mono">6/14</span></div>
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Payment provider failover</span><span class="t-dim2 mono">9/18</span></div>
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Cart state durability</span><span class="t-dim2 mono">8/29</span></div>
+        </div>
+      </div>
+      <div class="card__foot"><span class="t-danger">Target 30 Sep · projected 21 Oct</span></div></div>
+
+    <div class="card"><div class="card__head"><h3>Accessibility AA</h3><span class="pill pill--open">On track</span></div>
+      <div class="card__body">
+        <div class="row row--between mb8"><span class="t-xs t-dim2">PROGRESS</span><span class="t-xs mono">22 / 34 issues</span></div>
+        <div class="meter mb16"><i style="width:64%;background:var(--ok)"></i></div>
+        <div class="col" style="gap:7px">
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Colour contrast sweep</span><span class="t-dim2 mono">12/12</span></div>
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Keyboard traps</span><span class="t-dim2 mono">7/11</span></div>
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Screen-reader labels</span><span class="t-dim2 mono">3/11</span></div>
+        </div>
+      </div>
+      <div class="card__foot"><span class="t-ok">Target 15 Nov · projected 6 Nov</span></div></div>
+
+    <div class="card"><div class="card__head"><h3>Public API v2</h3><span class="pill pill--triage">At risk</span></div>
+      <div class="card__body">
+        <div class="row row--between mb8"><span class="t-xs t-dim2">PROGRESS</span><span class="t-xs mono">6 / 28 issues</span></div>
+        <div class="meter mb16"><i style="width:21%;background:var(--warn)"></i></div>
+        <div class="col" style="gap:7px">
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">GraphQL schema</span><span class="t-dim2 mono">4/9</span></div>
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Webhook delivery guarantees</span><span class="t-dim2 mono">2/12</span></div>
+          <div class="row t-xs" style="gap:8px"><span class="pill pill--outline">Epic</span><span class="flex1 truncate">Token scopes</span><span class="t-dim2 mono">0/7</span></div>
+        </div>
+      </div>
+      <div class="card__foot"><span class="t-warn">Blocked on Checkout reliability</span></div></div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

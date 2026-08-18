@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 70" width="190" height="70">
+  <defs><linearGradient id="w1" x1="70" y1="58" x2="104" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3B7CF6"/><stop offset="1" stop-color="#2ED8E6"/></linearGradient></defs>
+  <text x="4" y="52" font-family="'Space Grotesk','Inter',system-ui,sans-serif" font-size="52" font-weight="700" letter-spacing="1.2" fill="#FAFBFC">SN<tspan fill="url(#w1)">A</tspan>G</text>
+</svg>

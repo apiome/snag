@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATL-4471 · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. ATL-4471 mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="issue-detail">
+<main class="main">
+<div class="container">
+
+  <div class="crumbs"><a href="projects.html">Projects</a><span class="sep">/</span><a href="#">Atlas Platform</a><span class="sep">/</span>
+    <a href="issues.html">Issues</a><span class="sep">/</span><span class="t-ink mono">ATL-4471</span>
+    <span class="flex1"></span>
+    <span class="row" style="gap:6px"><button class="btn btn--sm btn--ghost btn--icon"><i data-i="chevron"></i></button>
+    <span class="t-xs t-dim2">4 of 43</span>
+    <button class="btn btn--sm btn--ghost btn--icon"><i data-i="chevron-right"></i></button></span>
+  </div>
+
+  <div class="page-head" style="margin-bottom:14px">
+    <div class="page-head__text">
+      <div class="row row--wrap mb8" style="gap:7px">
+        <span class="pill pill--progress pill--lg"><span class="dot"></span>In progress</span>
+        <span class="pill pill--critical pill--lg"><i data-i="alert" style="font-size:11px"></i> SLA breached 40m ago</span>
+        <span class="pill pill--lg pill--outline"><span class="prio prio--urgent" style="height:9px"><i></i><i></i><i></i></span> Urgent</span>
+        <span class="pill pill--lg pill--outline"><i data-i="bug" style="font-size:11px"></i> Bug</span>
+        <span class="pill pill--lg pill--outline"><i data-i="users" style="font-size:11px"></i> 31 affected users</span>
+      </div>
+      <h1 style="font-size:25px;line-height:1.3">Checkout crashes when promo code contains a hyphen</h1>
+      <p><span class="mono t-dim2">ATL-4471</span> · opened 4 hours ago by <strong class="t-ink">Milo Tan</strong> via the in-app reporter · last activity 6 minutes ago</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="eye"></i> Watching <span class="pill num">9</span></button>
+      <button class="btn btn--sm"><i data-i="star"></i> Star</button>
+      <button class="btn btn--sm"><i data-i="link"></i> Copy link</button>
+      <button class="btn btn--sm btn--icon"><i data-i="dots"></i></button>
+      <button class="btn btn--sm btn--primary"><i data-i="check"></i> Resolve</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on"><i data-i="comment" style="font-size:14px"></i> Conversation <span class="count">14</span></button>
+    <button class="tab"><i data-i="terminal" style="font-size:14px"></i> Diagnostics</button>
+    <button class="tab"><i data-i="play" style="font-size:14px"></i> Session replay</button>
+    <button class="tab"><i data-i="merge" style="font-size:14px"></i> Duplicates <span class="count">3</span></button>
+    <button class="tab"><i data-i="branch" style="font-size:14px"></i> Development <span class="count">2</span></button>
+    <button class="tab"><i data-i="activity" style="font-size:14px"></i> History</button>
+  </div>
+
+  <div class="split">
+    <!-- MAIN COLUMN -->
+    <div class="stack-lg">
+
+      <div class="callout callout--danger">
+        <i data-i="alert"></i>
+        <div><strong>Escalated automatically.</strong> The rule <em>“P1 in Checkout unresolved after 4h”</em> paged the on-call rota and posted to <code class="inline">#atlas-incidents</code> 40 minutes ago.
+        <a href="automations.html" class="t-accent t-bold">View rule</a></div>
+      </div>
+
+      <!-- description -->
+      <div class="comment">
+        <div class="comment__head">
+          <span class="avatar v3">MT</span><strong>Milo Tan</strong>
+          <span class="pill pill--outline">Reporter</span><span class="pill">QA</span>
+          <span class="flex1"></span><span>4 hours ago</span>
+          <button class="btn btn--sm btn--ghost btn--icon"><i data-i="dots"></i></button>
+        </div>
+        <div class="comment__body">
+          <h4 class="mb8" style="color:var(--ink)">Summary</h4>
+          <p>Applying any promo code that contains a hyphen (e.g. <code class="inline">SUMMER-25</code>) throws in the cart reducer and the checkout page white-screens. Codes without hyphens apply fine. Started with the 4.11.2 rollout.</p>
+
+          <h4 class="mt16 mb8" style="color:var(--ink)">Steps to reproduce</h4>
+          <ol style="padding-left:20px;list-style:decimal">
+            <li>Sign in as any customer and add a product to the cart</li>
+            <li>Open <strong>Checkout → Have a promo code?</strong></li>
+            <li>Enter <code class="inline">SUMMER-25</code> and press Apply</li>
+            <li>Observe the page turn blank; console shows the trace below</li>
+          </ol>
+
+          <div class="grid g2 mt16" style="gap:10px">
+            <div class="panel"><div class="t-xs t-dim2 mb4">EXPECTED</div><div class="t-sm">Discount applies and the order total updates to $74.25.</div></div>
+            <div class="panel" style="border-color:color-mix(in srgb,var(--danger) 30%,transparent)"><div class="t-xs t-dim2 mb4">ACTUAL</div><div class="t-sm">Blank page, cart state lost, customer must restart the order.</div></div>
+          </div>
+
+          <h4 class="mt16 mb8" style="color:var(--ink)">Stack trace</h4>
+          <pre class="code"><span class="e">TypeError</span>: Cannot read properties of null (reading <span class="s">'split'</span>)
+    at <span class="f">normaliseCode</span> (<span class="c">apps/web/src/cart/promo.ts:42:31</span>)
+    at <span class="f">applyPromotion</span> (<span class="c">apps/web/src/cart/reducer.ts:118:9</span>)
+    at <span class="f">dispatch</span> (<span class="c">node_modules/@reduxjs/toolkit/dist/index.js:1204</span>)
+    at <span class="f">CheckoutPanel.onApply</span> (<span class="c">apps/web/src/checkout/Panel.tsx:87:5</span>)
+
+<span class="c">// promo.ts:42 — regex assumes [A-Z0-9]+ only</span>
+<span class="k">const</span> parts = code.<span class="f">match</span>(<span class="s">/^([A-Z0-9]+)$/</span>).<span class="f">split</span>(<span class="s">''</span>);</pre>
+
+          <h4 class="mt16 mb8" style="color:var(--ink)">Attachments</h4>
+          <div class="grid g3" style="gap:9px">
+            <div class="panel t-center" style="padding:9px">
+              <div style="height:66px;border-radius:7px;background:linear-gradient(135deg,rgba(255,95,109,.22),rgba(59,124,246,.18));display:grid;place-items:center;margin-bottom:7px"><i data-i="camera" style="font-size:20px;color:var(--ink-3)"></i></div>
+              <div class="t-xs truncate">blank-checkout.png</div><div class="t-xs t-dim2">240 KB · annotated</div>
+            </div>
+            <div class="panel t-center" style="padding:9px">
+              <div style="height:66px;border-radius:7px;background:linear-gradient(135deg,rgba(47,182,238,.2),rgba(167,139,250,.18));display:grid;place-items:center;margin-bottom:7px"><i data-i="play" style="font-size:20px;color:var(--ink-3)"></i></div>
+              <div class="t-xs truncate">session-replay.webm</div><div class="t-xs t-dim2">1:12 · 4.1 MB</div>
+            </div>
+            <div class="panel t-center" style="padding:9px">
+              <div style="height:66px;border-radius:7px;background:var(--surface-3);display:grid;place-items:center;margin-bottom:7px"><i data-i="terminal" style="font-size:20px;color:var(--ink-3)"></i></div>
+              <div class="t-xs truncate">har-network.json</div><div class="t-xs t-dim2">88 KB</div>
+            </div>
+          </div>
+        </div>
+        <div class="comment__foot">
+          <button class="reaction on">👍 6</button><button class="reaction">🔥 3</button><button class="reaction">👀 2</button>
+          <button class="reaction"><i data-i="plus" style="font-size:12px"></i></button>
+          <span class="flex1"></span>
+          <button class="btn btn--sm btn--ghost"><i data-i="edit"></i> Edit</button>
+          <button class="btn btn--sm btn--ghost"><i data-i="link"></i> Quote reply</button>
+        </div>
+      </div>
+
+      <!-- AI duplicate suggestion -->
+      <div class="card card--grad">
+        <div class="card__head"><i data-i="sparkle" style="font-size:15px;color:var(--accent)"></i><h3>Snag AI · duplicate candidates</h3><span class="pill pill--brand">3 found</span></div>
+        <div class="card__body card__body--tight">
+          <div class="issue-row" style="border-radius:var(--r-sm)">
+            <span class="pill pill--brand num">94%</span>
+            <div class="issue-row__main"><div class="issue-row__title"><a href="#">Promo code with dash breaks cart</a></div>
+              <div class="issue-row__meta"><span class="id">ATL-4489</span><span>·</span><span>same stack frame · same release</span></div></div>
+            <div class="issue-row__right"><button class="btn btn--sm"><i data-i="merge"></i> Merge in</button></div>
+          </div>
+          <div class="issue-row" style="border-radius:var(--r-sm)">
+            <span class="pill pill--brand num">88%</span>
+            <div class="issue-row__main"><div class="issue-row__title"><a href="#">White screen after applying SUMMER-25</a></div>
+              <div class="issue-row__meta"><span class="id">ATL-4492</span><span>·</span><span>customer report · 7 upvotes</span></div></div>
+            <div class="issue-row__right"><button class="btn btn--sm"><i data-i="merge"></i> Merge in</button></div>
+          </div>
+          <div class="issue-row" style="border-radius:var(--r-sm);border-bottom:0">
+            <span class="pill num">61%</span>
+            <div class="issue-row__main"><div class="issue-row__title"><a href="#">Cart total does not update with discount</a></div>
+              <div class="issue-row__meta"><span class="id">ATL-4310</span><span>·</span><span>possibly related, different component</span></div></div>
+            <div class="issue-row__right"><button class="btn btn--sm btn--ghost">Link as related</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- thread -->
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-item__dot brand"><i data-i="tag"></i></div>
+          <div class="tl-item__text"><strong>Automation</strong> added labels <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4)"><span class="dot"></span>regression</span> <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4)"><span class="dot"></span>payments</span> and set priority to <strong>Urgent</strong></div>
+          <div class="tl-item__time">4 hours ago</div></div>
+
+        <div class="tl-item"><div class="tl-item__dot"><i data-i="user"></i></div>
+          <div class="tl-item__text"><strong>Ana Ruiz</strong> assigned <strong>Rae Okonjo</strong> and <strong>Dev Patel</strong></div>
+          <div class="tl-item__time">3 hours ago</div></div>
+
+        <div class="tl-item">
+          <div class="tl-item__dot"><i data-i="comment"></i></div>
+          <div class="comment">
+            <div class="comment__head"><span class="avatar v2">DP</span><strong>Dev Patel</strong>
+              <span class="pill pill--outline">Assignee</span><span class="flex1"></span><span>2 hours ago</span></div>
+            <div class="comment__body">
+              <p>Confirmed. <code class="inline">normaliseCode</code> was rewritten in <a href="#" class="t-accent">#2170</a> and the regex dropped the hyphen class. Chaining <code class="inline">.split()</code> on a possibly-null match is the actual crash — the regex change just made it reachable.</p>
+              <pre class="code"><span class="c">- const parts = code.match(/^([A-Z0-9]+)$/).split('');</span>
+<span class="s">+ const m = code.match(/^([A-Z0-9-]+)$/);</span>
+<span class="s">+ if (!m) return { ok: false, reason: 'INVALID_FORMAT' };</span>
+<span class="s">+ const parts = m[1].split('');</span></pre>
+              <p>Fix is up in <a href="#" class="t-accent">PR #2214</a> with a regression test covering hyphen, underscore and unicode codes. Also adding an error boundary so the cart never white-screens again.</p>
+            </div>
+            <div class="comment__foot"><button class="reaction on">🚀 4</button><button class="reaction">❤️ 2</button>
+              <span class="flex1"></span><button class="btn btn--sm btn--ghost">Reply</button></div>
+          </div>
+          <div class="tl-item__time" style="margin-top:6px">·</div>
+        </div>
+
+        <div class="tl-item"><div class="tl-item__dot brand"><i data-i="branch"></i></div>
+          <div class="tl-item__text"><strong>Dev Patel</strong> linked pull request <a href="#" class="t-accent">northwind/atlas-web#2214</a> — <span class="pill pill--triage">Checks running 4/7</span></div>
+          <div class="tl-item__time">1 hour ago</div></div>
+
+        <div class="tl-item"><div class="tl-item__dot danger"><i data-i="alert"></i></div>
+          <div class="tl-item__text">Sentry issue <span class="mono">ATLAS-WEB-9F2</span> crossed <strong>1,000 events</strong> in 1 hour</div>
+          <div class="tl-item__time">52 minutes ago</div></div>
+
+        <div class="tl-item">
+          <div class="tl-item__dot"><i data-i="comment"></i></div>
+          <div class="comment">
+            <div class="comment__head"><span class="avatar v5">AR</span><strong>Ana Ruiz</strong>
+              <span class="pill pill--outline">Support lead</span><span class="flex1"></span><span>18 minutes ago</span></div>
+            <div class="comment__body">
+              <p>Support impact so far: <strong>31 affected customers</strong>, 12 tickets, 2 escalations. I've merged the duplicate reports and posted a status-page notice.</p>
+              <p>@Rae — once <a href="#" class="t-accent">#2214</a> ships to canary I'll re-run the affected orders. Can we get a hotfix on <span class="mono">4.11.3</span> rather than waiting for 4.12?</p>
+            </div>
+            <div class="comment__foot"><button class="reaction">👍 3</button><span class="flex1"></span><button class="btn btn--sm btn--ghost">Reply</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- composer -->
+      <div class="card">
+        <div class="card__head" style="gap:6px;padding:8px 12px">
+          <span class="avatar v4">RO</span>
+          <div class="segmented" style="margin-left:4px"><button class="on">Write</button><button>Preview</button></div>
+          <span class="flex1"></span>
+          <div class="row" style="gap:2px">
+            <button class="btn btn--sm btn--ghost btn--icon" title="Bold"><strong>B</strong></button>
+            <button class="btn btn--sm btn--ghost btn--icon" title="Code"><i data-i="code"></i></button>
+            <button class="btn btn--sm btn--ghost btn--icon" title="Link"><i data-i="link"></i></button>
+            <button class="btn btn--sm btn--ghost btn--icon" title="Attach"><i data-i="clip"></i></button>
+            <button class="btn btn--sm btn--ghost btn--icon" title="Mention"><span class="t-bold">@</span></button>
+            <button class="btn btn--sm btn--ghost btn--icon" title="AI draft"><i data-i="sparkle"></i></button>
+          </div>
+        </div>
+        <div class="card__body" style="padding:0">
+          <textarea class="textarea" style="border:0;border-radius:0;min-height:104px" placeholder="Leave a comment. Type / for commands, @ to mention, # to link an issue…">Hotfix approved — I'll cherry-pick #2214 onto release/4.11 and cut 4.11.3 this afternoon. Adding a canary gate so promo parsing failures block the rollout.</textarea>
+        </div>
+        <div class="card__foot">
+          <label class="check"><input type="checkbox"><span class="t-xs">Close with comment</span></label>
+          <span class="flex1"></span>
+          <button class="btn btn--sm btn--ghost">Save draft</button>
+          <button class="btn btn--sm btn--primary">Comment <kbd style="border:0;background:rgba(0,0,0,.15)">⌘↵</kbd></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="stack sticky-top">
+      <div class="card">
+        <div class="card__body" style="padding:14px">
+          <div class="mb16">
+            <div class="row row--between mb8"><span class="t-xs t-dim2 t-700">STATUS</span><i data-i="edit" style="font-size:12px;color:var(--ink-4)"></i></div>
+            <select class="select"><option>In progress</option><option>Open</option><option>Needs info</option><option>In review</option><option>Blocked</option><option>Resolved</option><option>Won't fix</option><option>Duplicate</option></select>
+          </div>
+          <div class="mb16">
+            <div class="row row--between mb8"><span class="t-xs t-dim2 t-700">PRIORITY</span></div>
+            <div class="segmented" style="width:100%"><button style="flex:1">Low</button><button style="flex:1">Med</button><button style="flex:1">High</button><button class="on" style="flex:1">Urgent</button></div>
+          </div>
+          <div class="mb16">
+            <div class="row row--between mb8"><span class="t-xs t-dim2 t-700">SEVERITY</span><span class="pill pill--critical">S1 · Data loss</span></div>
+            <div class="meter"><i style="width:100%;background:var(--danger)"></i></div>
+          </div>
+          <hr class="hairline">
+          <div class="mb16">
+            <div class="t-xs t-dim2 t-700 mb8">ASSIGNEES</div>
+            <div class="row row--wrap" style="gap:6px">
+              <span class="pill pill--lg"><span class="avatar avatar--sm v4">RO</span> Rae Okonjo</span>
+              <span class="pill pill--lg"><span class="avatar avatar--sm v2">DP</span> Dev Patel</span>
+              <button class="btn btn--sm btn--icon"><i data-i="plus"></i></button>
+            </div>
+          </div>
+          <div class="mb16">
+            <div class="t-xs t-dim2 t-700 mb8">LABELS</div>
+            <div class="row row--wrap" style="gap:5px">
+              <span class="label-chip" style="color:#FF5F6D;border-color:rgba(255,95,109,.4);background:rgba(255,95,109,.12)"><span class="dot"></span>regression</span>
+              <span class="label-chip" style="color:#FFB43C;border-color:rgba(255,180,60,.4);background:rgba(255,180,60,.12)"><span class="dot"></span>payments</span>
+              <span class="label-chip" style="color:#F472B6;border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.12)"><span class="dot"></span>customer-impact</span>
+              <button class="btn btn--sm btn--icon"><i data-i="plus"></i></button>
+            </div>
+          </div>
+          <hr class="hairline">
+          <table class="table table--compact" style="font-size:12.5px">
+            <tr><td class="t-dim2" style="padding-left:0">Component</td><td class="t-right t-bold" style="padding-right:0">Checkout</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Issue type</td><td class="t-right t-bold" style="padding-right:0">Bug</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Environment</td><td class="t-right t-bold" style="padding-right:0">Production</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Affects version</td><td class="t-right mono" style="padding-right:0">4.11.2</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Fix version</td><td class="t-right mono t-accent" style="padding-right:0">4.11.3</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Cycle</td><td class="t-right t-bold" style="padding-right:0">Cycle 24</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Milestone</td><td class="t-right t-bold" style="padding-right:0">Q3 stability</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Estimate</td><td class="t-right t-bold" style="padding-right:0">3 pts</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Reproducibility</td><td class="t-right t-bold" style="padding-right:0">Always (5/5)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="clock" style="font-size:14px;color:var(--danger)"></i><h3>SLA</h3></div>
+        <div class="card__body" style="padding:13px">
+          <div class="row row--between mb4"><span class="t-xs t-dim2">First response</span><span class="t-xs t-ok t-bold">Met · 11m</span></div>
+          <div class="meter mb12"><i style="width:100%;background:var(--ok)"></i></div>
+          <div class="row row--between mb4"><span class="t-xs t-dim2">Resolution (P1 · 4h)</span><span class="t-xs t-danger t-bold">Breached · +40m</span></div>
+          <div class="meter"><i style="width:100%;background:var(--danger)"></i></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="link" style="font-size:14px;color:var(--accent)"></i><h3>Relationships</h3></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb6 row" style="gap:8px;padding:9px 10px"><span class="pill">blocks</span><a href="#" class="mono t-xs t-accent">ATL-4500</a><span class="t-xs t-dim truncate">Ship 4.11.3 hotfix</span></div>
+          <div class="panel mb6 row" style="gap:8px;padding:9px 10px"><span class="pill">caused by</span><a href="#" class="mono t-xs t-accent">PR #2170</a><span class="t-xs t-dim truncate">Refactor promo parsing</span></div>
+          <div class="panel row" style="gap:8px;padding:9px 10px"><span class="pill">duplicates</span><span class="t-xs t-dim">ATL-4489, ATL-4492</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="monitor" style="font-size:14px;color:var(--accent)"></i><h3>Captured environment</h3></div>
+        <div class="card__body" style="padding:13px">
+          <table class="table table--compact mono" style="font-size:11.5px">
+            <tr><td class="t-dim2" style="padding-left:0">Browser</td><td class="t-right" style="padding-right:0">Chrome 128.0.6613</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">OS</td><td class="t-right" style="padding-right:0">macOS 14.6</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Viewport</td><td class="t-right" style="padding-right:0">1512 × 858</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Locale</td><td class="t-right" style="padding-right:0">en-GB</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Release</td><td class="t-right" style="padding-right:0">4.11.2+f3a91c</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Trace</td><td class="t-right t-accent" style="padding-right:0">7f21…a04c</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Feature flags</td><td class="t-right" style="padding-right:0">promo_v2 ON</td></tr>
+          </table>
+        </div>
+        <div class="card__foot"><a href="#" class="t-accent t-bold t-xs">Open full diagnostics →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="users" style="font-size:14px;color:var(--accent)"></i><h3>Participants</h3><span class="pill num">9</span></div>
+        <div class="card__body" style="padding:13px">
+          <div class="avatar-stack">
+            <span class="avatar v3">MT</span><span class="avatar v2">DP</span><span class="avatar v4">RO</span>
+            <span class="avatar v5">AR</span><span class="avatar v6">JK</span>
+            <span class="avatar" style="background:var(--surface-3);color:var(--ink-3)">+4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

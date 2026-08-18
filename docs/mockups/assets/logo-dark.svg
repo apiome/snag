@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 132" width="470" height="132" role="img" aria-label="Snag — bug reporting and issue tracking">
+  <defs>
+    <linearGradient id="lg1" x1="57" y1="59" x2="8" y2="5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B7CF6"/><stop offset=".5" stop-color="#28A8E8"/><stop offset="1" stop-color="#22F0E0"/>
+    </linearGradient>
+    <linearGradient id="lg2" x1="10" y1="54" x2="57" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B7CF6"/><stop offset=".55" stop-color="#4FD5F2"/><stop offset="1" stop-color="#A8FFF7"/>
+    </linearGradient>
+    <linearGradient id="lg3" x1="10" y1="40" x2="54" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9E2C"/><stop offset="1" stop-color="#FFD24C"/>
+    </linearGradient>
+    <mask id="lcut">
+      <rect x="-2" y="-2" width="68" height="68" fill="#fff"/>
+      <path d="M6 58 L49 15" stroke="#000" stroke-width="12.5" stroke-linecap="round"/>
+      <path d="M59 5 L38.5 10 L54 25.5 Z" fill="#000" stroke="#000" stroke-width="6.5" stroke-linejoin="round"/>
+    </mask>
+    <linearGradient id="lw" x1="292" y1="86" x2="330" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B7CF6"/><stop offset="1" stop-color="#2ED8E6"/>
+    </linearGradient>
+    <filter id="lglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feComponentTransfer in="b" result="bb"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+      <feMerge><feMergeNode in="bb"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(9,6) scale(1.875)" filter="url(#lglow)">
+  <g mask="url(#lcut)">
+    <path d="M32 3 L57.1 17.5 L57.1 46.5 L32 61 L6.9 46.5 L6.9 17.5 Z" fill="none"
+          stroke="url(#lg1)" stroke-width="3.1" stroke-linejoin="miter" opacity=".55"/>
+    <path d="M43.5 20.5 L23 20.5 L23 29.5 L41 34.5 L41 43.5 L20.5 43.5" fill="none"
+          stroke="url(#lg1)" stroke-width="6" stroke-linejoin="miter"/>
+    <g fill="url(#lg3)">
+      <path d="M47 25 L52.5 22.5 L54 27 L48.5 29.5 Z"/>
+      <path d="M10 35 L15.5 32.5 L17 37 L11.5 39.5 Z"/>
+    </g>
+  </g>
+  <path d="M9.5 54.5 L46 18" fill="none" stroke="url(#lg2)" stroke-width="6" stroke-linecap="butt"/>
+  <path d="M59 5 L38.5 10 L54 25.5 Z" fill="url(#lg2)"/>
+  </g>
+  <text x="152" y="76" font-family="'Space Grotesk','Inter','Segoe UI',system-ui,sans-serif" font-size="62" font-weight="700" letter-spacing="1.5" fill="#FAFBFC">SN<tspan fill="url(#lw)">A</tspan>G</text>
+  <text x="154" y="99" font-family="'Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="600" letter-spacing="2.6" fill="#93A2B4">BUG REPORTING &amp; ISSUE TRACKING</text>
+  <text x="154" y="119" font-family="'JetBrains Mono','SFMono-Regular',ui-monospace,monospace" font-size="12.5" font-weight="500" letter-spacing="1.2" fill="#93A2B4" opacity=".72">snag.build</text>
+</svg>

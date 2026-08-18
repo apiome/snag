@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Snag mark">
+  <defs>
+    <linearGradient id="mg1" x1="57" y1="59" x2="8" y2="5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B7CF6"/><stop offset=".5" stop-color="#28A8E8"/><stop offset="1" stop-color="#22F0E0"/>
+    </linearGradient>
+    <linearGradient id="mg2" x1="10" y1="54" x2="57" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B7CF6"/><stop offset=".55" stop-color="#4FD5F2"/><stop offset="1" stop-color="#A8FFF7"/>
+    </linearGradient>
+    <linearGradient id="mg3" x1="10" y1="40" x2="54" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9E2C"/><stop offset="1" stop-color="#FFD24C"/>
+    </linearGradient>
+    <mask id="mcut">
+      <rect x="-2" y="-2" width="68" height="68" fill="#fff"/>
+      <path d="M6 58 L49 15" stroke="#000" stroke-width="12.5" stroke-linecap="round"/>
+      <path d="M59 5 L38.5 10 L54 25.5 Z" fill="#000" stroke="#000" stroke-width="6.5" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#mcut)">
+    <path d="M32 3 L57.1 17.5 L57.1 46.5 L32 61 L6.9 46.5 L6.9 17.5 Z" fill="none"
+          stroke="url(#mg1)" stroke-width="3.1" stroke-linejoin="miter" opacity=".55"/>
+    <path d="M43.5 20.5 L23 20.5 L23 29.5 L41 34.5 L41 43.5 L20.5 43.5" fill="none"
+          stroke="url(#mg1)" stroke-width="6" stroke-linejoin="miter"/>
+    <g fill="url(#mg3)">
+      <path d="M47 25 L52.5 22.5 L54 27 L48.5 29.5 Z"/>
+      <path d="M10 35 L15.5 32.5 L17 37 L11.5 39.5 Z"/>
+    </g>
+  </g>
+  <path d="M9.5 54.5 L46 18" fill="none" stroke="url(#mg2)" stroke-width="6" stroke-linecap="butt"/>
+  <path d="M59 5 L38.5 10 L54 25.5 Z" fill="url(#mg2)"/>
+</svg>

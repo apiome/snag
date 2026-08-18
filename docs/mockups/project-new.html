@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New project · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. New project mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="project-new">
+<main class="main">
+<div class="container container--narrow">
+  <div class="crumbs"><a href="projects.html">Projects</a><span class="sep">/</span><span class="t-ink">New</span></div>
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Step 2 of 4 · Repository</div>
+      <h1>Register a project</h1>
+      <p>A project owns its own issue key, workflow, labels and SLA policy. Repositories can be shared across projects.</p>
+    </div>
+  </div>
+
+  <div class="card mb20">
+    <div class="card__body" style="padding:12px 16px">
+      <div class="row" style="gap:0">
+        <div class="flex1 row" style="gap:9px"><span class="avatar" style="background:var(--ok);width:23px;height:23px"><i data-i="check" style="font-size:12px;color:#04121C"></i></span><span class="t-xs t-bold">Basics</span></div>
+        <div class="flex1 row" style="gap:9px"><span class="avatar" style="width:23px;height:23px">2</span><span class="t-xs t-bold">Repository</span></div>
+        <div class="flex1 row" style="gap:9px;opacity:.5"><span class="avatar" style="width:23px;height:23px;background:var(--surface-3);color:var(--ink-3)">3</span><span class="t-xs t-bold">Workflow</span></div>
+        <div class="row" style="gap:9px;opacity:.5"><span class="avatar" style="width:23px;height:23px;background:var(--surface-3);color:var(--ink-3)">4</span><span class="t-xs t-bold">Access</span></div>
+      </div>
+      <div class="meter mt12"><i style="width:44%;background:var(--grad-brand)"></i></div>
+    </div>
+  </div>
+
+  <div class="card mb20">
+    <div class="card__head"><i data-i="folder" style="font-size:15px;color:var(--accent)"></i><h3>Basics</h3><span class="pill pill--open">Complete</span></div>
+    <div class="card__body">
+      <div class="grid g2" style="gap:16px">
+        <div class="field mb0"><label class="label">Project name <span class="req">*</span></label><input class="input" value="Atlas Platform"></div>
+        <div class="field mb0"><label class="label">Issue key <span class="req">*</span></label><input class="input mono" value="ATL">
+          <div class="hint">Immutable once the first issue is created.</div></div>
+      </div>
+      <div class="grid g2 mt16" style="gap:16px">
+        <div class="field mb0"><label class="label">Lead</label><select class="select"><option>Rae Okonjo</option><option>Dev Patel</option></select></div>
+        <div class="field mb0"><label class="label">Visibility</label><select class="select"><option>Workspace — all members</option><option>Private — invited only</option><option>Public — anyone can report</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb20">
+    <div class="card__head"><i data-i="branch" style="font-size:15px;color:var(--accent)"></i><h3>Connect repositories</h3>
+      <span class="sub">· optional, but unlocks commit linking and auto-close</span></div>
+    <div class="card__body">
+      <div class="row row--wrap mb16" style="gap:8px">
+        <button class="btn" style="border-color:var(--accent)"><i data-i="github"></i> GitHub <span class="pill pill--open">Connected</span></button>
+        <button class="btn"><i data-i="branch"></i> GitLab <span class="pill pill--open">Connected</span></button>
+        <button class="btn"><i data-i="code"></i> Bitbucket</button>
+        <button class="btn"><i data-i="db"></i> Azure DevOps</button>
+        <button class="btn btn--ghost"><i data-i="plus"></i> Self-hosted Git</button>
+      </div>
+
+      <div class="input-icon mb12"><i data-i="search"></i><input class="input" placeholder="Filter 214 repositories…" value="atlas"></div>
+
+      <div class="col" style="gap:7px">
+        <label class="panel row" style="gap:10px;padding:11px 12px;cursor:pointer;border-color:var(--accent);background:var(--info-bg)">
+          <input type="checkbox" checked style="appearance:none;width:16px;height:16px;border-radius:5px;background:var(--grad-brand)">
+          <i data-i="github" style="font-size:16px"></i>
+          <div class="flex1"><div class="t-sm t-bold mono">northwind/atlas-web</div><div class="t-xs t-dim">TypeScript · 1.2k commits · default branch <span class="mono">main</span></div></div>
+          <span class="pill pill--brand">Primary</span>
+        </label>
+        <label class="panel row" style="gap:10px;padding:11px 12px;cursor:pointer">
+          <input type="checkbox" checked style="appearance:none;width:16px;height:16px;border-radius:5px;background:var(--grad-brand)">
+          <i data-i="github" style="font-size:16px"></i>
+          <div class="flex1"><div class="t-sm t-bold mono">northwind/atlas-ui</div><div class="t-xs t-dim">TypeScript · 640 commits</div></div>
+        </label>
+        <label class="panel row" style="gap:10px;padding:11px 12px;cursor:pointer">
+          <input type="checkbox" style="appearance:none;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--border-strong)">
+          <i data-i="branch" style="font-size:16px"></i>
+          <div class="flex1"><div class="t-sm t-bold mono">gitlab.com/northwind/atlas-api</div><div class="t-xs t-dim">Go · 3.4k commits</div></div>
+          <span class="pill">Used by API project</span>
+        </label>
+        <label class="panel row" style="gap:10px;padding:11px 12px;cursor:pointer">
+          <input type="checkbox" style="appearance:none;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--border-strong)">
+          <i data-i="github" style="font-size:16px"></i>
+          <div class="flex1"><div class="t-sm t-bold mono">northwind/atlas-infra</div><div class="t-xs t-dim">HCL · 210 commits</div></div>
+        </label>
+      </div>
+
+      <hr class="hairline">
+      <div class="t-xs t-dim2 t-700 mb8">LINKING BEHAVIOUR</div>
+      <div class="switch-row"><div class="switch-row__text"><strong>Close issues from commit messages</strong>
+        <span>Recognises <code class="inline">fixes ATL-123</code>, <code class="inline">closes ATL-123</code>, <code class="inline">resolves #123</code></span></div><div class="switch on"></div></div>
+      <div class="switch-row"><div class="switch-row__text"><strong>Move to In review when a PR opens</strong><span>And to Verify when it merges</span></div><div class="switch on"></div></div>
+      <div class="switch-row"><div class="switch-row__text"><strong>Mirror labels both ways</strong><span>Label changes sync between Snag and the forge</span></div><div class="switch"></div></div>
+      <div class="switch-row"><div class="switch-row__text"><strong>Import existing issues</strong><span>1,847 open issues found across 2 repositories</span></div><div class="switch on"></div></div>
+    </div>
+  </div>
+
+  <div class="card mb20">
+    <div class="card__head"><i data-i="download" style="font-size:15px;color:var(--accent)"></i><h3>Or import from another tracker</h3></div>
+    <div class="card__body">
+      <div class="grid g4" style="gap:9px">
+        <button class="panel t-center"><i data-i="github" style="font-size:20px;color:var(--ink-2)"></i><div class="t-xs t-bold mt8">GitHub Issues</div><div class="t-xs t-dim2">1,847 issues</div></button>
+        <button class="panel t-center"><i data-i="branch" style="font-size:20px;color:var(--ink-2)"></i><div class="t-xs t-bold mt8">GitLab</div><div class="t-xs t-dim2">CSV or API</div></button>
+        <button class="panel t-center"><i data-i="layers" style="font-size:20px;color:var(--ink-2)"></i><div class="t-xs t-bold mt8">Jira</div><div class="t-xs t-dim2">Cloud &amp; DC</div></button>
+        <button class="panel t-center"><i data-i="target" style="font-size:20px;color:var(--ink-2)"></i><div class="t-xs t-bold mt8">Linear</div><div class="t-xs t-dim2">API token</div></button>
+      </div>
+      <div class="callout callout--info mt12"><i data-i="book"></i>
+        <div>Imports preserve issue numbers, comments, attachments, labels and closed dates. Field mapping is reviewed before anything is written.</div></div>
+    </div>
+  </div>
+
+  <div class="row row--between">
+    <button class="btn btn--ghost">← Back</button>
+    <div class="row" style="gap:8px">
+      <button class="btn">Save draft</button>
+      <button class="btn btn--primary" onclick="location.href='project-settings.html'">Continue to workflow <i data-i="chevron-right" style="font-size:15px"></i></button>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

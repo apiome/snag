@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Releases · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Releases mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="releases">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Atlas Platform</div>
+      <h1>Releases</h1>
+      <p>Every version knows which bugs it introduced, which it fixed, and whether the regression gate let it through.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="sliders"></i> Gate rules</button>
+      <button class="btn btn--sm"><i data-i="download"></i> Release notes</button>
+      <button class="btn btn--primary btn--sm"><i data-i="plus"></i> New version</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Deploys this month</div><div class="stat__value">28</div><div class="stat__delta up">+6</div></div>
+    <div class="stat"><div class="stat__label">Change failure rate</div><div class="stat__value">7<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta up">−3pt</div></div>
+    <div class="stat"><div class="stat__label">Mean time to restore</div><div class="stat__value">38<span style="font-size:15px;color:var(--ink-3)">m</span></div><div class="stat__delta up">−12m</div></div>
+    <div class="stat"><div class="stat__label">Open regressions</div><div class="stat__value t-danger">3</div><div class="stat__delta down">All in 4.12.0</div></div>
+  </div>
+
+  <div class="split">
+    <div class="stack-lg">
+
+      <div class="card card--glow" style="border-color:color-mix(in srgb,var(--accent) 42%,transparent)">
+        <div class="card__head">
+          <span class="pill pill--brand pill--lg">Canary</span>
+          <h3 style="font-size:17px">v4.12.0 <span class="sub mono">· f3a91c8 · deployed 2h ago</span></h3>
+          <span class="flex1"></span>
+          <button class="btn btn--sm btn--danger"><i data-i="refresh"></i> Roll back</button>
+          <button class="btn btn--sm btn--primary">Promote to 50%</button>
+        </div>
+        <div class="card__body">
+          <div class="row row--between mb8"><span class="t-xs t-dim2 t-700">ROLLOUT</span><span class="t-xs mono">25% of traffic · 3 of 12 regions</span></div>
+          <div class="meter mb16" style="height:9px"><i style="width:25%;background:var(--grad-brand)"></i></div>
+
+          <div class="grid g4 mb16" style="gap:10px">
+            <div class="panel"><div class="t-xs t-dim2">FIXED</div><div class="stat__value" style="font-size:21px">41</div></div>
+            <div class="panel"><div class="t-xs t-dim2">KNOWN ISSUES</div><div class="stat__value t-warn" style="font-size:21px">7</div></div>
+            <div class="panel" style="border-color:color-mix(in srgb,var(--danger) 32%,transparent)"><div class="t-xs t-dim2">NEW REGRESSIONS</div><div class="stat__value t-danger" style="font-size:21px">3</div></div>
+            <div class="panel"><div class="t-xs t-dim2">CRASH-FREE</div><div class="stat__value" style="font-size:21px">99.2<span style="font-size:12px">%</span></div></div>
+          </div>
+
+          <div class="callout callout--warn mb16"><i data-i="alert"></i>
+            <div><strong>Regression gate: WARN.</strong> New-crash rate is 1.8× the 4.11.3 baseline. The gate blocks promotion above 50% until it drops below 1.2× or a human overrides with a reason.</div></div>
+
+          <div class="t-xs t-dim2 t-700 mb8">REGRESSIONS INTRODUCED BY THIS RELEASE</div>
+          <div class="col" style="gap:6px">
+            <div class="panel row" style="gap:9px;padding:9px 11px"><span class="prio prio--urgent"><i></i><i></i><i></i></span>
+              <a href="issue-detail.html" class="mono t-xs t-accent">ATL-4471</a><span class="t-sm flex1 truncate">Checkout crashes on hyphenated promo code</span>
+              <span class="pill pill--critical">1,204 events</span></div>
+            <div class="panel row" style="gap:9px;padding:9px 11px"><span class="prio prio--high"><i></i><i></i><i></i></span>
+              <a href="issue-detail.html" class="mono t-xs t-accent">ATL-4494</a><span class="t-sm flex1 truncate">Webhook signature mismatch on replay</span>
+              <span class="pill pill--high">88 events</span></div>
+            <div class="panel row" style="gap:9px;padding:9px 11px"><span class="prio prio--medium"><i></i><i></i><i></i></span>
+              <a href="issue-detail.html" class="mono t-xs t-accent">ATL-4495</a><span class="t-sm flex1 truncate">Board drag drops card into wrong column at 4k</span>
+              <span class="pill">12 events</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><span class="pill pill--triage pill--lg">Hotfix</span><h3>v4.11.3 <span class="sub mono">· cutting now</span></h3>
+          <span class="flex1"></span><span class="pill pill--outline">release/4.11</span></div>
+        <div class="card__body">
+          <p class="t-sm t-dim mb12">Cherry-picks <a href="#" class="t-accent">PR #2214</a> onto the stable line so customers on 4.11.2 stop hitting the promo crash before 4.12 is ready.</p>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+              <div class="tl-item__text">Branch cut from <span class="mono">v4.11.2</span></div><div class="tl-item__time">18 minutes ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+              <div class="tl-item__text">Cherry-pick <span class="mono">#2214</span> applied cleanly</div><div class="tl-item__time">12 minutes ago</div></div>
+            <div class="tl-item"><div class="tl-item__dot brand"><i data-i="refresh"></i></div>
+              <div class="tl-item__text">Regression suite running — <strong>842 / 1,120 passed</strong></div><div class="tl-item__time">running now</div></div>
+            <div class="tl-item" style="padding-bottom:0"><div class="tl-item__dot"><i data-i="clock"></i></div>
+              <div class="tl-item__text t-dim">Awaiting sign-off from Ana Ruiz</div><div class="tl-item__time">pending</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Version history</h3></div>
+        <table class="table">
+          <thead><tr><th>Version</th><th>Status</th><th class="t-right">Fixed</th><th class="t-right">Regressions</th><th class="t-right">Crash-free</th><th class="t-right">Shipped</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono t-bold">4.12.0</span></td><td><span class="pill pill--brand"><span class="dot"></span>Canary 25%</span></td><td class="t-right num">41</td><td class="t-right num t-danger">3</td><td class="t-right num">99.2%</td><td class="t-right t-dim">2h ago</td></tr>
+            <tr><td><span class="mono t-bold">4.11.3</span></td><td><span class="pill pill--triage"><span class="dot"></span>Building</span></td><td class="t-right num">1</td><td class="t-right num">—</td><td class="t-right num t-dim">—</td><td class="t-right t-dim">—</td></tr>
+            <tr><td><span class="mono t-bold">4.11.2</span></td><td><span class="pill pill--open"><span class="dot"></span>Stable · 100%</span></td><td class="t-right num">112</td><td class="t-right num t-warn">2</td><td class="t-right num">99.6%</td><td class="t-right t-dim">6d ago</td></tr>
+            <tr><td><span class="mono t-bold">4.11.1</span></td><td><span class="pill pill--closed"><span class="dot"></span>Superseded</span></td><td class="t-right num">18</td><td class="t-right num">0</td><td class="t-right num">99.7%</td><td class="t-right t-dim">14d ago</td></tr>
+            <tr><td><span class="mono t-bold">4.11.0</span></td><td><span class="pill pill--blocked"><span class="dot"></span>Rolled back</span></td><td class="t-right num">96</td><td class="t-right num t-danger">9</td><td class="t-right num t-danger">97.1%</td><td class="t-right t-dim">21d ago</td></tr>
+            <tr><td><span class="mono t-bold">4.10.4</span></td><td><span class="pill pill--closed"><span class="dot"></span>Superseded</span></td><td class="t-right num">54</td><td class="t-right num">1</td><td class="t-right num">99.8%</td><td class="t-right t-dim">35d ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack sticky-top">
+      <div class="card">
+        <div class="card__head"><h3>Release notes draft</h3><button class="btn btn--sm btn--ghost"><i data-i="sparkle"></i> AI</button></div>
+        <div class="card__body">
+          <div class="t-xs t-dim2 t-700 mb8">v4.12.0 — GENERATED FROM CLOSED ISSUES</div>
+          <div class="t-sm" style="line-height:1.75">
+            <p class="t-bold t-ink mb4">Fixed</p>
+            <ul style="list-style:disc;padding-left:18px;color:var(--ink-2)">
+              <li>Session list no longer shows stale device names <span class="mono t-xs t-dim2">ATL-4399</span></li>
+              <li>CSV import keeps the final row <span class="mono t-xs t-dim2">ATL-4377</span></li>
+              <li>Rate limit headers returned on 429 <span class="mono t-xs t-dim2">ATL-4288</span></li>
+            </ul>
+            <p class="t-bold t-ink mb4 mt12">Known issues</p>
+            <ul style="list-style:disc;padding-left:18px;color:var(--ink-2)">
+              <li>Promo codes with hyphens fail — hotfix in 4.11.3</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card__foot"><button class="btn btn--sm btn--block">Publish to changelog</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Gate rules</h3></div>
+        <div class="card__body" style="padding:6px 14px">
+          <div class="switch-row"><div class="switch-row__text"><strong>Block on new S1</strong><span>Any new critical blocks promotion</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Crash-rate ceiling</strong><span>≤ 1.2× previous stable</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Require QA sign-off</strong><span>Above 50% traffic</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Auto-rollback</strong><span>If crash-free drops below 98%</span></div><div class="switch on"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Environments</h3></div>
+        <div class="card__body card__body--tight">
+          <div class="panel mb6 row" style="gap:9px;padding:9px 11px"><span class="badge-dot" style="background:var(--ok)"></span>
+            <span class="t-sm flex1">Production</span><span class="mono t-xs t-dim">4.11.2 / 4.12.0</span></div>
+          <div class="panel mb6 row" style="gap:9px;padding:9px 11px"><span class="badge-dot" style="background:var(--ok)"></span>
+            <span class="t-sm flex1">Staging</span><span class="mono t-xs t-dim">4.12.0-rc2</span></div>
+          <div class="panel mb6 row" style="gap:9px;padding:9px 11px"><span class="badge-dot" style="background:var(--warn)"></span>
+            <span class="t-sm flex1">Preview</span><span class="mono t-xs t-dim">pr-2214</span></div>
+          <div class="panel row" style="gap:9px;padding:9px 11px"><span class="badge-dot" style="background:var(--ink-4)"></span>
+            <span class="t-sm flex1">Sandbox</span><span class="mono t-xs t-dim">4.10.4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

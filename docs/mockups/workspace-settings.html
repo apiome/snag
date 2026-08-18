@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workspace · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Workspace mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="workspace-settings">
+<main class="main">
+<div class="container">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Administration</div>
+      <h1>Workspace</h1>
+      <p>Northwind Robotics · <span class="mono">northwind.snag.build</span> · Team plan · 28 of 35 seats</p>
+    </div>
+    <div class="page-head__actions"><button class="btn btn--sm"><i data-i="download"></i> Export workspace</button>
+      <button class="btn btn--primary btn--sm">Save changes</button></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab">General</button><button class="tab on">Security</button><button class="tab">Billing</button>
+    <button class="tab">Authentication</button><button class="tab">Data &amp; residency</button><button class="tab">Audit log</button>
+    <button class="tab">Danger zone</button>
+  </div>
+
+  <div class="stack-lg">
+    <div class="grid g2">
+      <div class="card">
+        <div class="card__head"><i data-i="lock" style="font-size:15px;color:var(--accent)"></i><h3>Authentication</h3></div>
+        <div class="card__body" style="padding:6px 16px">
+          <div class="switch-row"><div class="switch-row__text"><strong>Require two-factor authentication</strong><span>3 members are not compliant</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Allow passkeys</strong><span>WebAuthn / FIDO2 · 11 registered</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>SAML single sign-on</strong><span>Okta · metadata verified 12 Aug</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Enforce SSO for all members</strong><span>Disables password login except for break-glass admins</span></div><div class="switch"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>SCIM user provisioning</strong><span>Groups sync every 15 minutes</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Session lifetime</strong><span>Sign out after 14 days of inactivity</span></div><select class="select" style="width:130px;height:30px"><option>14 days</option><option>7 days</option><option>24 hours</option></select></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="shield" style="font-size:15px;color:var(--accent)"></i><h3>Access policy</h3></div>
+        <div class="card__body" style="padding:6px 16px">
+          <div class="switch-row"><div class="switch-row__text"><strong>Restrict email domains</strong><span><code class="inline">@northwind.dev</code> only, guests exempted</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>IP allow-list</strong><span>3 CIDR ranges configured</span></div><div class="switch"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Guest accounts expire</strong><span>Automatically after 90 days</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Public issue portal</strong><span>Anyone can file into Partner Portal</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Restrict attachment downloads</strong><span>Signed URLs valid for 5 minutes</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong>Block API tokens without expiry</strong></div><div class="switch"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><i data-i="globe" style="font-size:15px;color:var(--accent)"></i><h3>Data &amp; residency</h3></div>
+      <div class="card__body">
+        <div class="grid g3" style="gap:12px">
+          <div class="panel" style="border-color:var(--accent);background:var(--info-bg)">
+            <div class="row row--between mb4"><span class="t-sm t-bold">EU — Frankfurt</span><i data-i="check" style="font-size:14px;color:var(--accent)"></i></div>
+            <div class="t-xs t-dim">Primary region · issues, attachments and replays stored in eu-central-1</div></div>
+          <div class="panel"><div class="t-sm t-bold mb4">US — Virginia</div>
+            <div class="t-xs t-dim">Available · requires a data-migration window</div></div>
+          <div class="panel"><div class="t-sm t-bold mb4">AU — Sydney</div>
+            <div class="t-xs t-dim">Enterprise plan only</div></div>
+        </div>
+        <hr class="hairline">
+        <div class="switch-row"><div class="switch-row__text"><strong>Retain closed issues</strong><span>Indefinitely, with full history</span></div>
+          <select class="select" style="width:150px;height:30px"><option>Forever</option><option>7 years</option><option>3 years</option></select></div>
+        <div class="switch-row"><div class="switch-row__text"><strong>Purge session replays</strong><span>Replays contain the most sensitive data</span></div>
+          <select class="select" style="width:150px;height:30px"><option>After 30 days</option><option>After 90 days</option><option>Never</option></select></div>
+        <div class="switch-row"><div class="switch-row__text"><strong>Customer-managed encryption key</strong><span>AWS KMS · key rotated 3 days ago</span></div><div class="switch on"></div></div>
+        <div class="switch-row"><div class="switch-row__text"><strong>Nightly export to your S3 bucket</strong><span>JSON + attachments, signed manifest</span></div><div class="switch on"></div></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card__head"><i data-i="activity" style="font-size:15px;color:var(--accent)"></i><h3>Audit log</h3>
+          <button class="btn btn--sm" style="margin-left:auto"><i data-i="download"></i> Export</button></div>
+        <div class="card__body">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-item__dot brand"><i data-i="shield"></i></div>
+              <div class="tl-item__text"><strong>Rae Okonjo</strong> enabled <em>Require 2FA</em></div><div class="tl-item__time">Today 09:14 · 82.14.x.x · Berlin</div></div>
+            <div class="tl-item"><div class="tl-item__dot"><i data-i="key"></i></div>
+              <div class="tl-item__text"><strong>ci-bot</strong> rotated token <span class="mono">snag_pat_7f21…</span></div><div class="tl-item__time">Today 04:02 · API</div></div>
+            <div class="tl-item"><div class="tl-item__dot danger"><i data-i="alert"></i></div>
+              <div class="tl-item__text">4 failed sign-ins for <strong>jun@northwind.dev</strong></div><div class="tl-item__time">Yesterday 22:41 · 203.0.x.x · Seoul</div></div>
+            <div class="tl-item"><div class="tl-item__dot"><i data-i="users"></i></div>
+              <div class="tl-item__text"><strong>Ana Ruiz</strong> invited <strong>contractor@agency.co</strong> as Guest</div><div class="tl-item__time">15 Aug 16:20</div></div>
+            <div class="tl-item" style="padding-bottom:0"><div class="tl-item__dot"><i data-i="download"></i></div>
+              <div class="tl-item__text"><strong>Rae Okonjo</strong> exported 2,160 issues from Atlas Platform</div><div class="tl-item__time">14 Aug 11:03</div></div>
+          </div>
+        </div>
+        <div class="card__foot"><span>Retained for 24 months · streamable to your SIEM</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><i data-i="star" style="font-size:15px;color:var(--accent)"></i><h3>Plan &amp; billing</h3></div>
+        <div class="card__body">
+          <div class="panel mb12" style="border-color:var(--accent);background:var(--grad-brand-soft)">
+            <div class="row row--between mb8"><div><div class="t-lg t-bold">Team</div><div class="t-xs t-dim">$12 per seat / month, billed annually</div></div>
+              <span class="pill pill--brand">Current</span></div>
+            <div class="row row--between t-xs"><span class="t-dim">28 of 35 seats used</span><span class="mono t-bold">$5,040 / year</span></div>
+            <div class="meter mt8"><i style="width:80%;background:var(--grad-brand)"></i></div>
+          </div>
+          <table class="table table--compact" style="font-size:12.5px">
+            <tr><td class="t-dim2" style="padding-left:0">Next invoice</td><td class="t-right t-bold" style="padding-right:0">1 Jan 2027</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Payment method</td><td class="t-right" style="padding-right:0">Visa •••• 4242</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Attachment storage</td><td class="t-right" style="padding-right:0">184 GB of 500 GB</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">Replay minutes</td><td class="t-right" style="padding-right:0">1,240 of 5,000</td></tr>
+            <tr><td class="t-dim2" style="padding-left:0">API calls (30d)</td><td class="t-right" style="padding-right:0">2.1 M</td></tr>
+          </table>
+          <div class="callout callout--info mt12" style="font-size:12.5px"><i data-i="rocket"></i>
+            <div><strong>Enterprise</strong> adds SAML break-glass, AU residency, unlimited replay retention and a 99.95% SLA.</div></div>
+        </div>
+        <div class="card__foot"><button class="btn btn--sm">Invoices</button><button class="btn btn--sm btn--primary" style="margin-left:auto">Compare plans</button></div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:color-mix(in srgb,var(--danger) 35%,transparent)">
+      <div class="card__head"><i data-i="alert" style="font-size:15px;color:var(--danger)"></i><h3 class="t-danger">Danger zone</h3></div>
+      <div class="card__body" style="padding:6px 16px">
+        <div class="switch-row"><div class="switch-row__text"><strong>Change workspace URL</strong><span>Old links redirect for 30 days</span></div><button class="btn btn--sm">Change</button></div>
+        <div class="switch-row"><div class="switch-row__text"><strong>Transfer ownership</strong><span>Currently Rae Okonjo</span></div><button class="btn btn--sm">Transfer</button></div>
+        <div class="switch-row"><div class="switch-row__text"><strong>Delete workspace</strong><span>Removes 8 projects, 4,072 issues and 184 GB of attachments</span></div><button class="btn btn--sm btn--danger">Delete…</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

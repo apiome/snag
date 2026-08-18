@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Reports mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="reports">
+<main class="main">
+<div class="container container--wide">
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Analytics</div>
+      <h1>Reports</h1>
+      <p>Every chart is a saved query — click through any point to the underlying issue list.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="segmented"><button>7d</button><button class="on">30d</button><button>90d</button><button>1y</button></div>
+      <button class="filter-chip"><i data-i="layers"></i> Atlas Platform</button>
+      <button class="btn btn--sm"><i data-i="download"></i> Export</button>
+      <button class="btn btn--sm btn--primary"><i data-i="plus"></i> New report</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on">Overview</button><button class="tab">Quality</button><button class="tab">Velocity</button>
+    <button class="tab">SLA</button><button class="tab">Team</button><button class="tab">Customer impact</button><button class="tab">Custom</button>
+  </div>
+
+  <div class="stat-grid mb20">
+    <div class="stat"><div class="stat__label">Bugs opened</div><div class="stat__value">312</div><div class="stat__delta down">+8% vs prior 30d</div></div>
+    <div class="stat"><div class="stat__label">Bugs resolved</div><div class="stat__value">346</div><div class="stat__delta up">+22%</div></div>
+    <div class="stat"><div class="stat__label">Net backlog</div><div class="stat__value t-ok">−34</div><div class="stat__delta up">First decline since May</div></div>
+    <div class="stat"><div class="stat__label">MTTR (P1)</div><div class="stat__value">6.2<span style="font-size:15px;color:var(--ink-3)">h</span></div><div class="stat__delta up">−1.8h</div></div>
+    <div class="stat"><div class="stat__label">SLA compliance</div><div class="stat__value">93<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta down">Target 95%</div></div>
+    <div class="stat"><div class="stat__label">Reopen rate</div><div class="stat__value">4.8<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta flat">Flat</div></div>
+  </div>
+
+  <div class="grid g2 mb20">
+    <div class="card">
+      <div class="card__head"><h3>Cumulative flow</h3><span class="sub">· by state, 30 days</span></div>
+      <div class="card__body">
+        <svg viewBox="0 0 660 230" style="width:100%;height:auto">
+          <defs>
+            <linearGradient id="cf1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A7B92" stop-opacity=".5"/><stop offset="1" stop-color="#6A7B92" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="cf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB43C" stop-opacity=".55"/><stop offset="1" stop-color="#FFB43C" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="cf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FB6EE" stop-opacity=".6"/><stop offset="1" stop-color="#2FB6EE" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="cf4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FD9A5" stop-opacity=".6"/><stop offset="1" stop-color="#2FD9A5" stop-opacity=".22"/></linearGradient>
+          </defs>
+          <path d="M10 200 L120 196 L230 190 L340 182 L450 170 L560 152 L650 130 L650 210 L10 210 Z" fill="url(#cf4)"/>
+          <path d="M10 200 L120 190 L230 178 L340 164 L450 146 L560 122 L650 96 L650 210 L10 210 Z" fill="url(#cf3)" opacity=".85"/>
+          <path d="M10 200 L120 182 L230 164 L340 144 L450 120 L560 92 L650 62 L650 210 L10 210 Z" fill="url(#cf2)" opacity=".7"/>
+          <path d="M10 200 L120 172 L230 148 L340 120 L450 90 L560 56 L650 20 L650 210 L10 210 Z" fill="url(#cf1)" opacity=".55"/>
+          <line x1="10" y1="210" x2="650" y2="210" stroke="currentColor" stroke-opacity=".18"/>
+          <g fill="currentColor" fill-opacity=".4" font-size="10" font-family="JetBrains Mono,monospace"><text x="10" y="226">18 Jul</text><text x="290" y="226">2 Aug</text><text x="590" y="226">17 Aug</text></g>
+        </svg>
+        <div class="row row--wrap mt12" style="gap:14px">
+          <span class="row t-xs t-dim" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#6A7B92"></span>Backlog</span>
+          <span class="row t-xs t-dim" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#FFB43C"></span>Triage</span>
+          <span class="row t-xs t-dim" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#2FB6EE"></span>In progress</span>
+          <span class="row t-xs t-dim" style="gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#2FD9A5"></span>Done</span>
+        </div>
+      </div>
+      <div class="card__foot"><span>The widening triage band means intake is outpacing triage capacity by ~4 issues/day.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Time to resolution</h3><span class="sub">· distribution by priority</span></div>
+      <div class="card__body">
+        <svg viewBox="0 0 660 230" style="width:100%;height:auto">
+          <g stroke="currentColor" stroke-opacity=".08"><line x1="90" y1="20" x2="640" y2="20"/><line x1="90" y1="70" x2="640" y2="70"/><line x1="90" y1="120" x2="640" y2="120"/><line x1="90" y1="170" x2="640" y2="170"/></g>
+          <g font-size="11" font-family="Inter,sans-serif" fill="currentColor" fill-opacity=".62">
+            <text x="10" y="40">Urgent</text><text x="10" y="90">High</text><text x="10" y="140">Medium</text><text x="10" y="190">Low</text>
+          </g>
+          <!-- box plots -->
+          <g>
+            <line x1="100" y1="34" x2="210" y2="34" stroke="#FF5F6D" stroke-width="1.5" opacity=".55"/>
+            <rect x="110" y="26" width="62" height="17" rx="4" fill="#FF5F6D" fill-opacity=".55" stroke="#FF5F6D"/>
+            <line x1="140" y1="24" x2="140" y2="45" stroke="#fff" stroke-width="2"/>
+            <text x="222" y="39" font-size="10" font-family="JetBrains Mono,monospace" fill="currentColor" fill-opacity=".5">median 6.2h · p95 22h</text>
+          </g>
+          <g>
+            <line x1="100" y1="84" x2="330" y2="84" stroke="#FFB43C" stroke-width="1.5" opacity=".55"/>
+            <rect x="128" y="76" width="128" height="17" rx="4" fill="#FFB43C" fill-opacity=".5" stroke="#FFB43C"/>
+            <line x1="186" y1="74" x2="186" y2="95" stroke="#fff" stroke-width="2"/>
+            <text x="342" y="89" font-size="10" font-family="JetBrains Mono,monospace" fill="currentColor" fill-opacity=".5">median 2.1d · p95 9d</text>
+          </g>
+          <g>
+            <line x1="100" y1="134" x2="470" y2="134" stroke="#2FB6EE" stroke-width="1.5" opacity=".55"/>
+            <rect x="156" y="126" width="196" height="17" rx="4" fill="#2FB6EE" fill-opacity=".5" stroke="#2FB6EE"/>
+            <line x1="248" y1="124" x2="248" y2="145" stroke="#fff" stroke-width="2"/>
+            <text x="482" y="139" font-size="10" font-family="JetBrains Mono,monospace" fill="currentColor" fill-opacity=".5">median 8d · p95 31d</text>
+          </g>
+          <g>
+            <line x1="100" y1="184" x2="620" y2="184" stroke="#6A7B92" stroke-width="1.5" opacity=".55"/>
+            <rect x="196" y="176" width="290" height="17" rx="4" fill="#6A7B92" fill-opacity=".5" stroke="#6A7B92"/>
+            <line x1="330" y1="174" x2="330" y2="195" stroke="#fff" stroke-width="2"/>
+          </g>
+          <line x1="90" y1="205" x2="640" y2="205" stroke="currentColor" stroke-opacity=".18"/>
+          <g fill="currentColor" fill-opacity=".4" font-size="10" font-family="JetBrains Mono,monospace">
+            <text x="94" y="220">1h</text><text x="220" y="220">1d</text><text x="360" y="220">1w</text><text x="500" y="220">1m</text><text x="600" y="220">3m</text></g>
+        </svg>
+      </div>
+      <div class="card__foot"><span>Low-priority bugs have a 3-month tail — 41 are older than the current quarter.</span></div>
+    </div>
+  </div>
+
+  <div class="grid g3 mb20">
+    <div class="card"><div class="card__head"><h3>Defect density</h3><span class="sub">· per 1k LOC changed</span></div>
+      <div class="card__body">
+        <div class="bar-row"><span class="name">Checkout</span><span class="track"><i style="width:92%;background:linear-gradient(90deg,#FF5F6D,#F472B6)"></i></span><span class="val">4.1</span></div>
+        <div class="bar-row"><span class="name">Billing</span><span class="track"><i style="width:64%;background:linear-gradient(90deg,#FF9E2C,#FFD24C)"></i></span><span class="val">2.8</span></div>
+        <div class="bar-row"><span class="name">Auth</span><span class="track"><i style="width:48%"></i></span><span class="val">2.1</span></div>
+        <div class="bar-row"><span class="name">Dashboard</span><span class="track"><i style="width:34%"></i></span><span class="val">1.5</span></div>
+        <div class="bar-row"><span class="name">Search</span><span class="track"><i style="width:23%"></i></span><span class="val">1.0</span></div>
+        <div class="bar-row"><span class="name">Design system</span><span class="track"><i style="width:9%;background:var(--ok)"></i></span><span class="val">0.4</span></div>
+      </div></div>
+
+    <div class="card"><div class="card__head"><h3>Where bugs come from</h3></div>
+      <div class="card__body">
+        <div class="row" style="gap:18px;align-items:center">
+          <svg viewBox="0 0 120 120" style="width:118px;flex:0 0 118px">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#2FB6EE" stroke-width="17" stroke-dasharray="101 188" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#FFB43C" stroke-width="17" stroke-dasharray="72 217" transform="rotate(50 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#A78BFA" stroke-width="17" stroke-dasharray="58 231" transform="rotate(140 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#2FD9A5" stroke-width="17" stroke-dasharray="43 246" transform="rotate(212 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#6A7B92" stroke-width="17" stroke-dasharray="15 274" transform="rotate(266 60 60)"/>
+            <text x="60" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor" font-family="Space Grotesk,sans-serif">312</text>
+            <text x="60" y="72" text-anchor="middle" font-size="8" fill="currentColor" fill-opacity=".5" font-family="Inter,sans-serif">this month</text>
+          </svg>
+          <div class="col flex1" style="gap:7px">
+            <div class="row t-xs" style="gap:7px"><span style="width:9px;height:9px;border-radius:2px;background:#2FB6EE"></span><span class="flex1">Reporter widget</span><span class="mono t-dim">35%</span></div>
+            <div class="row t-xs" style="gap:7px"><span style="width:9px;height:9px;border-radius:2px;background:#FFB43C"></span><span class="flex1">Sentry / crash feed</span><span class="mono t-dim">25%</span></div>
+            <div class="row t-xs" style="gap:7px"><span style="width:9px;height:9px;border-radius:2px;background:#A78BFA"></span><span class="flex1">Internal QA</span><span class="mono t-dim">20%</span></div>
+            <div class="row t-xs" style="gap:7px"><span style="width:9px;height:9px;border-radius:2px;background:#2FD9A5"></span><span class="flex1">Support tickets</span><span class="mono t-dim">15%</span></div>
+            <div class="row t-xs" style="gap:7px"><span style="width:9px;height:9px;border-radius:2px;background:#6A7B92"></span><span class="flex1">Public portal</span><span class="mono t-dim">5%</span></div>
+          </div>
+        </div>
+      </div></div>
+
+    <div class="card"><div class="card__head"><h3>Backlog ageing</h3></div>
+      <div class="card__body">
+        <svg viewBox="0 0 300 150" style="width:100%;height:auto">
+          <g>
+            <rect x="14" y="30" width="40" height="96" rx="5" fill="#2FD9A5" fill-opacity=".72"/>
+            <rect x="72" y="52" width="40" height="74" rx="5" fill="#2FB6EE" fill-opacity=".72"/>
+            <rect x="130" y="74" width="40" height="52" rx="5" fill="#FFB43C" fill-opacity=".72"/>
+            <rect x="188" y="94" width="40" height="32" rx="5" fill="#FF9E2C" fill-opacity=".72"/>
+            <rect x="246" y="86" width="40" height="40" rx="5" fill="#FF5F6D" fill-opacity=".72"/>
+          </g>
+          <g font-size="9" font-family="JetBrains Mono,monospace" fill="currentColor" fill-opacity=".45" text-anchor="middle">
+            <text x="34" y="140">&lt;7d</text><text x="92" y="140">7–30d</text><text x="150" y="140">1–3m</text><text x="208" y="140">3–6m</text><text x="266" y="140">&gt;6m</text>
+          </g>
+          <g font-size="11" font-family="Space Grotesk,sans-serif" font-weight="600" fill="currentColor" text-anchor="middle">
+            <text x="34" y="24">88</text><text x="92" y="46">64</text><text x="150" y="68">44</text><text x="208" y="88">26</text><text x="266" y="80">34</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card__foot"><span class="t-danger">34 issues are older than six months — schedule a backlog bankruptcy review.</span></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>Component scorecard</h3><span class="sub">· click any row to open the filtered list</span>
+      <button class="btn btn--sm btn--ghost" style="margin-left:auto"><i data-i="download"></i> CSV</button></div>
+    <table class="table">
+      <thead><tr><th>Component</th><th>Owner</th><th class="t-right">Open</th><th class="t-right">Opened 30d</th><th class="t-right">Resolved 30d</th>
+        <th class="t-right">MTTR</th><th class="t-right">Reopen %</th><th class="t-right">SLA</th><th style="width:120px">Trend</th></tr></thead>
+      <tbody>
+        <tr><td class="t-bold">Checkout</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v2">DP</span>Dev Patel</span></td>
+          <td class="t-right num">64</td><td class="t-right num">81</td><td class="t-right num">72</td><td class="t-right num">1.8d</td>
+          <td class="t-right num t-danger">9.1%</td><td class="t-right"><span class="pill pill--critical">81%</span></td>
+          <td><svg viewBox="0 0 100 24" style="width:100px"><path d="M0 18 14 16 28 19 42 12 56 14 70 8 84 9 98 4" fill="none" stroke="#FF5F6D" stroke-width="1.8"/></svg></td></tr>
+        <tr><td class="t-bold">Auth &amp; session</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v4">RO</span>Rae Okonjo</span></td>
+          <td class="t-right num">45</td><td class="t-right num">44</td><td class="t-right num">51</td><td class="t-right num">2.4d</td>
+          <td class="t-right num">4.2%</td><td class="t-right"><span class="pill pill--high">92%</span></td>
+          <td><svg viewBox="0 0 100 24" style="width:100px"><path d="M0 8 14 10 28 7 42 13 56 11 70 16 84 14 98 18" fill="none" stroke="#2FD9A5" stroke-width="1.8"/></svg></td></tr>
+        <tr><td class="t-bold">Dashboard</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v3">MT</span>Milo Tan</span></td>
+          <td class="t-right num">34</td><td class="t-right num">38</td><td class="t-right num">45</td><td class="t-right num">3.1d</td>
+          <td class="t-right num">3.0%</td><td class="t-right"><span class="pill pill--open">97%</span></td>
+          <td><svg viewBox="0 0 100 24" style="width:100px"><path d="M0 10 14 12 28 9 42 14 56 12 70 17 84 15 98 19" fill="none" stroke="#2FD9A5" stroke-width="1.8"/></svg></td></tr>
+        <tr><td class="t-bold">Notifications</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v5">AR</span>Ana Ruiz</span></td>
+          <td class="t-right num">24</td><td class="t-right num">29</td><td class="t-right num">31</td><td class="t-right num">2.7d</td>
+          <td class="t-right num">5.4%</td><td class="t-right"><span class="pill pill--high">94%</span></td>
+          <td><svg viewBox="0 0 100 24" style="width:100px"><path d="M0 12 14 11 28 14 42 12 56 15 70 13 84 16 98 15" fill="none" stroke="#2FB6EE" stroke-width="1.8"/></svg></td></tr>
+        <tr><td class="t-bold">Billing</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v6">JK</span>Jun Kim</span></td>
+          <td class="t-right num">19</td><td class="t-right num">24</td><td class="t-right num">28</td><td class="t-right num">4.4d</td>
+          <td class="t-right num">6.8%</td><td class="t-right"><span class="pill pill--high">90%</span></td>
+          <td><svg viewBox="0 0 100 24" style="width:100px"><path d="M0 9 14 13 28 11 42 15 56 13 70 16 84 18 98 17" fill="none" stroke="#2FD9A5" stroke-width="1.8"/></svg></td></tr>
+        <tr><td class="t-bold">Public API</td><td><span class="row" style="gap:6px"><span class="avatar avatar--sm v2">DP</span>Dev Patel</span></td>
+          <td class="t-right num">10</td><td class="t-right num">12</td><td class="t-right num">18</td><td class="t-right num">1.9d</td>
+          <td class="t-right num">2.1%</td><td class="t-right"><span class="pill pill--open">99%</span></td>
+          <td><svg viewBox="0 0 100 24" style="width:100px"><path d="M0 7 14 9 28 12 42 11 56 15 70 17 84 19 98 20" fill="none" stroke="#2FD9A5" stroke-width="1.8"/></svg></td></tr>
+      </tbody>
+    </table>
+    <div class="card__foot"><i data-i="sparkle" style="font-size:13px;color:var(--accent)"></i>
+      <span><strong class="t-ink">Checkout is the outlier on every axis.</strong> It carries 26% of open bugs, the worst reopen rate and the only failing SLA — the roadmap initiative is correctly aimed.</span></div>
+  </div>
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>
