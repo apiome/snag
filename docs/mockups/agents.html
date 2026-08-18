@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agents · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Agent control plane mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="agents">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Agent control plane</div>
+      <h1>Agents <span class="pill pill--brand pill--lg num">5 connected</span></h1>
+      <p>Machines file bugs here too. Every agent is a named principal with its own scopes, budget and audit trail — never a bot account borrowing a human's key.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="book"></i> MCP docs</button>
+      <button class="btn btn--sm"><i data-i="terminal"></i> Endpoint</button>
+      <button class="btn btn--primary btn--sm"><i data-i="plus"></i> Register agent</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Agent-filed this week</div><div class="stat__value">27<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta up">+9pt vs last week</div></div>
+    <div class="stat"><div class="stat__label">Awaiting approval</div><div class="stat__value t-warn">7</div><div class="stat__delta flat">Oldest 12 min</div></div>
+    <div class="stat"><div class="stat__label">Auto-approved</div><div class="stat__value">312</div><div class="stat__delta up">98.4% within scope</div></div>
+    <div class="stat"><div class="stat__label">Agent spend · Aug</div><div class="stat__value">$41<span style="font-size:15px;color:var(--ink-3)">.20</span></div><div class="stat__delta flat">Ceiling $250</div></div>
+  </div>
+
+  <div class="callout callout--info mb20">
+    <i data-i="shield"></i>
+    <div><strong>Principle.</strong> An agent can never hold more permission than the human who granted it, can never widen its own scope, and every write it makes is attributed to both — the agent and the grantor. Revoking the human revokes the agent.</div>
+  </div>
+
+  <div class="tabs mb20">
+    <button class="tab on"><i data-i="users"></i> Registry <span class="count">5</span></button>
+    <button class="tab"><i data-i="terminal"></i> MCP surface</button>
+    <button class="tab"><i data-i="check"></i> Approval queue <span class="count">7</span></button>
+    <button class="tab"><i data-i="activity"></i> Audit</button>
+    <button class="tab"><i data-i="sliders"></i> Policy</button>
+  </div>
+
+  <div class="split split--l">
+
+    <!-- ============ LEFT: registry ============ -->
+    <div class="stack-lg">
+
+      <div class="card">
+        <div class="card__head"><h3>Registered agents</h3><span class="sub">· scoped, budgeted, revocable</span></div>
+
+        <div class="issue-row" style="background:var(--surface-2)">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <i data-i="sparkle" style="color:var(--accent)"></i>
+              <strong>Claude Code</strong>
+              <span class="pill pill--brand t-xs">MCP</span>
+              <span class="pill pill--open t-xs">Active</span>
+            </div>
+            <div class="issue-row__meta">
+              <span>Granted by <strong class="t-ink">Rae Okonjo</strong></span>
+              <span>·</span><span>4 scopes</span>
+              <span>·</span><span>142 writes this week</span>
+              <span>·</span><span class="t-ok">0 rejections</span>
+            </div>
+          </div>
+          <div class="issue-row__right"><span class="tag">repo: atlas-web</span><i data-i="chevron-right" class="t-dim"></i></div>
+        </div>
+
+        <div class="issue-row">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <i data-i="zap" style="color:var(--warn)"></i>
+              <strong>Triage bot</strong>
+              <span class="pill pill--brand t-xs">Internal</span>
+              <span class="pill pill--open t-xs">Active</span>
+            </div>
+            <div class="issue-row__meta">
+              <span>Granted by <strong class="t-ink">Workspace policy</strong></span>
+              <span>·</span><span>2 scopes</span>
+              <span>·</span><span>1,204 writes</span>
+              <span>·</span><span class="t-warn">3 held for review</span>
+            </div>
+          </div>
+          <div class="issue-row__right"><span class="tag">all projects</span><i data-i="chevron-right" class="t-dim"></i></div>
+        </div>
+
+        <div class="issue-row">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <i data-i="bug" style="color:var(--purple)"></i>
+              <strong>Sentry Seer</strong>
+              <span class="pill pill--outline t-xs">Partner</span>
+              <span class="pill pill--open t-xs">Active</span>
+            </div>
+            <div class="issue-row__meta">
+              <span>Granted by <strong class="t-ink">Milo Tan</strong></span>
+              <span>·</span><span>2 scopes · read + comment only</span>
+              <span>·</span><span>88 writes</span>
+            </div>
+          </div>
+          <div class="issue-row__right"><span class="tag">crash feed</span><i data-i="chevron-right" class="t-dim"></i></div>
+        </div>
+
+        <div class="issue-row">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <i data-i="play" style="color:var(--ok)"></i>
+              <strong>QA runner</strong>
+              <span class="pill pill--outline t-xs">CI</span>
+              <span class="pill pill--open t-xs">Active</span>
+            </div>
+            <div class="issue-row__meta">
+              <span>Granted by <strong class="t-ink">Build pipeline</strong></span>
+              <span>·</span><span>1 scope · file failures</span>
+              <span>·</span><span>61 writes</span>
+            </div>
+          </div>
+          <div class="issue-row__right"><span class="tag">nightly suite</span><i data-i="chevron-right" class="t-dim"></i></div>
+        </div>
+
+        <div class="issue-row" style="opacity:.55">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <i data-i="lock" style="color:var(--ink-3)"></i>
+              <strong>Copilot Workspace</strong>
+              <span class="pill pill--closed t-xs">Suspended</span>
+            </div>
+            <div class="issue-row__meta">
+              <span>Auto-suspended · exceeded write ceiling 3 Aug</span>
+              <span>·</span><span class="t-danger">41 writes blocked</span>
+            </div>
+          </div>
+          <div class="issue-row__right"><button class="btn btn--sm btn--ghost">Review</button></div>
+        </div>
+      </div>
+
+      <!-- ============ APPROVAL QUEUE ============ -->
+      <div class="card card--glow">
+        <div class="card__head">
+          <h3>Approval queue</h3><span class="sub">· writes outside an agent's auto-scope</span>
+          <span class="pill pill--triage num">7</span>
+        </div>
+
+        <div class="card__body">
+          <div class="panel mb16">
+            <div class="row row--between">
+              <div class="row" style="gap:8px">
+                <i data-i="sparkle" style="color:var(--accent)"></i>
+                <strong class="t-sm">Claude Code</strong>
+                <span class="t-xs t-dim">wants to close 3 issues as duplicates</span>
+              </div>
+              <span class="t-xs t-dim2">12 min ago</span>
+            </div>
+            <div class="divider"></div>
+            <div class="t-xs t-dim mb0">Merging <code class="inline">ATL-4471</code>, <code class="inline">ATL-4488</code> into <code class="inline">ATL-4310</code> — identical stack frame at <code class="inline">promo.ts:42</code>.</div>
+            <p class="t-xs t-dim2" style="margin:8px 0 0">Rationale: 96% frame match, 91% text similarity, same release. Closing is outside the agent's <code class="inline">issues:write</code> scope because it changes state on issues it did not create.</p>
+            <div class="row" style="gap:8px;margin-top:12px">
+              <button class="btn btn--sm btn--primary"><i data-i="check"></i> Approve <kbd>⏎</kbd></button>
+              <button class="btn btn--sm"><i data-i="eye"></i> Inspect diff</button>
+              <button class="btn btn--sm btn--ghost"><i data-i="x"></i> Reject</button>
+              <span class="flex1"></span>
+              <button class="btn btn--sm btn--ghost t-xs">Always allow this pattern</button>
+            </div>
+          </div>
+
+          <div class="panel mb16">
+            <div class="row row--between">
+              <div class="row" style="gap:8px">
+                <i data-i="zap" style="color:var(--warn)"></i>
+                <strong class="t-sm">Triage bot</strong>
+                <span class="t-xs t-dim">wants to raise severity S3 → S1 on ATL-4502</span>
+              </div>
+              <span class="t-xs t-dim2">28 min ago</span>
+            </div>
+            <div class="divider"></div>
+            <div class="t-xs t-dim">Severity escalation always requires a human. Rationale: 340 affected users in 20 min, matches the 4.2.0 crash signature.</div>
+            <div class="row" style="gap:8px;margin-top:12px">
+              <button class="btn btn--sm btn--primary"><i data-i="check"></i> Approve</button>
+              <button class="btn btn--sm btn--ghost"><i data-i="x"></i> Reject</button>
+              <span class="flex1"></span>
+              <span class="t-xs t-danger">Escalation · never auto-approvable</span>
+            </div>
+          </div>
+
+          <div class="row row--between">
+            <span class="t-xs t-dim">5 more · 2 comment edits, 3 label changes</span>
+            <button class="btn btn--sm btn--ghost">Review all <kbd>A</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ MCP SURFACE ============ -->
+      <div class="card">
+        <div class="card__head"><h3>MCP surface</h3><span class="sub">· what an agent can see and do</span></div>
+        <div class="card__body">
+          <pre class="code"><span class="c">// claude_desktop_config.json — or any MCP client</span>
+{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"snag"</span>: {
+      <span class="s">"url"</span>: <span class="s">"https://mcp.snag.dev/v1"</span>,
+      <span class="s">"auth"</span>: <span class="s">"oauth"</span>,
+      <span class="s">"scopes"</span>: [<span class="s">"issues:read"</span>, <span class="s">"issues:write"</span>, <span class="s">"triage:suggest"</span>]
+    }
+  }
+}</pre>
+          <div class="divider"></div>
+          <table class="table table--compact">
+            <thead><tr><th>Tool</th><th>Scope</th><th class="t-center">Auto</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><code class="inline">snag_search</code></td><td class="t-xs t-dim">issues:read</td><td class="t-center t-ok">●</td><td class="t-xs t-dim">Full SnagQL, respects the caller's project visibility</td></tr>
+              <tr><td><code class="inline">snag_issue_get</code></td><td class="t-xs t-dim">issues:read</td><td class="t-center t-ok">●</td><td class="t-xs t-dim">Includes replay URL, stack, env — redacted per policy</td></tr>
+              <tr><td><code class="inline">snag_issue_create</code></td><td class="t-xs t-dim">issues:write</td><td class="t-center t-ok">●</td><td class="t-xs t-dim">Lands in triage with an agent badge, never auto-assigned</td></tr>
+              <tr><td><code class="inline">snag_issue_comment</code></td><td class="t-xs t-dim">issues:write</td><td class="t-center t-ok">●</td><td class="t-xs t-dim">Attributed, rate-limited to 20/hour per issue</td></tr>
+              <tr><td><code class="inline">snag_issue_transition</code></td><td class="t-xs t-dim">issues:write</td><td class="t-center t-warn">◐</td><td class="t-xs t-dim">Auto only on issues the agent created</td></tr>
+              <tr><td><code class="inline">snag_triage_suggest</code></td><td class="t-xs t-dim">triage:suggest</td><td class="t-center t-ok">●</td><td class="t-xs t-dim">Writes a suggestion, not a value — a human accepts it</td></tr>
+              <tr><td><code class="inline">snag_severity_set</code></td><td class="t-xs t-dim">severity:write</td><td class="t-center t-danger">○</td><td class="t-xs t-dim">Always queued for approval, no exception</td></tr>
+              <tr><td><code class="inline">snag_release_gate</code></td><td class="t-xs t-dim">release:admin</td><td class="t-center t-danger">○</td><td class="t-xs t-dim">Read-only for agents. A machine never opens a gate.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card__foot"><span class="t-xs t-dim">Tools are versioned with the REST API and carry the same 24-month support window.</span></div>
+      </div>
+
+    </div>
+
+    <!-- ============ RIGHT RAIL ============ -->
+    <div class="stack-lg">
+
+      <div class="card sticky-top">
+        <div class="card__head"><h3>Claude Code</h3><span class="pill pill--open t-xs">Active</span></div>
+        <div class="card__body">
+          <div class="eyebrow">Capability grants</div>
+          <div class="stack" style="margin-top:10px">
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">issues:read</strong><span>Search, read, replay access</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">issues:write</strong><span>Create, comment, transition own issues</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">triage:suggest</strong><span>Propose, never set</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">severity:write</strong><span>Escalate impact rating</span></div><div class="switch"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">release:admin</strong><span class="t-danger">Gate control — humans only</span></div><div class="switch" style="opacity:.4"></div></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="eyebrow">Limits</div>
+          <div class="stack" style="margin-top:10px">
+            <div>
+              <div class="row row--between"><span class="t-xs t-dim">Writes today</span><span class="t-xs num">142 / 500</span></div>
+              <div class="meter" style="margin-top:5px"><i style="width:28%;background:var(--grad-brand)"></i></div>
+            </div>
+            <div>
+              <div class="row row--between"><span class="t-xs t-dim">Spend this month</span><span class="t-xs num">$18.40 / $50</span></div>
+              <div class="meter" style="margin-top:5px"><i style="width:37%;background:var(--ok)"></i></div>
+            </div>
+            <div>
+              <div class="row row--between"><span class="t-xs t-dim">Rejection rate</span><span class="t-xs num t-ok">0.0%</span></div>
+              <div class="meter" style="margin-top:5px"><i style="width:2%;background:var(--ok)"></i></div>
+            </div>
+          </div>
+          <p class="hint">Auto-suspends at 90% of any ceiling and notifies the grantor. Suspension never deletes work — queued writes wait for a human.</p>
+
+          <div class="divider"></div>
+
+          <div class="eyebrow">Projects</div>
+          <div class="row row--wrap" style="gap:5px;margin-top:8px">
+            <span class="tag">Atlas Platform</span><span class="tag">Atlas API</span><button class="tag" style="border-style:dashed"><i data-i="plus"></i> add</button>
+          </div>
+
+          <div class="row" style="gap:8px;margin-top:16px">
+            <button class="btn btn--sm btn--block"><i data-i="refresh"></i> Rotate key</button>
+            <button class="btn btn--sm btn--danger btn--block"><i data-i="x"></i> Revoke</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Attribution</h3><span class="sub">· how agent work reads in the list</span></div>
+        <div class="card__body">
+          <div class="panel">
+            <div class="row" style="gap:7px"><span class="pill pill--brand t-xs"><i data-i="sparkle"></i> agent</span><strong class="t-sm">ATL-4511</strong></div>
+            <div class="t-sm t-ink" style="margin:6px 0">Null deref in promo normaliser on empty code</div>
+            <div class="t-xs t-dim">Filed by <strong class="t-accent">Claude Code</strong> on behalf of <strong class="t-ink">Rae Okonjo</strong> · from a failing test in CI · 2h ago</div>
+          </div>
+          <p class="hint">Two names, always. Filters accept <code class="inline">author:agent</code>, <code class="inline">author:human</code> and <code class="inline">grantor:@rae</code> so a team can measure machine contribution without guessing.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Recent agent activity</h3></div>
+        <div class="card__body">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-item__dot brand"><i data-i="sparkle"></i></div>
+              <div class="tl-item__text"><strong>Claude Code</strong> filed ATL-4511 with a failing test attached</div>
+              <div class="tl-item__time">2h ago · auto-approved</div></div>
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+              <div class="tl-item__text"><strong>Rae</strong> approved a duplicate merge proposed by <strong>Claude Code</strong></div>
+              <div class="tl-item__time">3h ago · 3 issues closed</div></div>
+            <div class="tl-item"><div class="tl-item__dot danger"><i data-i="x"></i></div>
+              <div class="tl-item__text"><strong>Milo</strong> rejected a severity escalation from <strong>Triage bot</strong> — "affected count double-counted retries"</div>
+              <div class="tl-item__time">5h ago · rule updated</div></div>
+            <div class="tl-item"><div class="tl-item__dot"><i data-i="lock"></i></div>
+              <div class="tl-item__text"><strong>Copilot Workspace</strong> auto-suspended at its write ceiling</div>
+              <div class="tl-item__time">3 Aug · 41 writes held</div></div>
+          </div>
+        </div>
+        <div class="card__foot"><button class="btn btn--sm btn--ghost btn--block">Full audit log <i data-i="chevron-right"></i></button></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

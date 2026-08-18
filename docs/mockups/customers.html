@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer impact · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Customer impact and support ingest mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="customers">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Customer impact</div>
+      <h1>Customers</h1>
+      <p>"31 affected users" is a number nobody can act on. This is which accounts, what they are worth, which tickets they opened, and who gets told when it ships.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="segmented"><button class="on">By ARR at risk</button><button>By ticket volume</button><button>By SLA</button></div>
+      <button class="btn btn--sm"><i data-i="plug"></i> Sync Zendesk</button>
+      <button class="btn btn--primary btn--sm"><i data-i="mail"></i> Notify queue <span class="pill pill--brand t-xs num">14</span></button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">ARR touching open bugs</div><div class="stat__value">$2.4<span style="font-size:15px;color:var(--ink-3)">m</span></div><div class="stat__delta down">+$310k this week</div></div>
+    <div class="stat"><div class="stat__label">Linked support tickets</div><div class="stat__value">218</div><div class="stat__delta flat">62 awaiting a fix</div></div>
+    <div class="stat"><div class="stat__label">Accounts at renewal risk</div><div class="stat__value t-danger">3</div><div class="stat__delta down">Open S1 within 90d of renewal</div></div>
+    <div class="stat"><div class="stat__label">Notified on ship</div><div class="stat__value t-ok">147</div><div class="stat__delta up">Median 8 min after release</div></div>
+  </div>
+
+  <div class="callout callout--info mb20">
+    <i data-i="target"></i>
+    <div><strong>Why this changes triage.</strong> An S2 costing $840k of renewals outranks an S1 hitting three trial accounts. Severity measures the defect; this page measures the consequence. Snag derives priority from both — and shows its working.</div>
+  </div>
+
+  <div class="split split--l">
+    <div class="stack-lg">
+
+      <!-- ============ REVENUE-WEIGHTED QUEUE ============ -->
+      <div class="card">
+        <div class="card__head"><h3>Revenue-weighted queue</h3><span class="sub">· open bugs ordered by consequence, not by severity alone</span>
+          <span class="flex1"></span><button class="btn btn--sm btn--ghost"><i data-i="filter"></i> SnagQL</button>
+        </div>
+
+        <div class="issue-row">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <span class="prio prio--urgent"><i></i><i></i><i></i></span>
+              <span class="t-dim num t-xs">ATL-4489</span>
+              <span>Promo code with a dash breaks the cart reducer</span>
+              <span class="pill pill--critical t-xs">S2</span>
+            </div>
+            <div class="issue-row__meta">
+              <span class="t-danger t-bold">$842k ARR</span><span>·</span>
+              <span>11 accounts</span><span>·</span>
+              <span>34 tickets</span><span>·</span>
+              <span class="t-warn">Northwind renews in 41d</span>
+            </div>
+          </div>
+          <div class="issue-row__right">
+            <div class="avatar-stack"><span class="avatar avatar--sm">NW</span><span class="avatar avatar--sm v2">AC</span><span class="avatar avatar--sm v3">HL</span><span class="avatar avatar--sm v4">+8</span></div>
+          </div>
+        </div>
+
+        <div class="issue-row">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <span class="prio prio--high"><i></i><i></i><i></i></span>
+              <span class="t-dim num t-xs">ATL-4498</span>
+              <span>Export CSV truncates at 10,000 rows</span>
+              <span class="pill pill--high t-xs">S2</span>
+            </div>
+            <div class="issue-row__meta">
+              <span class="t-warn t-bold">$610k ARR</span><span>·</span>
+              <span>6 accounts</span><span>·</span>
+              <span>19 tickets</span><span>·</span>
+              <span>All enterprise tier</span>
+            </div>
+          </div>
+          <div class="issue-row__right">
+            <div class="avatar-stack"><span class="avatar avatar--sm v5">GT</span><span class="avatar avatar--sm v6">MX</span><span class="avatar avatar--sm">+4</span></div>
+          </div>
+        </div>
+
+        <div class="issue-row">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <span class="prio prio--medium"><i></i><i></i><i></i></span>
+              <span class="t-dim num t-xs">ATL-4471</span>
+              <span>SSO session drops after 30 minutes on Safari</span>
+              <span class="pill pill--critical t-xs">S1</span>
+            </div>
+            <div class="issue-row__meta">
+              <span class="t-dim">$18k ARR</span><span>·</span>
+              <span>2 trial accounts</span><span>·</span>
+              <span>3 tickets</span><span>·</span>
+              <span class="t-dim2">Severity high, consequence low</span>
+            </div>
+          </div>
+          <div class="issue-row__right"><span class="tag t-dim">deprioritised</span></div>
+        </div>
+
+        <div class="issue-row">
+          <div class="issue-row__main">
+            <div class="issue-row__title">
+              <span class="prio prio--high"><i></i><i></i><i></i></span>
+              <span class="t-dim num t-xs">API-2201</span>
+              <span>Webhook retries duplicate on 502</span>
+              <span class="pill pill--high t-xs">S2</span>
+            </div>
+            <div class="issue-row__meta">
+              <span class="t-warn t-bold">$405k ARR</span><span>·</span><span>9 accounts</span><span>·</span><span>27 tickets</span><span>·</span><span class="t-danger">SLA breach in 6h</span>
+            </div>
+          </div>
+          <div class="issue-row__right"><span class="pill pill--critical t-xs">SLA</span></div>
+        </div>
+
+        <div class="card__foot">
+          <span class="t-xs t-dim">Ordering is a view, never a stored field — severity stays clean, and nobody edits a bug's impact to jump the queue.</span>
+        </div>
+      </div>
+
+      <!-- ============ PRIORITY DERIVATION ============ -->
+      <div class="card card--glow">
+        <div class="card__head"><h3>Priority, with its working shown</h3><span class="sub">· ATL-4489</span></div>
+        <div class="card__body">
+          <div class="grid g4 mb16">
+            <div class="panel t-center"><div class="eyebrow mb0">Severity</div><div class="stat__value" style="font-size:22px">S2</div><div class="t-xs t-dim">Core flow, workaround exists</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">ARR affected</div><div class="stat__value t-warn" style="font-size:22px">$842k</div><div class="t-xs t-dim">11 accounts, 3 enterprise</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">SLA tier</div><div class="stat__value" style="font-size:22px">Gold</div><div class="t-xs t-dim">8h response, 5d resolve</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">Reproducibility</div><div class="stat__value t-danger" style="font-size:22px">5/5</div><div class="t-xs t-dim">Always</div></div>
+          </div>
+
+          <div class="callout callout--warn">
+            <i data-i="target"></i>
+            <div><strong>Derived priority: Urgent.</strong> S2 × $842k × Gold × always-reproducible. Two tiers above what severity alone would give it — and one tier above what any competitor's severity field can express.</div>
+          </div>
+
+          <div class="row row--between" style="margin-top:14px">
+            <div class="row" style="gap:8px"><span class="t-xs t-dim">Overridden by</span><span class="avatar avatar--sm">MT</span><span class="t-xs t-ink">Milo Tan</span><span class="t-xs t-dim">→ High, "fix lands in 4.2.1 anyway"</span></div>
+            <button class="btn btn--sm btn--ghost"><i data-i="activity"></i> 4 overrides this quarter</button>
+          </div>
+          <p class="hint">Every override is logged with a reason and surfaced in reports. When engineering and support disagree about priority, the argument ends with a receipt instead of a meeting.</p>
+        </div>
+      </div>
+
+      <!-- ============ SUPPORT INGEST ============ -->
+      <div class="card">
+        <div class="card__head"><h3>Support ingest</h3><span class="sub">· two-way, so nobody pings an engineer for a status</span></div>
+        <div class="card__body">
+          <div class="grid g3 mb16">
+            <div class="panel"><div class="row row--between mb0"><strong class="t-sm">Zendesk</strong><span class="pill pill--open t-xs">Connected</span></div><p class="t-xs t-dim" style="margin-top:6px">162 tickets linked · status and comments flow both ways</p></div>
+            <div class="panel"><div class="row row--between mb0"><strong class="t-sm">Intercom</strong><span class="pill pill--open t-xs">Connected</span></div><p class="t-xs t-dim" style="margin-top:6px">56 conversations linked · macro inserts the issue status</p></div>
+            <div class="panel"><div class="row row--between mb0"><strong class="t-sm">Salesforce</strong><span class="pill pill--outline t-xs">ARR only</span></div><p class="t-xs t-dim" style="margin-top:6px">Reads account value and renewal date. No writes.</p></div>
+          </div>
+
+          <table class="table table--compact">
+            <thead><tr><th>Ticket</th><th>Account</th><th>Linked issue</th><th class="t-center">Ticket state</th><th class="t-center">Reflected</th></tr></thead>
+            <tbody>
+              <tr><td class="t-xs"><i data-i="external" style="width:11px"></i> ZD-88412</td><td class="t-xs t-ink">Northwind</td><td class="t-xs t-accent">ATL-4489</td><td class="t-center"><span class="pill pill--progress t-xs">Pending</span></td><td class="t-center t-ok t-xs">auto ✓</td></tr>
+              <tr><td class="t-xs"><i data-i="external" style="width:11px"></i> ZD-88390</td><td class="t-xs t-ink">Acme Cloud</td><td class="t-xs t-accent">ATL-4489</td><td class="t-center"><span class="pill pill--progress t-xs">Pending</span></td><td class="t-center t-ok t-xs">auto ✓</td></tr>
+              <tr><td class="t-xs"><i data-i="external" style="width:11px"></i> IC-2201</td><td class="t-xs t-ink">Helios</td><td class="t-xs t-accent">API-2201</td><td class="t-center"><span class="pill pill--triage t-xs">Escalated</span></td><td class="t-center t-ok t-xs">auto ✓</td></tr>
+              <tr><td class="t-xs"><i data-i="external" style="width:11px"></i> ZD-88104</td><td class="t-xs t-ink">Gateway Ltd</td><td class="t-xs t-accent">ATL-4498</td><td class="t-center"><span class="pill pill--closed t-xs">Solved</span></td><td class="t-center t-ok t-xs">closed on ship</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">Support sees engineering's state without leaving their tool; engineering sees the ticket count without opening Zendesk. Neither team files the other's work twice.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ RIGHT RAIL ============ -->
+    <div class="stack-lg">
+
+      <div class="card sticky-top">
+        <div class="card__head"><h3>Northwind</h3><span class="pill pill--critical t-xs">At risk</span></div>
+        <div class="card__body">
+          <div class="row row--between"><span class="t-xs t-dim">ARR</span><span class="t-sm t-ink t-bold">$420,000</span></div>
+          <div class="row row--between" style="margin-top:6px"><span class="t-xs t-dim">Renews</span><span class="t-sm t-warn">27 Sep · 41 days</span></div>
+          <div class="row row--between" style="margin-top:6px"><span class="t-xs t-dim">SLA tier</span><span class="t-sm t-ink">Gold</span></div>
+          <div class="row row--between" style="margin-top:6px"><span class="t-xs t-dim">CSM</span><span class="t-sm t-ink">Rae Okonjo</span></div>
+          <div class="divider"></div>
+          <div class="eyebrow mb0">Open bugs</div>
+          <div class="stack" style="margin-top:9px">
+            <div class="row row--between"><span class="t-xs t-accent">ATL-4489</span><span class="pill pill--critical t-xs">S2 · Urgent</span></div>
+            <div class="row row--between"><span class="t-xs t-accent">ATL-4498</span><span class="pill pill--high t-xs">S2 · High</span></div>
+            <div class="row row--between"><span class="t-xs t-accent">MOB-881</span><span class="pill pill--medium t-xs">S3 · Med</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="eyebrow mb0">Health</div>
+          <div style="margin-top:9px">
+            <div class="row row--between"><span class="t-xs t-dim">Bug-days open, 90d</span><span class="t-xs num t-danger">214</span></div>
+            <div class="meter" style="margin-top:5px"><i style="width:71%;background:var(--danger)"></i></div>
+            <p class="hint">Well above the $250k+ cohort median of 88. This account is having a materially worse experience than its peers.</p>
+          </div>
+          <button class="btn btn--sm btn--block" style="margin-top:12px"><i data-i="file"></i> Account bug report (PDF)</button>
+          <p class="hint">A one-page summary for the renewal conversation: what broke, what shipped, what is left.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Notify on ship</h3><span class="pill pill--brand num">14</span></div>
+        <div class="card__body">
+          <p class="t-xs t-dim mb16">Queued for release <strong class="t-ink">4.2.1</strong> on Thursday. Sends the moment the release gate clears, not when someone remembers.</p>
+          <div class="stack">
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-xs">ATL-4489</strong><span class="t-xs t-dim">34 recipients</span></div>
+              <div class="t-xs t-dim" style="margin-top:5px">11 accounts · 34 support tickets · 6 portal reporters · 2 guest reporters</div>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-xs">ATL-4498</strong><span class="t-xs t-dim">19 recipients</span></div>
+              <div class="t-xs t-dim" style="margin-top:5px">6 accounts · 19 tickets</div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Close the ticket too</strong><span>Solve linked tickets on ship</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">CSM review first</strong><span>For accounts flagged at risk</span></div><div class="switch on"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Top accounts by bug load</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="bar-row"><span class="t-xs t-dim" style="width:76px">Northwind</span><div class="meter flex1"><i style="width:88%;background:var(--danger)"></i></div><span class="val">$420k</span></div>
+            <div class="bar-row"><span class="t-xs t-dim" style="width:76px">Acme Cloud</span><div class="meter flex1"><i style="width:64%;background:var(--warn)"></i></div><span class="val">$310k</span></div>
+            <div class="bar-row"><span class="t-xs t-dim" style="width:76px">Gateway</span><div class="meter flex1"><i style="width:41%;background:var(--warn)"></i></div><span class="val">$180k</span></div>
+            <div class="bar-row"><span class="t-xs t-dim" style="width:76px">Helios</span><div class="meter flex1"><i style="width:28%;background:var(--accent)"></i></div><span class="val">$112k</span></div>
+            <div class="bar-row"><span class="t-xs t-dim" style="width:76px">Meridian</span><div class="meter flex1"><i style="width:14%;background:var(--ok)"></i></div><span class="val">$64k</span></div>
+          </div>
+          <p class="hint">Width is bug-days open; the figure is ARR. A wide bar next to a large number is a renewal conversation waiting to happen.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

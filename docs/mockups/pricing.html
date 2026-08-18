@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Pricing and retention model mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="pricing">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Packaging</div>
+      <h1>Pricing</h1>
+      <p>Every feature is on every plan. Seats and storage are the only meters. The numbers are on this page because a bug tracker that hides its price is telling you something.</p>
+    </div>
+    <div class="page-head__actions">
+      <div class="segmented"><button class="on">Monthly</button><button>Annual −20%</button></div>
+      <button class="btn btn--sm"><i data-i="chart"></i> Estimate my cost</button>
+    </div>
+  </div>
+
+  <div class="callout callout--warn mb20">
+    <i data-i="target"></i>
+    <div><strong>The thing we will not do.</strong> Competitors meter the debugging data itself — console logs, network capture and session replay sit two or three tiers up, and one vendor removed its public pricing entirely in 2026. Snag never charges more to see why something broke. If you can file a bug, you get everything in the file.</div>
+  </div>
+
+  <!-- ============ PLANS ============ -->
+  <div class="grid g3 mb20">
+
+    <div class="card">
+      <div class="card__head"><h3>Free</h3><span class="pill pill--outline t-xs">Forever</span></div>
+      <div class="card__body">
+        <div class="row" style="align-items:baseline;gap:6px"><span style="font-size:34px;font-weight:800;letter-spacing:-.02em">$0</span><span class="t-sm t-dim">/ up to 5 seats</span></div>
+        <p class="t-xs t-dim" style="margin-top:8px">Unlimited guests and reporters. They never count as seats — the person who finds the bug should never be a line item.</p>
+        <div class="divider"></div>
+        <div class="stack">
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Every capture path — SDK, extension, guest link</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Console, network, replay, environment</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Triage cockpit, AI suggestions, automations</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Release gates, regression tracking</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">MCP endpoint and 2 registered agents</span></div>
+          <div class="row" style="gap:7px"><i data-i="db" class="t-dim"></i><span class="t-xs t-dim">5 GB storage · 30-day replay retention</span></div>
+        </div>
+        <button class="btn btn--block" style="margin-top:16px">Start free</button>
+      </div>
+    </div>
+
+    <div class="card card--glow" style="border-color:var(--accent)">
+      <div class="card__head"><h3>Team</h3><span class="pill pill--brand t-xs">Most teams</span></div>
+      <div class="card__body">
+        <div class="row" style="align-items:baseline;gap:6px"><span style="font-size:34px;font-weight:800;letter-spacing:-.02em" class="t-grad">$12</span><span class="t-sm t-dim">/ seat / month</span></div>
+        <p class="t-xs t-dim" style="margin-top:8px">SAML SSO and SCIM included here, not held back for an enterprise call. Security is not an upsell.</p>
+        <div class="divider"></div>
+        <div class="stack">
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Everything in Free, no exceptions</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">SAML SSO, SCIM, audit log (24 months)</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Customer objects, ARR weighting, support sync</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Test runs, traceability, escape analysis</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Unlimited agents with governance</span></div>
+          <div class="row" style="gap:7px"><i data-i="db" class="t-dim"></i><span class="t-xs t-dim">100 GB included · 90-day replay retention</span></div>
+        </div>
+        <button class="btn btn--primary btn--block" style="margin-top:16px">Start 14-day trial</button>
+        <p class="hint t-center">No card. The trial is the full product.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Enterprise</h3><span class="pill pill--outline t-xs">Published, not hidden</span></div>
+      <div class="card__body">
+        <div class="row" style="align-items:baseline;gap:6px"><span style="font-size:34px;font-weight:800;letter-spacing:-.02em">$22</span><span class="t-sm t-dim">/ seat / month</span></div>
+        <p class="t-xs t-dim" style="margin-top:8px">A real number, on the website, with volume breaks listed below. You can budget before you talk to anyone.</p>
+        <div class="divider"></div>
+        <div class="stack">
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Everything in Team</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Data residency — EU, US, AU — and CMEK</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">SIEM audit streaming, custom roles</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">99.9% SLA, named support, annual invoicing</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Self-hosted ingest relay</span></div>
+          <div class="row" style="gap:7px"><i data-i="db" class="t-dim"></i><span class="t-xs t-dim">1 TB included · retention you set</span></div>
+        </div>
+        <button class="btn btn--block" style="margin-top:16px">Talk to us</button>
+        <p class="hint t-center">Volume: $19 at 100 seats, $16 at 500.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="split split--l">
+    <div class="stack-lg">
+
+      <!-- ============ THE GATING TABLE ============ -->
+      <div class="card">
+        <div class="card__head"><h3>What the category charges extra for</h3><span class="sub">· published tiers as of August 2026 — verify before quoting</span></div>
+        <div style="overflow-x:auto">
+        <table class="table" style="min-width:900px">
+          <thead><tr>
+            <th style="min-width:210px">Capability</th>
+            <th class="t-center" style="background:var(--info-bg);min-width:110px">Snag</th>
+            <th class="t-center">Marker.io</th><th class="t-center">Userback</th><th class="t-center">BugHerd</th><th class="t-center">Luciq</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td>Console log capture</td>
+              <td class="t-center t-ok" style="background:var(--info-bg)">Free</td>
+              <td class="t-center t-xs t-warn">Team · $149/mo</td>
+              <td class="t-center t-xs t-warn">Company tier</td>
+              <td class="t-center t-xs t-danger">Limited on all plans</td>
+              <td class="t-center t-xs t-dim2">price not published</td>
+            </tr>
+            <tr>
+              <td>Network / HAR capture</td>
+              <td class="t-center t-ok" style="background:var(--info-bg)">Free</td>
+              <td class="t-center t-xs t-warn">Team · $149/mo</td>
+              <td class="t-center t-xs t-warn">Company tier</td>
+              <td class="t-center t-xs t-danger">Limited</td>
+              <td class="t-center t-xs t-dim2">price not published</td>
+            </tr>
+            <tr>
+              <td>Session replay</td>
+              <td class="t-center t-ok" style="background:var(--info-bg)">Free</td>
+              <td class="t-center t-xs t-dim2">—</td>
+              <td class="t-center t-xs t-warn">Business tier</td>
+              <td class="t-center t-xs t-dim2">—</td>
+              <td class="t-center t-xs t-dim2">price not published</td>
+            </tr>
+            <tr>
+              <td>SAML SSO</td>
+              <td class="t-center t-ok" style="background:var(--info-bg)">Team · $12</td>
+              <td class="t-center t-xs t-warn">Enterprise</td>
+              <td class="t-center t-xs t-warn">Enterprise</td>
+              <td class="t-center t-xs t-warn">Enterprise</td>
+              <td class="t-center t-xs t-warn">Enterprise</td>
+            </tr>
+            <tr>
+              <td>Public price list</td>
+              <td class="t-center t-ok" style="background:var(--info-bg)">All tiers</td>
+              <td class="t-center t-xs t-ok">yes</td>
+              <td class="t-center t-xs t-ok">yes</td>
+              <td class="t-center t-xs t-ok">yes</td>
+              <td class="t-center t-xs t-danger">withdrawn in 2026</td>
+            </tr>
+            <tr>
+              <td>Metered on</td>
+              <td class="t-center t-xs" style="background:var(--info-bg)">seats + storage</td>
+              <td class="t-center t-xs t-dim">seats + tier</td>
+              <td class="t-center t-xs t-dim">seats + tier</td>
+              <td class="t-center t-xs t-dim">members</td>
+              <td class="t-center t-xs t-dim">daily active users</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="card__foot">
+          <span class="t-xs t-dim">This table is a competitive claim, so it carries a date and a review owner. Sales may not quote a cell older than 90 days — an out-of-date comparison is worse than none.</span>
+        </div>
+      </div>
+
+      <!-- ============ ESTIMATOR ============ -->
+      <div class="card card--glow">
+        <div class="card__head"><h3>Cost estimator</h3><span class="sub">· storage is the only variable meter, so model it honestly</span></div>
+        <div class="card__body">
+          <div class="grid g3 mb16">
+            <div class="field"><label>Seats</label><input class="input" value="24"></div>
+            <div class="field"><label>Reports / month</label><input class="input" value="1,200"></div>
+            <div class="field"><label>Replay on</label><select class="select"><option>All reports</option><option>S1 + S2 only</option><option>Off</option></select></div>
+          </div>
+
+          <div class="grid g4 mb16">
+            <div class="panel t-center"><div class="eyebrow mb0">Seats</div><div class="t-lg t-ink t-bold">$288</div><div class="t-xs t-dim">24 × $12</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">Storage used</div><div class="t-lg t-ink t-bold">142 GB</div><div class="t-xs t-warn">42 GB over</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">Overage</div><div class="t-lg t-ink t-bold">$8.40</div><div class="t-xs t-dim">$0.20 / GB</div></div>
+            <div class="panel t-center" style="border-color:var(--accent)"><div class="eyebrow mb0">Monthly</div><div class="t-lg t-grad t-bold">$296.40</div><div class="t-xs t-dim">$12.35 / seat all-in</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="eyebrow mb0">Where the 142 GB goes</div>
+            <div class="stack" style="margin-top:10px">
+              <div class="bar-row"><span class="t-xs t-dim" style="width:110px">Session replay</span><div class="meter flex1"><i style="width:68%;background:var(--danger)"></i></div><span class="val">97 GB</span></div>
+              <div class="bar-row"><span class="t-xs t-dim" style="width:110px">Screenshots</span><div class="meter flex1"><i style="width:17%;background:var(--warn)"></i></div><span class="val">24 GB</span></div>
+              <div class="bar-row"><span class="t-xs t-dim" style="width:110px">Attachments</span><div class="meter flex1"><i style="width:11%;background:var(--accent)"></i></div><span class="val">16 GB</span></div>
+              <div class="bar-row"><span class="t-xs t-dim" style="width:110px">Logs &amp; HAR</span><div class="meter flex1"><i style="width:4%;background:var(--ok)"></i></div><span class="val">5 GB</span></div>
+            </div>
+            <div class="callout callout--info" style="margin-top:12px"><i data-i="target"></i>
+              <div class="t-xs">Replay on S1 and S2 only would cut this to <strong class="t-ink">61 GB</strong> and put you back inside the included allowance — a $8.40 saving that costs you nothing, because nobody watches the replay on a cosmetic bug. <button class="btn btn--sm" style="margin-left:6px">Apply</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ RIGHT RAIL ============ -->
+    <div class="stack-lg">
+
+      <div class="card sticky-top">
+        <div class="card__head"><h3>Retention</h3><span class="sub">· the cost lever, in your hands</span></div>
+        <div class="card__body">
+          <p class="t-xs t-dim mb16">Storage is metered, so retention is a control the workspace owns rather than a surprise on an invoice.</p>
+          <div class="stack">
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Replay · 90 days</strong><span>Then deleted, not archived</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Pin on unresolved S1/S2</strong><span>Never expires while the bug is open</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Cold tier after 30 days</strong><span>Slower to load, 80% cheaper</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Screenshots · forever</strong><span>Small enough not to meter</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Warn at 80%</strong><span>Before the overage, not after</span></div><div class="switch on"></div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="row row--between"><span class="t-xs t-dim">Current usage</span><span class="t-xs num t-warn">142 / 100 GB</span></div>
+          <div class="meter" style="margin-top:6px"><i style="width:70%;background:var(--grad-brand)"></i><i style="width:30%;background:var(--warn)"></i></div>
+          <p class="hint">A pricing page without a retention model is a support ticket waiting to happen. This is the model.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>What we commit to</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="row" style="gap:8px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim"><strong class="t-ink">No feature gates.</strong> A capability shipped is a capability every plan has.</span></div>
+            <div class="row" style="gap:8px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim"><strong class="t-ink">Reporters are free.</strong> Guests, portal users and customers never count as seats.</span></div>
+            <div class="row" style="gap:8px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim"><strong class="t-ink">Security is not a tier.</strong> SSO and SCIM at $12, not "contact sales".</span></div>
+            <div class="row" style="gap:8px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim"><strong class="t-ink">Export any time.</strong> Full JSON with attachments, no ceremony, no retention hostage.</span></div>
+            <div class="row" style="gap:8px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim"><strong class="t-ink">Price rises are opt-in.</strong> Existing workspaces keep their rate through the term.</span></div>
+          </div>
+          <div class="callout callout--ok" style="margin-top:14px"><i data-i="shield"></i><div class="t-xs">Each of these is a promise a competitor has broken in the last two years. That is why they are on the pricing page and not in a blog post.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Agent usage</h3></div>
+        <div class="card__body">
+          <p class="t-xs t-dim mb16">Agents do not consume seats. AI work is metered at cost with a ceiling you set — see <a class="t-accent" href="agents.html">Agents</a>.</p>
+          <div class="row row--between"><span class="t-xs t-dim">Included AI credit</span><span class="t-xs num t-ink">$5 / seat / mo</span></div>
+          <div class="row row--between" style="margin-top:5px"><span class="t-xs t-dim">Beyond that</span><span class="t-xs num t-ink">at provider cost</span></div>
+          <div class="row row--between" style="margin-top:5px"><span class="t-xs t-dim">Workspace ceiling</span><span class="t-xs num t-ink">$250 / mo</span></div>
+          <p class="hint">No margin on tokens. Marking up inference is how a tracker ends up arguing against its own automation.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

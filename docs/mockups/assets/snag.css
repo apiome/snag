@@ -1,6 +1,6 @@
 /* ============================================================
    SNAG — Design System
-   Brand: cyan #22F0E0 -> sky #28A8E8 -> blue #3B7CF6, amber #FFB43C
+   Brand: cyan #62FBE6 -> sky #41A8E7 -> blue #4B7EE9, amber #FDC451  (sampled from docs/snag1.jpg)
    Dark-first, light-parity. All mockup pages consume this file.
    ============================================================ */
 
@@ -19,17 +19,17 @@ table{border-collapse:collapse;width:100%}
 
 /* ---------- 2. Tokens ---------- */
 :root{
-  --brand-cyan:#22F0E0; --brand-sky:#28A8E8; --brand-blue:#3B7CF6; --brand-amber:#FFB43C;
-  --grad-brand:linear-gradient(135deg,#22F0E0 0%,#28A8E8 46%,#3B7CF6 100%);
+  --brand-cyan:#62FBE6; --brand-sky:#41A8E7; --brand-blue:#4B7EE9; --brand-amber:#FDC451;
+  --grad-brand:linear-gradient(135deg,#62FBE6 0%,#41A8E7 48%,#4B7EE9 100%);
   --grad-brand-soft:linear-gradient(135deg,rgba(34,240,224,.16),rgba(59,124,246,.16));
-  --grad-amber:linear-gradient(135deg,#FFD24C,#FF9E2C);
+  --grad-amber:linear-gradient(135deg,#FFDE74,#F7A22C);
 
   --bg:#080B10; --bg-2:#0C1016; --surface:#111721; --surface-2:#161D28; --surface-3:#1C2531;
   --glass:rgba(20,27,38,.72);
   --border:#212B3A; --border-soft:#1A2230; --border-strong:#2F3C4F;
   --ink:#E9EFF7; --ink-2:#A5B4C7; --ink-3:#6A7B92; --ink-4:#4A5769;
-  --accent:#2FB6EE; --accent-2:#3B7CF6; --accent-ink:#04121C;
-  --danger:#FF5F6D; --warn:#FFB43C; --ok:#2FD9A5; --info:#28A8E8; --purple:#A78BFA; --pink:#F472B6;
+  --accent:#2FB6EE; --accent-2:#4B7EE9; --accent-ink:#04121C;
+  --danger:#FF5F6D; --warn:#FFB43C; --ok:#2FD9A5; --info:#41A8E7; --purple:#A78BFA; --pink:#F472B6;
   --danger-bg:rgba(255,95,109,.13); --warn-bg:rgba(255,180,60,.13); --ok-bg:rgba(47,217,165,.13);
   --info-bg:rgba(40,168,232,.13); --purple-bg:rgba(167,139,250,.14); --pink-bg:rgba(244,114,182,.14);
 
@@ -99,7 +99,7 @@ code,kbd,pre,.mono{font-family:var(--mono);font-size:.86em;letter-spacing:0}
 .topbar__brand{display:flex;align-items:center;gap:10px;min-width:calc(var(--sidebar-w) - 32px);flex-shrink:0}
 .topbar__brand img{height:30px;width:30px}
 .brand-word{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:.5px}
-.brand-word .a{background:linear-gradient(135deg,#3B7CF6,#2ED8E6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-word .a{background:linear-gradient(135deg,#3D74E6,#6BE8EE);-webkit-background-clip:text;background-clip:text;color:transparent}
 .topbar__spacer{flex:1}
 .topbar__actions{display:flex;align-items:center;gap:8px}
 
@@ -521,7 +521,7 @@ code.inline{background:var(--surface-3);padding:1.5px 5px;border-radius:5px;colo
 }
 .auth__aside::after{
   content:"";position:absolute;inset:0;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpath d='M14 0 L28 8 L28 24 L14 32 L0 24 L0 8 Z M42 16 L56 24 L56 40 L42 48 L28 40 L28 24 Z' fill='none' stroke='%2322F0E0' stroke-opacity='.09' stroke-width='1'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpath d='M14 0 L28 8 L28 24 L14 32 L0 24 L0 8 Z M42 16 L56 24 L56 40 L42 48 L28 40 L28 24 Z' fill='none' stroke='%2362FBE6' stroke-opacity='.09' stroke-width='1'/%3E%3C/svg%3E");
 }
 .auth__aside>*{position:relative;z-index:1}
 .auth__main{display:flex;align-items:center;justify-content:center;padding:40px 24px}

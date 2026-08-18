@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Competitive analysis · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Competitive analysis against the bug-reporting category.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="competitive-analysis">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Category review · August 2026</div>
+      <h1>Competitive analysis</h1>
+      <p>The gap analysis benchmarks Snag against four <em>issue trackers</em>. Snag is a <em>bug reporter</em>. This page adds the eighteen companies that actually compete for that job, re-scores the claimed wedge against them, and lists what is missing.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="grid"></i> Open gap analysis</button>
+      <button class="btn btn--sm"><i data-i="download"></i> Export</button>
+      <button class="btn btn--sm btn--primary"><i data-i="plus"></i> File a gap</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Products reviewed</div><div class="stat__value">22</div><div class="stat__delta flat">Across 8 segments</div></div>
+    <div class="stat"><div class="stat__label">Claimed wedge surviving</div><div class="stat__value t-danger">3<span style="font-size:15px;color:var(--ink-3)"> of 11</span></div><div class="stat__delta down">8 are parity or behind</div></div>
+    <div class="stat"><div class="stat__label">Net-new gaps found</div><div class="stat__value t-warn">9</div><div class="stat__delta down">2 rated S1</div></div>
+    <div class="stat"><div class="stat__label">Open category ground</div><div class="stat__value t-grad">1</div><div class="stat__delta up">Nobody owns agent-native yet</div></div>
+  </div>
+
+  <div class="callout callout--danger mb20">
+    <i data-i="alert"></i>
+    <div><strong>The finding in one sentence.</strong> Every one of the eleven capabilities the gap analysis marks <span class="t-accent">★ Snag-only</span> is a bug-reporting capability — and not a single bug-reporting company appears in its matrix. Scored against Jam, Marker.io, BugHerd, Usersnap, Userback, Sentry, Luciq and Shake, eight of the eleven are table stakes. Snag is not entering an empty category; it is entering a crowded one from the tracker side, and the document that was supposed to find that out looked only at trackers.</div>
+  </div>
+
+  <!-- ============ 1. THE MISSING COLUMN SET ============ -->
+  <div class="card mb20">
+    <div class="card__head"><h3>The competitive set the matrix omits</h3><span class="sub">· 22 products, 8 segments, none of them in the gap analysis</span></div>
+    <div class="card__body">
+      <div class="grid g4" style="gap:12px">
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Visual feedback &amp; client review</strong><span class="pill pill--critical t-xs">Direct</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">Point-and-click on a live page. Owns the agency, marketing and stakeholder personas.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">Marker.io</span><span class="tag">BugHerd</span><span class="tag">Usersnap</span><span class="tag">Userback</span><span class="tag">Ybug</span><span class="tag">Pastel</span><span class="tag">Ruttl</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Developer capture</strong><span class="pill pill--critical t-xs">Direct</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">One click, full debug trace: console, network, repro steps, device. Extension-based, no SDK.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">Jam.dev</span><span class="tag">Bird Eats Bug</span><span class="tag">BugReel (OSS)</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Replay &amp; frontend monitoring</strong><span class="pill pill--high t-xs">Adjacent</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">Always-on recording. Snag's "rolling 60 s replay" is a thin slice of what these sell.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">LogRocket</span><span class="tag">FullStory</span><span class="tag">Zipy</span><span class="tag">OpenReplay</span><span class="tag">Highlight</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Crash &amp; error monitoring</strong><span class="pill pill--critical t-xs">Direct</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">Snag lists crash ingestion as a <span class="t-accent">★</span>. It is these companies' entire product.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">Sentry + Seer</span><span class="tag">Insight Hub</span><span class="tag">Raygun</span><span class="tag">Crashlytics</span><span class="tag">Embrace</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Mobile in-app reporting</strong><span class="pill pill--critical t-xs">Direct</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">Shake-to-report with logs, taps and network. Invented the wedge Snag claims.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">Luciq (ex-Instabug)</span><span class="tag">Shake</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Test management</strong><span class="pill pill--medium t-xs">Flank</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">Requirement → test → defect traceability. The QA buyer's system of record.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">TestRail</span><span class="tag">Xray</span><span class="tag">Qase</span><span class="tag">Zephyr</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Incident response</strong><span class="pill pill--medium t-xs">Flank</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">Snag ships an "Incident" template with nothing behind it. These own the surface.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">incident.io</span><span class="tag">PagerDuty</span><span class="tag">Rootly</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between mb0"><strong class="t-sm">Support &amp; feedback ingest</strong><span class="pill pill--high t-xs">Adjacent</span></div>
+          <p class="t-xs t-dim" style="margin:6px 0 8px">Where B2B bug reports actually originate. Snag has no path from a support ticket.</p>
+          <div class="row row--wrap" style="gap:5px">
+            <span class="tag">Zendesk</span><span class="tag">Intercom</span><span class="tag">Canny</span><span class="tag">Productboard</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 2. RE-SCORING ============ -->
+  <div class="card mb20">
+    <div class="card__head"><h3>Re-scoring the eleven "Snag-only" capabilities</h3><span class="sub">· same claims, honest column set</span></div>
+    <div style="overflow-x:auto">
+    <table class="table" style="min-width:1040px">
+      <thead><tr>
+        <th style="min-width:240px">Claimed as ★ Snag-only</th>
+        <th style="min-width:330px">Who already ships it</th>
+        <th class="t-center" style="min-width:120px">Real verdict</th>
+        <th style="min-width:300px">Consequence</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="t-bold">In-app reporter widget</td>
+          <td class="t-xs t-dim">Marker.io, BugHerd, Usersnap, Userback, Ybug, Luciq, Shake — the defining feature of the whole segment</td>
+          <td class="t-center"><span class="pill pill--closed">Table stakes</span></td>
+          <td class="t-xs t-dim">Cannot be the wedge. It is the price of entry.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">Automatic environment capture</td>
+          <td class="t-xs t-dim">Every tool above, plus Jam and Bird Eats Bug without any SDK at all</td>
+          <td class="t-center"><span class="pill pill--closed">Table stakes</span></td>
+          <td class="t-xs t-dim">Snag requires an install to match what a competitor does from an extension.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">Session replay on the issue</td>
+          <td class="t-xs t-dim">Jam, Bird Eats Bug, Userback (Business tier), LogRocket, Zipy, OpenReplay, Luciq</td>
+          <td class="t-center"><span class="pill pill--closed">Table stakes</span></td>
+          <td class="t-xs t-dim">60 s rolling is the <em>weakest</em> offer in the set; replay vendors sell full sessions.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">ML duplicate detection at file time</td>
+          <td class="t-xs t-dim">Sentry fingerprint grouping (shipped for a decade); Linear Agent suggests duplicates on triage since March 2026</td>
+          <td class="t-center"><span class="pill pill--medium">Parity</span></td>
+          <td class="t-xs t-dim">Pre-submit timing is a nice detail, not a moat.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">Dedicated triage cockpit</td>
+          <td class="t-xs t-dim">Linear Triage (keyboard-first, the acknowledged best-in-class), Sentry issue stream, Jira Product Discovery</td>
+          <td class="t-center"><span class="pill pill--medium">Parity</span></td>
+          <td class="t-xs t-dim">Snag's cockpit is good. It is not new, and Linear got there first.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">Crash-feed ingestion</td>
+          <td class="t-xs t-dim">Sentry, Insight Hub, Raygun, Crashlytics, Embrace — this <em>is</em> their product, not an integration</td>
+          <td class="t-center"><span class="pill pill--critical">Behind</span></td>
+          <td class="t-xs t-dim">Ingesting a competitor's feed makes Snag downstream of them. No symbolication, no crash-free-users metric.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">AI triage &amp; summarisation</td>
+          <td class="t-xs t-dim">Sentry Seer (autofix + root cause, hands off to Claude Code / Cursor), Linear Agent, Jira AI — all shipped by Q1 2026</td>
+          <td class="t-center"><span class="pill pill--critical">Behind</span></td>
+          <td class="t-xs t-dim">Snag suggests a label. Seer proposes a patch. Different leagues.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">Reproducibility &amp; affected-user fields</td>
+          <td class="t-xs t-dim">Instabug/Luciq and Shake have carried these since launch; Sentry computes affected users automatically</td>
+          <td class="t-center"><span class="pill pill--medium">Parity</span></td>
+          <td class="t-xs t-dim">Snag types them by hand; competitors derive them from telemetry.</td>
+        </tr>
+        <tr style="background:var(--ok-bg)">
+          <td class="t-bold t-ok">Severity separate from priority ✓</td>
+          <td class="t-xs t-dim">Only Jira does this properly, and only with Service Management attached</td>
+          <td class="t-center"><span class="pill pill--open">Holds</span></td>
+          <td class="t-xs t-dim">Genuinely rare, genuinely useful, cheap to build. Keep.</td>
+        </tr>
+        <tr style="background:var(--ok-bg)">
+          <td class="t-bold t-ok">Regression tracking per release ✓</td>
+          <td class="t-xs t-dim">Sentry flags regressions per release but does not gate on them; trackers do not model it</td>
+          <td class="t-center"><span class="pill pill--open">Holds</span></td>
+          <td class="t-xs t-dim">The strongest surviving technical differentiator.</td>
+        </tr>
+        <tr style="background:var(--ok-bg)">
+          <td class="t-bold t-ok">Release gate driven by bug data ✓</td>
+          <td class="t-xs t-dim">Nobody in the set blocks a promotion on new S1s or a crash-rate ceiling</td>
+          <td class="t-center"><span class="pill pill--open">Holds</span></td>
+          <td class="t-xs t-dim">Unique and defensible. Should be the headline, not item 25 of 46.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="card__foot">
+      <span class="t-xs t-dim">Three survivors — severity/priority split, regression tracking, release gates — are all <strong class="t-ink">post-triage release-quality</strong> features. That, not capture, is where Snag is actually differentiated.</span>
+    </div>
+  </div>
+
+  <!-- ============ 3. SHORTFALLS ============ -->
+  <div class="page-head" style="margin-top:28px">
+    <div class="page-head__text">
+      <div class="eyebrow">Notated shortfalls</div>
+      <h1 style="font-size:24px">Where Snag falls short</h1>
+      <p>Nine gaps the tracker-only matrix could not see. Severity is commercial, not technical: S1 means a segment of the market cannot buy Snag at all.</p>
+    </div>
+  </div>
+
+  <div class="stack-lg mb20">
+
+    <!-- GAP 1 -->
+    <div class="card card--glow">
+      <div class="card__head">
+        <span class="pill pill--critical pill--lg">S1</span>
+        <h3>No agent-native surface</h3>
+        <span class="sub">· the category repositioned in 2026 and Snag's mockups predate it</span>
+      </div>
+      <div class="card__body">
+        <div class="split split--l">
+          <div>
+            <p class="t-md t-dim mb16">Linear declared "issue tracking is dead" in March 2026 on the basis that one in four issues was already being created by an agent. Atlassian's remote MCP server went GA in February 2026 with Claude as launch partner; Linear shipped native MCP agent support in April. Sentry's Seer hands its root-cause analysis directly to Claude Code and Cursor. The tracker is becoming agent infrastructure — structured state, ownership, permissions, immutable history — and every serious competitor has an MCP endpoint.</p>
+            <p class="t-md t-dim mb16">Snag has <code class="inline">api.html</code> with REST, GraphQL and webhooks. Searching all thirty mockups for "MCP" or "agent" returns <strong class="t-danger">zero hits</strong>. There is no agent identity, no scoped capability grant, no approval queue for agent writes, no per-agent audit or spend ceiling, and no way to tell a human-filed bug from a machine-filed one in the issue list.</p>
+            <div class="callout callout--warn">
+              <i data-i="alert"></i>
+              <div><strong>Second-order risk.</strong> If a quarter of inbound issues are agent-authored, Snag's triage cockpit — built around one human reading one prose report — is optimising the wrong bottleneck. Agent-filed bugs arrive pre-structured and in volume; they need batch adjudication, not a 42-second cockpit.</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow mb0">What competitors expose</div>
+            <table class="table table--compact" style="margin-top:8px">
+              <tr><td class="t-xs">Linear</td><td class="t-xs t-dim">MCP: issues, projects, cycles, comments, labels; agents assignable</td></tr>
+              <tr><td class="t-xs">Jira</td><td class="t-xs t-dim">Remote MCP GA, OAuth-scoped, read + write</td></tr>
+              <tr><td class="t-xs">GitHub</td><td class="t-xs t-dim">Remote MCP: issues, PRs, Actions, code search</td></tr>
+              <tr><td class="t-xs">Sentry</td><td class="t-xs t-dim">Seer → Claude Code / Cursor handoff</td></tr>
+              <tr><td class="t-xs t-danger">Snag</td><td class="t-xs t-danger">Nothing</td></tr>
+            </table>
+            <div class="divider"></div>
+            <div class="eyebrow mb0">Fix</div>
+            <p class="t-xs t-dim" style="margin-top:6px">New mockup — <strong class="t-accent">agents.html</strong>. Agent registry with scoped keys, MCP tool surface, human-in-the-loop approval queue, per-agent budget and full attribution on every write.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAP 2 -->
+    <div class="card card--glow">
+      <div class="card__head">
+        <span class="pill pill--critical pill--lg">S1</span>
+        <h3>Capture requires an SDK install — there is no path without one</h3>
+        <span class="sub">· Snag's own doc calls this "the riskiest assumption"</span>
+      </div>
+      <div class="card__body">
+        <div class="split split--l">
+          <div>
+            <p class="t-md t-dim mb16">The gap analysis ends by admitting the whole thesis rests on teams installing an SDK into their product, and that if phase 2 stalls "Snag is a nicer-looking GitHub Issues — which is not a business." It then designs no fallback. <code class="inline">reporter-widget.html</code> offers React, Vue, JS, iOS and Android snippets and nothing else.</p>
+            <p class="t-md t-dim mb16">Jam.dev's entire growth came from a browser extension that needs no code, no deploy and no engineering approval. Marker.io and BugHerd work on any URL a client can open. That difference decides who can even try the product: an agency reviewing a client's staging site, a QA contractor testing a vendor app, a support rep reproducing on production — none of them can ship code into the thing that is broken.</p>
+            <div class="callout callout--danger">
+              <i data-i="alert"></i>
+              <div><strong>Adoption maths.</strong> SDK install is a multi-week path through an engineering backlog. Extension install is ninety seconds and needs nobody's permission. Snag has priced its own trial at the cost of a sprint.</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow mb0">Blocked personas</div>
+            <ul class="stack" style="margin-top:8px;list-style:none;padding:0">
+              <li class="t-xs t-dim">✗ Agencies reviewing client sites</li>
+              <li class="t-xs t-dim">✗ QA testing third-party apps</li>
+              <li class="t-xs t-dim">✗ Support reproducing on prod</li>
+              <li class="t-xs t-dim">✗ Anyone evaluating before buying</li>
+              <li class="t-xs t-dim">✗ Non-web surfaces entirely</li>
+            </ul>
+            <div class="divider"></div>
+            <div class="eyebrow mb0">Fix</div>
+            <p class="t-xs t-dim" style="margin-top:6px">New mockup — <strong class="t-accent">capture-anywhere.html</strong>. Extension capture on any URL, guest capture links for people without accounts, and the reporter-side status view competitors use for retention.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAP 3 -->
+    <div class="card">
+      <div class="card__head">
+        <span class="pill pill--high pill--lg">S2</span>
+        <h3>No customer object, so "affected users" is a number nobody can act on</h3>
+        <span class="sub">· the B2B path from support ticket to engineering is missing</span>
+      </div>
+      <div class="card__body">
+        <p class="t-md t-dim mb16">Snag shows "31 affected customers" as a field. It cannot say <em>which</em> customers, what they are worth, which support tickets they opened, or notify them when the fix ships. The 2026 baseline is a bidirectional link: a Zendesk or Intercom ticket attaches to an engineering issue, status flows back, and support closes the loop without pinging an engineer. Marker.io's most-cited advantage is exactly this — two-way sync so the reporter learns their ticket closed.</p>
+        <div class="grid g3">
+          <div class="panel"><div class="eyebrow mb0">Missing object</div><p class="t-xs t-dim" style="margin-top:6px">A customer/account record that issues attach to, carrying plan, ARR, CSM and open ticket count.</p></div>
+          <div class="panel"><div class="eyebrow mb0">Missing signal</div><p class="t-xs t-dim" style="margin-top:6px">Revenue-weighted impact. "S2 affecting $840k of ARR" outranks "S1 affecting three trial accounts" and Snag cannot express that.</p></div>
+          <div class="panel"><div class="eyebrow mb0">Missing loop</div><p class="t-xs t-dim" style="margin-top:6px">Notify-on-ship. Every linked ticket and reporter told automatically when the fix reaches their environment.</p></div>
+        </div>
+        <div class="callout callout--info" style="margin-top:14px"><i data-i="target"></i><div><strong>Fix.</strong> New mockup — <strong class="t-accent">customers.html</strong>. Account records, support-tool linkage, revenue-weighted triage ordering and a notify-on-release queue.</div></div>
+      </div>
+    </div>
+
+    <!-- GAP 4 -->
+    <div class="card">
+      <div class="card__head">
+        <span class="pill pill--high pill--lg">S2</span>
+        <h3>Escape rate is reported without any test artifact to escape from</h3>
+        <span class="sub">· zero test-case, test-run or flaky-test concepts across all thirty screens</span>
+      </div>
+      <div class="card__body">
+        <p class="t-md t-dim mb16">The dashboard and reports both headline <strong class="t-ink">escape rate</strong> — defects that got past QA into production. Computing it requires knowing what QA ran. Snag has no test case, no test run, no suite and no coverage link. The number is currently unfalsifiable.</p>
+        <p class="t-md t-dim mb16">Meanwhile the QA buyer already has a system of record. Xray models every test artifact as a Jira issue type; TestRail has the most reliable defect plugin of the standalone tools; regulated teams need requirement → test → defect traceability that survives an audit. A bug tracker that cannot say "this defect came from case TC-4021 in run R-88 against release 4.2" is invisible to that buyer.</p>
+        <div class="callout callout--info"><i data-i="target"></i><div><strong>Fix.</strong> New mockup — <strong class="t-accent">test-runs.html</strong>. Runs, case→defect traceability, flaky-test detection, coverage against components, and escape rate computed from real inputs.</div></div>
+      </div>
+    </div>
+
+    <!-- GAP 5 -->
+    <div class="card">
+      <div class="card__head">
+        <span class="pill pill--high pill--lg">S2</span>
+        <h3>Mobile is a tab label, not a capture model</h3>
+        <span class="sub">· iOS and Android snippets over a web-only capture pipeline</span>
+      </div>
+      <div class="card__body">
+        <p class="t-md t-dim mb16">The reporter SDK page offers iOS and Android tabs, then describes what it captures in exclusively web terms: DOM recording, network HAR, Redux store, browser and viewport. Native apps have none of those. What they do have — and what Luciq, Shake, Crashlytics and Embrace built businesses on — is absent: shake-to-report, crash-free session rate, ANR and OOM detection, dSYM and ProGuard mapping upload for symbolication, app-version adoption curves, and store-review ingestion.</p>
+        <div class="grid g2">
+          <div class="panel"><div class="eyebrow mb0">What Snag claims to capture on mobile</div><p class="t-xs t-dim" style="margin-top:6px">DOM replay · network HAR · Redux snapshot · browser + viewport</p></div>
+          <div class="panel"><div class="eyebrow mb0">What mobile teams actually need</div><p class="t-xs t-dim" style="margin-top:6px">Symbolicated stacks · crash-free users · ANR/OOM · tap history · battery + connectivity · version adoption</p></div>
+        </div>
+        <div class="callout callout--warn" style="margin-top:14px"><i data-i="alert"></i><div><strong>Decision required.</strong> Either build the native pipeline properly or remove the iOS/Android tabs. Shipping a mobile tab that captures nothing mobile is worse than not claiming mobile — it fails in the demo, in front of the buyer.</div></div>
+      </div>
+    </div>
+
+    <!-- GAP 6 -->
+    <div class="card">
+      <div class="card__head">
+        <span class="pill pill--high pill--lg">S2</span>
+        <h3>The one honest differentiator has no page: transparent pricing</h3>
+        <span class="sub">· the category is actively hiding its prices and Snag is not exploiting it</span>
+      </div>
+      <div class="card__body">
+        <p class="t-md t-dim mb16">This is the most under-used asset in the whole product. The category gates its core capture behind expensive tiers: Marker.io puts console logs and network capture behind the $149/month Team plan; Userback puts console logs at Company and session replay at Business; Instabug rebranded to Luciq in 2026 and <em>removed public pricing entirely</em> — you now book a demo, priced on daily active users and seats.</p>
+        <p class="t-md t-dim mb16">Snag's stated policy is that every feature is on every plan, with seats and storage the only meters. Against a set of competitors that meters the debugging data itself, that is a sharper wedge than any capture feature — and there is no pricing page in the mockups, only a passing sentence in the gap analysis.</p>
+        <div class="callout callout--ok"><i data-i="check"></i><div><strong>Fix.</strong> New mockup — <strong class="t-accent">pricing.html</strong>. Public prices, a feature-gating comparison naming what competitors withhold, and a live cost estimator that makes the storage meter honest.</div></div>
+      </div>
+    </div>
+
+    <!-- GAP 7 -->
+    <div class="card">
+      <div class="card__head">
+        <span class="pill pill--medium pill--lg">S3</span>
+        <h3>An Incident template that leads nowhere</h3>
+        <span class="sub">· issue-new.html offers it; no incident surface exists</span>
+      </div>
+      <div class="card__body">
+        <p class="t-md t-dim mb16">The report composer offers Bug, Incident, Feature request and Vulnerability templates. Three of those resolve to an issue. Incident does not: there is no timeline, no severity paging, no comms or status-page update, no roles, no postmortem, and no conversion from postmortem action items back into tracked bugs. incident.io — Slack-native, AI-correlating deploys, logs and past incidents — owns this ground and spent 2026 aggressively displacing PagerDuty.</p>
+        <p class="t-md t-dim mb16">Snag should not build an incident platform. It should build the <em>bridge</em>: declare from a bug, sync the timeline, and convert postmortem actions into issues with the release gate already attached. That is the piece incident tools do badly.</p>
+        <div class="callout callout--info"><i data-i="target"></i><div><strong>Fix.</strong> New mockup — <strong class="t-accent">incidents.html</strong>. Bug↔incident bridge, live timeline, comms log, and postmortem actions that become gated issues.</div></div>
+      </div>
+    </div>
+
+    <!-- GAP 8 -->
+    <div class="card">
+      <div class="card__head">
+        <span class="pill pill--medium pill--lg">S3</span>
+        <h3>The reporter never hears back</h3>
+        <span class="sub">· triage has "Need more info"; the reporter has no surface to answer on</span>
+      </div>
+      <div class="card__body">
+        <p class="t-md t-dim mb16">Triage offers <kbd>N</kbd> for "need more info" and the public portal accepts votes, but there is no mockup of what a reporter sees after they submit: no status page for their own report, no way to answer a follow-up question without an account, no notification when it ships. Report quality is scored at 86% on submission and then never improved. The single most-cited reason teams pick Marker.io is that reporters get told when their ticket closes.</p>
+        <div class="callout callout--info"><i data-i="target"></i><div><strong>Fix.</strong> Folded into <strong class="t-accent">capture-anywhere.html</strong> as the guest reporter view: report status, a reply-without-account thread, and a "fixed in 4.2.1" notification.</div></div>
+      </div>
+    </div>
+
+    <!-- GAP 9 -->
+    <div class="card">
+      <div class="card__head">
+        <span class="pill pill--medium pill--lg">S3</span>
+        <h3>Replay and attachment economics are unmodelled</h3>
+        <span class="sub">· storage is a declared meter with no retention surface</span>
+      </div>
+      <div class="card__body">
+        <p class="t-md t-dim mb16">Snag meters storage and captures 60-second DOM replays, HAR files and 100 MB attachments per report. Nothing in the mockups sets retention, tiers cold storage, shows current consumption, warns before an overage, or lets a workspace pin the replays attached to unresolved S1s while expiring the rest. Replay vendors treat retention as a first-class control precisely because it is the cost driver. A pricing page without a retention model is a support ticket waiting to happen.</p>
+        <div class="callout callout--info"><i data-i="target"></i><div><strong>Fix.</strong> Retention tiers and a live consumption meter, built into <strong class="t-accent">pricing.html</strong> and mirrored in workspace settings.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ 4. SHARPENING ============ -->
+  <div class="card card--grad mb20">
+    <div class="card__head"><h3>Five things that would actually set Snag apart</h3><span class="sub">· built on the three claims that survived, not the eight that did not</span></div>
+    <div class="card__body">
+      <div class="stack-lg">
+
+        <div class="panel">
+          <div class="row row--between"><strong>1 · The release gate becomes the product</strong><span class="pill pill--brand">Own it</span></div>
+          <p class="t-sm t-dim" style="margin-top:8px">Nobody in twenty-two products blocks a deploy on bug data. Every competitor stops at reporting the bug; Snag can stop the ship. Reframe the whole product around it: Snag is not "where bugs go", it is <strong class="t-ink">the quality gate between a build and your users</strong>. Capture feeds the gate, triage feeds the gate, the gate is what people pay for. That also fixes the positioning problem — Snag stops competing with Jam on capture and starts competing with nobody.</p>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between"><strong>2 · Agent-native before anyone owns it</strong><span class="pill pill--brand">Open ground</span></div>
+          <p class="t-sm t-dim" style="margin-top:8px">Everyone has an MCP endpoint; nobody has solved <em>governance</em>. When a quarter of issues are machine-written, the unanswered questions are: which agent filed this, under whose authority, what did it change, what is it allowed to change, what did it cost, and who approved it. Snag can ship the first tracker where an agent is a first-class principal with scoped permissions, an approval queue and an audit trail — not a bot account with a human's API key. Bolting that onto Jira later is a schema migration; Snag can have it on day one.</p>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between"><strong>3 · Severity/priority separation with a defensible derivation</strong><span class="pill pill--brand">Sharpen</span></div>
+          <p class="t-sm t-dim" style="margin-top:8px">The split is already rare. Make the derivation auditable: priority = severity × affected ARR × SLA tier × reproducibility, with the inputs shown and every override logged and reviewable. That turns a field into an argument-ending artifact — the thing engineering and support fight about weekly, settled with a receipt. Requires the customer object from gap 3.</p>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between"><strong>4 · Priced against a category that hides its prices</strong><span class="pill pill--brand">Exploit</span></div>
+          <p class="t-sm t-dim" style="margin-top:8px">Console logs at $149/month. Replay two tiers up. Luciq refusing to publish anything. Snag's every-feature-every-plan policy is a marketing weapon that costs nothing to fire — but only if there is a page that fires it, with the competitor gates named and dated on it.</p>
+        </div>
+
+        <div class="panel">
+          <div class="row row--between"><strong>5 · Own the closed loop end to end</strong><span class="pill pill--brand">Compound</span></div>
+          <p class="t-sm t-dim" style="margin-top:8px">Capture → triage → fix → <em>gate</em> → release → tell every affected customer and reporter it shipped. No competitor spans that whole arc: capture tools stop at the handoff, trackers stop at "Done", incident tools stop at the postmortem. The loop is only closable because Snag holds the customer link, the release gate and the reporter identity in one system. That is the compounding advantage, and it needs gaps 1, 3, 6 and 8 closed to exist.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 5. MOCKUP BACKLOG ============ -->
+  <div class="card mb20">
+    <div class="card__head"><h3>Mockup backlog</h3><span class="sub">· six built alongside this analysis, three specified</span></div>
+    <div style="overflow-x:auto">
+    <table class="table" style="min-width:900px">
+      <thead><tr><th style="min-width:190px">Screen</th><th class="t-center">Gap</th><th class="t-center">State</th><th style="min-width:420px">What it must prove</th></tr></thead>
+      <tbody>
+        <tr><td class="t-bold t-accent">agents.html</td><td class="t-center"><span class="pill pill--critical">S1</span></td><td class="t-center"><span class="pill pill--open">Built</span></td><td class="t-xs t-dim">An agent is a principal, not a bot account: scoped grants, MCP tool surface, approval queue, spend ceiling, full attribution.</td></tr>
+        <tr><td class="t-bold t-accent">capture-anywhere.html</td><td class="t-center"><span class="pill pill--critical">S1</span></td><td class="t-center"><span class="pill pill--open">Built</span></td><td class="t-xs t-dim">A complete report from a site you cannot deploy to, by someone with no account — plus what that reporter sees afterwards.</td></tr>
+        <tr><td class="t-bold t-accent">customers.html</td><td class="t-center"><span class="pill pill--high">S2</span></td><td class="t-center"><span class="pill pill--open">Built</span></td><td class="t-xs t-dim">Revenue-weighted triage and a notify-on-ship queue that closes the support loop.</td></tr>
+        <tr><td class="t-bold t-accent">test-runs.html</td><td class="t-center"><span class="pill pill--high">S2</span></td><td class="t-center"><span class="pill pill--open">Built</span></td><td class="t-xs t-dim">Escape rate with a denominator; case→defect traceability an auditor would accept.</td></tr>
+        <tr><td class="t-bold t-accent">pricing.html</td><td class="t-center"><span class="pill pill--high">S2</span></td><td class="t-center"><span class="pill pill--open">Built</span></td><td class="t-xs t-dim">Named competitor gates, public numbers, and a retention model that makes the storage meter honest.</td></tr>
+        <tr><td class="t-bold t-accent">incidents.html</td><td class="t-center"><span class="pill pill--medium">S3</span></td><td class="t-center"><span class="pill pill--open">Built</span></td><td class="t-xs t-dim">The bridge, not the platform: declare from a bug, sync the timeline, convert actions into gated issues.</td></tr>
+        <tr><td class="t-bold">mobile-capture.html</td><td class="t-center"><span class="pill pill--high">S2</span></td><td class="t-center"><span class="pill pill--triage">Specified</span></td><td class="t-xs t-dim">Shake-to-report, symbolication upload, crash-free sessions, ANR/OOM, version adoption — or delete the mobile claim.</td></tr>
+        <tr><td class="t-bold">quality-gate.html</td><td class="t-center"><span class="pill pill--brand">New</span></td><td class="t-center"><span class="pill pill--triage">Specified</span></td><td class="t-xs t-dim">Promote the release gate from a panel in releases.html to the product's centrepiece screen.</td></tr>
+        <tr><td class="t-bold">portal.html</td><td class="t-center"><span class="pill pill--medium">S3</span></td><td class="t-center"><span class="pill pill--triage">Specified</span></td><td class="t-xs t-dim">The public intake portal referenced across four pages that was never drawn.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ============ 6. REVISED SEQUENCE ============ -->
+  <div class="card mb20">
+    <div class="card__head"><h3>What this changes about the build order</h3><span class="sub">· the gap analysis phases, corrected</span></div>
+    <div class="card__body">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-item__dot danger"><i data-i="alert"></i></div>
+          <div class="tl-item__text"><strong>Phase 2 was "the wedge". It is now the price of entry.</strong> Reporter SDK, environment capture and duplicate detection are what everyone ships. Build them, but stop expecting them to win a deal.</div>
+          <div class="tl-item__time">Reclassified — parity work</div></div>
+        <div class="tl-item"><div class="tl-item__dot brand"><i data-i="zap"></i></div>
+          <div class="tl-item__text"><strong>Add extension capture to phase 2, ahead of the SDK.</strong> It removes the install barrier the document itself named as the project's biggest risk, and it is the cheaper of the two to build.</div>
+          <div class="tl-item__time">New — highest adoption leverage</div></div>
+        <div class="tl-item"><div class="tl-item__dot brand"><i data-i="sparkle"></i></div>
+          <div class="tl-item__text"><strong>Promote the agent surface from nonexistent to phase 2.</strong> Not phase 3 with the API. The governance model has to be in the schema before there is data to migrate, and the ground is open right now.</div>
+          <div class="tl-item__time">New — closing window</div></div>
+        <div class="tl-item"><div class="tl-item__dot ok"><i data-i="shield"></i></div>
+          <div class="tl-item__text"><strong>Pull release gates and regression tracking forward from phase 4 to phase 3.</strong> These are the only three surviving differentiators. Shipping them fourth means eighteen months of competing purely on capture, which is the fight Snag loses.</div>
+          <div class="tl-item__time">Moved — the actual wedge</div></div>
+        <div class="tl-item"><div class="tl-item__dot"><i data-i="users"></i></div>
+          <div class="tl-item__text"><strong>Customer object joins phase 3.</strong> Revenue-weighted priority, the notify-on-ship loop and the auditable priority derivation all depend on it.</div>
+          <div class="tl-item__time">Moved — unblocks three features</div></div>
+        <div class="tl-item"><div class="tl-item__dot"><i data-i="flag"></i></div>
+          <div class="tl-item__text"><strong>Publish pricing in phase 1.</strong> It costs a page and it is the clearest thing Snag can say that no competitor will answer.</div>
+          <div class="tl-item__time">Moved — free leverage</div></div>
+      </div>
+      <div class="callout callout--warn" style="margin-top:16px">
+        <i data-i="alert"></i>
+        <div><strong>The revised riskiest assumption.</strong> The old one was "teams will install our SDK" — real, and now hedged by extension capture. The new one is sharper: <strong class="t-ink">that release quality is a budget line</strong>. Capture tools sell to whoever finds bugs; a gate sells to whoever is accountable when a bad release ships. If that buyer does not exist, Snag is a well-designed member of a crowded category. Validate the gate with five teams before building phase 4.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>Sources</h3><span class="sub">· category research, August 2026</span></div>
+    <div class="card__body">
+      <p class="t-xs t-dim">Comparative feature and pricing claims drawn from published 2026 category reviews and vendor material: Jam.dev alternative round-ups and tier-gating comparisons (Medium, BugReel, Crosscheck, OverlayQA, Ybug); Sentry Seer product and changelog coverage (Sentry blog, The New Stack, Sentry docs); Linear and Jira agent coverage including Linear Agent's March 2026 launch, Linear's April 2026 native MCP support and Atlassian's February 2026 remote MCP GA (MindStudio, Idlen, PromptedDev, callsphere); Instabug's 2026 rebrand to Luciq and withdrawal of public pricing (Shakebug, Embrace, Zipy); test-management traceability comparisons (TestRail vs Xray via qtrl, AccelQ, QASkills); incident tooling positioning including incident.io's May 2026 PagerDuty Rescue Program (incident.io, OnPage, PagerDuty); support-to-engineering linkage patterns (Zendesk, Macha).</p>
+      <p class="t-xs t-dim2" style="margin-top:8px">Feature sets in this category move monthly. Re-run this analysis each quarter; treat any single competitor cell older than ninety days as stale.</p>
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

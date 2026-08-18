@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test runs · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. QA traceability and test run mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="test-runs">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">QA traceability</div>
+      <h1>Test runs</h1>
+      <p>Escape rate needs a denominator. Every defect here knows which case found it — or which case should have and did not.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="download"></i> Import TestRail</button>
+      <button class="btn btn--sm"><i data-i="code"></i> JUnit / Playwright</button>
+      <button class="btn btn--primary btn--sm"><i data-i="play"></i> New run</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Escape rate · 4.2.0</div><div class="stat__value t-warn">6.8<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta up">Was 11.2% in 4.1</div></div>
+    <div class="stat"><div class="stat__label">Component coverage</div><div class="stat__value">78<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta flat">3 components untested</div></div>
+    <div class="stat"><div class="stat__label">Flaky cases</div><div class="stat__value t-danger">11</div><div class="stat__delta down">4.2% of the suite</div></div>
+    <div class="stat"><div class="stat__label">Defects from runs</div><div class="stat__value">64</div><div class="stat__delta up">of 94 filed this cycle</div></div>
+  </div>
+
+  <div class="callout callout--warn mb20">
+    <i data-i="alert"></i>
+    <div><strong>Escape rate, defined.</strong> 8 production defects in components covered by the 4.2.0 regression suite ÷ 118 defects the suite could in principle have caught. Reported without this denominator — as most trackers do — the number is decorative. Snag shows the arithmetic and links every term to its issues.</div>
+  </div>
+
+  <div class="split split--l">
+    <div class="stack-lg">
+
+      <!-- ============ RUN DETAIL ============ -->
+      <div class="card">
+        <div class="card__head">
+          <h3>R-88 · Regression suite</h3>
+          <span class="pill pill--critical t-xs">7 failed</span>
+          <span class="sub">· release 4.2.0-rc3 · staging · 41 min</span>
+          <span class="flex1"></span>
+          <button class="btn btn--sm btn--ghost"><i data-i="refresh"></i> Re-run failed</button>
+        </div>
+        <div class="card__body">
+          <div class="meter mb16" style="height:9px">
+            <i style="width:82%;background:var(--ok)"></i>
+            <i style="width:6%;background:var(--danger)"></i>
+            <i style="width:4%;background:var(--warn)"></i>
+            <i style="width:8%;background:var(--surface-3)"></i>
+          </div>
+          <div class="row row--wrap mb16" style="gap:14px">
+            <span class="t-xs"><span class="t-ok">●</span> 97 passed</span>
+            <span class="t-xs"><span class="t-danger">●</span> 7 failed</span>
+            <span class="t-xs"><span class="t-warn">●</span> 5 flaky</span>
+            <span class="t-xs"><span class="t-dim2">●</span> 9 skipped</span>
+            <span class="t-xs t-dim">118 cases · run by <strong class="t-ink">QA runner</strong> (agent)</span>
+          </div>
+
+          <table class="table table--compact">
+            <thead><tr><th style="min-width:230px">Case</th><th>Component</th><th class="t-center">Result</th><th>Defect</th><th class="t-center">Trend</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="t-dim num t-xs">TC-4021</span> <span class="t-sm">Apply hyphenated promo code</span></td>
+                <td class="t-xs t-dim">Checkout</td>
+                <td class="t-center"><span class="pill pill--critical t-xs">Fail</span></td>
+                <td><a class="t-xs t-accent" href="issue-detail.html">ATL-4489</a> <span class="t-xs t-dim2">auto-filed</span></td>
+                <td class="t-center t-xs t-danger">✕✕✕</td>
+              </tr>
+              <tr>
+                <td><span class="t-dim num t-xs">TC-4022</span> <span class="t-sm">Export 12k row filtered list</span></td>
+                <td class="t-xs t-dim">Reporting</td>
+                <td class="t-center"><span class="pill pill--critical t-xs">Fail</span></td>
+                <td><a class="t-xs t-accent" href="issue-detail.html">ATL-4498</a> <span class="t-xs t-dim2">linked</span></td>
+                <td class="t-center t-xs t-danger">✓✕✕</td>
+              </tr>
+              <tr>
+                <td><span class="t-dim num t-xs">TC-3990</span> <span class="t-sm">SSO session survives 45 min idle</span></td>
+                <td class="t-xs t-dim">Auth</td>
+                <td class="t-center"><span class="pill pill--triage t-xs">Flaky</span></td>
+                <td class="t-xs t-dim2">quarantined</td>
+                <td class="t-center t-xs t-warn">✓✕✓✕</td>
+              </tr>
+              <tr>
+                <td><span class="t-dim num t-xs">TC-4110</span> <span class="t-sm">Webhook replay is idempotent</span></td>
+                <td class="t-xs t-dim">API</td>
+                <td class="t-center"><span class="pill pill--critical t-xs">Fail</span></td>
+                <td><a class="t-xs t-accent" href="issue-detail.html">API-2201</a></td>
+                <td class="t-center t-xs t-danger">✕✕</td>
+              </tr>
+              <tr>
+                <td><span class="t-dim num t-xs">TC-4055</span> <span class="t-sm">Board drag preserves column order</span></td>
+                <td class="t-xs t-dim">Dashboard</td>
+                <td class="t-center"><span class="pill pill--open t-xs">Pass</span></td>
+                <td class="t-xs t-ok">ATL-4495 verified</td>
+                <td class="t-center t-xs t-ok">✕✓✓</td>
+              </tr>
+              <tr>
+                <td><span class="t-dim num t-xs">TC-4058</span> <span class="t-sm">Avatar upload rejects &gt; 2 MB cleanly</span></td>
+                <td class="t-xs t-dim">Profile</td>
+                <td class="t-center"><span class="pill pill--open t-xs">Pass</span></td>
+                <td class="t-xs t-dim2">—</td>
+                <td class="t-center t-xs t-ok">✓✓✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card__foot">
+          <span class="t-xs t-dim">A failing case files a defect with the run, the case, the diff, the artifacts and the last-passing commit already attached. A passing case on a fixed defect closes the verification loop automatically.</span>
+        </div>
+      </div>
+
+      <!-- ============ ESCAPE ANALYSIS ============ -->
+      <div class="card card--glow">
+        <div class="card__head"><h3>Escape analysis · 4.2.0</h3><span class="sub">· eight defects the suite should have caught</span></div>
+        <div class="card__body">
+          <p class="t-sm t-dim mb16">The useful question is not how many bugs escaped, but <em>why</em> each one did. Every escape is classified, and the classification drives a specific action.</p>
+
+          <div class="grid g2 mb16">
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">No case existed</strong><span class="pill pill--critical num">4</span></div>
+              <p class="t-xs t-dim" style="margin-top:6px">Coverage gap. Each one opens a "write this case" task against the component owner.</p>
+              <div class="row row--wrap" style="gap:5px;margin-top:8px"><span class="tag">ATL-4471</span><span class="tag">ATL-4502</span><span class="tag">MOB-881</span><span class="tag">API-2244</span></div>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">Case existed, was skipped</strong><span class="pill pill--high num">2</span></div>
+              <p class="t-xs t-dim" style="margin-top:6px">Process gap. The suite was trimmed for time on rc2 and never restored.</p>
+              <div class="row row--wrap" style="gap:5px;margin-top:8px"><span class="tag">ATL-4488</span><span class="tag">ATL-4493</span></div>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">Case passed anyway</strong><span class="pill pill--triage num">1</span></div>
+              <p class="t-xs t-dim" style="margin-top:6px">Assertion gap — the case is too weak. Rewrite queued.</p>
+              <div class="row row--wrap" style="gap:5px;margin-top:8px"><span class="tag">ATL-4496</span></div>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">Environment-only</strong><span class="pill pill--medium num">1</span></div>
+              <p class="t-xs t-dim" style="margin-top:6px">Unreproducible in staging. Argues for a production-parity data set.</p>
+              <div class="row row--wrap" style="gap:5px;margin-top:8px"><span class="tag">ATL-4510</span></div>
+            </div>
+          </div>
+
+          <div class="callout callout--info"><i data-i="target"></i>
+            <div class="t-xs">Half the escapes in 4.2.0 came from four components with no coverage at all. That is a more actionable finding than "escape rate is 6.8%", and no tracker in the competitive set can produce it.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ TRACEABILITY ============ -->
+      <div class="card">
+        <div class="card__head"><h3>Traceability matrix</h3><span class="sub">· component → cases → defects, exportable for audit</span></div>
+        <div style="overflow-x:auto">
+        <table class="table" style="min-width:720px">
+          <thead><tr><th>Component</th><th class="t-center">Cases</th><th class="t-center">Last run</th><th class="t-center">Coverage</th><th class="t-center">Open defects</th><th class="t-center">Escaped</th></tr></thead>
+          <tbody>
+            <tr><td class="t-bold">Checkout</td><td class="t-center num">34</td><td class="t-center"><span class="pill pill--critical t-xs">2 fail</span></td><td class="t-center"><div class="meter" style="width:70px;display:inline-flex"><i style="width:92%;background:var(--ok)"></i></div></td><td class="t-center num">6</td><td class="t-center num t-warn">1</td></tr>
+            <tr><td class="t-bold">Auth &amp; session</td><td class="t-center num">28</td><td class="t-center"><span class="pill pill--triage t-xs">1 flaky</span></td><td class="t-center"><div class="meter" style="width:70px;display:inline-flex"><i style="width:81%;background:var(--ok)"></i></div></td><td class="t-center num">3</td><td class="t-center num t-warn">2</td></tr>
+            <tr><td class="t-bold">Reporting &amp; export</td><td class="t-center num">19</td><td class="t-center"><span class="pill pill--critical t-xs">1 fail</span></td><td class="t-center"><div class="meter" style="width:70px;display:inline-flex"><i style="width:64%;background:var(--warn)"></i></div></td><td class="t-center num">5</td><td class="t-center num t-warn">1</td></tr>
+            <tr><td class="t-bold">API &amp; webhooks</td><td class="t-center num">31</td><td class="t-center"><span class="pill pill--critical t-xs">2 fail</span></td><td class="t-center"><div class="meter" style="width:70px;display:inline-flex"><i style="width:74%;background:var(--ok)"></i></div></td><td class="t-center num">4</td><td class="t-center num t-warn">1</td></tr>
+            <tr style="background:var(--danger-bg)"><td class="t-bold t-danger">Billing</td><td class="t-center num t-danger">0</td><td class="t-center t-xs t-dim2">never</td><td class="t-center"><div class="meter" style="width:70px;display:inline-flex"><i style="width:0%"></i></div></td><td class="t-center num">7</td><td class="t-center num t-danger">3</td></tr>
+            <tr style="background:var(--danger-bg)"><td class="t-bold t-danger">Notifications</td><td class="t-center num t-danger">0</td><td class="t-center t-xs t-dim2">never</td><td class="t-center"><div class="meter" style="width:70px;display:inline-flex"><i style="width:0%"></i></div></td><td class="t-center num">2</td><td class="t-center num t-danger">1</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="card__foot"><span class="t-xs t-dim">Billing has zero cases, seven open defects and three escapes. The matrix makes that impossible to miss — and it is what an auditor asks for first.</span></div>
+      </div>
+
+    </div>
+
+    <!-- ============ RIGHT RAIL ============ -->
+    <div class="stack-lg">
+
+      <div class="card sticky-top">
+        <div class="card__head"><h3>Recent runs</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="panel" style="border-color:var(--accent)">
+              <div class="row row--between mb0"><strong class="t-sm">R-88 · Regression</strong><span class="pill pill--critical t-xs">7 fail</span></div>
+              <div class="t-xs t-dim" style="margin-top:4px">4.2.0-rc3 · staging · 2h ago</div>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">R-87 · Smoke</strong><span class="pill pill--open t-xs">Pass</span></div>
+              <div class="t-xs t-dim" style="margin-top:4px">4.2.0-rc3 · preview · 3h ago</div>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">R-86 · Regression</strong><span class="pill pill--high t-xs">3 fail</span></div>
+              <div class="t-xs t-dim" style="margin-top:4px">4.2.0-rc2 · staging · yesterday</div>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">R-85 · Exploratory</strong><span class="pill pill--triage t-xs">9 filed</span></div>
+              <div class="t-xs t-dim" style="margin-top:4px">Manual · Priya, Sam · 2 days ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Flaky quarantine</h3><span class="pill pill--triage num">11</span></div>
+        <div class="card__body">
+          <p class="t-xs t-dim mb16">A case that fails intermittently is worse than no case — it trains the team to ignore red. Snag quarantines automatically at three alternations in ten runs.</p>
+          <div class="stack">
+            <div class="row row--between"><span class="t-xs"><span class="num t-dim">TC-3990</span> SSO idle</span><span class="t-xs t-warn">42% flake</span></div>
+            <div class="row row--between"><span class="t-xs"><span class="num t-dim">TC-4102</span> Upload retry</span><span class="t-xs t-warn">31% flake</span></div>
+            <div class="row row--between"><span class="t-xs"><span class="num t-dim">TC-3881</span> Digest timing</span><span class="t-xs t-warn">28% flake</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Quarantine blocks gates</strong><span>Flaky cases cannot fail a release gate</span></div><div class="switch on"></div></div>
+          <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">File a debt issue</strong><span>Each quarantine opens tracked work</span></div><div class="switch on"></div></div>
+          <p class="hint">Quarantine is a loan, not an amnesty — the debt issue has an SLA of its own.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Sources</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Playwright / Cypress</strong><span>JUnit XML + trace artifacts</span></div><span class="pill pill--open t-xs">Live</span></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Jest / Vitest / pytest</strong><span>JUnit XML</span></div><span class="pill pill--open t-xs">Live</span></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Manual runs</strong><span>Checklist in the app or on mobile</span></div><span class="pill pill--open t-xs">Live</span></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">TestRail / Xray / Qase</strong><span>One-way case import, keeps IDs</span></div><span class="pill pill--progress t-xs">Import</span></div>
+          </div>
+          <p class="hint">Snag does not try to replace a test-management suite. It holds the link the suites hold badly: case → defect → release → escape.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

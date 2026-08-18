@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incidents · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Incident bridge mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="incidents">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Incident bridge</div>
+      <h1>Incidents</h1>
+      <p>Snag is not an incident platform and will not become one. It owns the two joints the incident tools handle worst: the bug that caused this, and the actions that came out of it.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="plug"></i> incident.io connected</button>
+      <button class="btn btn--sm"><i data-i="globe"></i> Status page</button>
+      <button class="btn btn--danger btn--sm"><i data-i="alert"></i> Declare incident</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Active</div><div class="stat__value t-danger">1</div><div class="stat__delta down">SEV-2 · 34 min</div></div>
+    <div class="stat"><div class="stat__label">Traced to a known bug</div><div class="stat__value">61<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta down">Filed before the incident</div></div>
+    <div class="stat"><div class="stat__label">Postmortem actions open</div><div class="stat__value t-warn">14</div><div class="stat__delta down">5 past due</div></div>
+    <div class="stat"><div class="stat__label">Repeat causes · 90d</div><div class="stat__value">3</div><div class="stat__delta down">Same component twice</div></div>
+  </div>
+
+  <div class="callout callout--danger mb20">
+    <i data-i="alert"></i>
+    <div><strong>Six of ten incidents this quarter were caused by a bug already in Snag when they started.</strong> Three had been open more than 30 days; two were downgraded from S1 at triage. That is the case for the release gate in a single sentence — and it is only computable because the bug and the incident live in the same system.</div>
+  </div>
+
+  <div class="split split--l">
+    <div class="stack-lg">
+
+      <!-- ============ ACTIVE INCIDENT ============ -->
+      <div class="card card--glow">
+        <div class="card__head">
+          <span class="pill pill--critical pill--lg">SEV-2</span>
+          <h3>Checkout failing for 8% of sessions</h3>
+          <span class="sub">· 34 min · commander <strong class="t-ink">Rae Okonjo</strong></span>
+          <span class="flex1"></span>
+          <button class="btn btn--sm"><i data-i="slack"></i> #inc-4488</button>
+        </div>
+        <div class="card__body">
+          <div class="grid g4 mb16">
+            <div class="panel t-center"><div class="eyebrow mb0">Declared from</div><a class="t-sm t-accent" href="issue-detail.html">ATL-4489</a><div class="t-xs t-dim">by threshold rule</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">Affected</div><div class="t-sm t-ink">11 accounts</div><div class="t-xs t-warn">$842k ARR</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">Suspect release</div><div class="t-sm t-ink">4.2.0</div><div class="t-xs t-dim">deployed 51 min ago</div></div>
+            <div class="panel t-center"><div class="eyebrow mb0">Status page</div><div class="t-sm t-warn">Investigating</div><div class="t-xs t-dim">updated 6 min ago</div></div>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-item__dot danger"><i data-i="alert"></i></div>
+              <div class="tl-item__text"><strong>Auto-declared.</strong> ATL-4489 crossed 200 affected sessions in 10 minutes — the threshold rule promoted it to an incident and paged the on-call.</div>
+              <div class="tl-item__time">14:02 · rule "checkout crash burst"</div></div>
+            <div class="tl-item"><div class="tl-item__dot brand"><i data-i="users"></i></div>
+              <div class="tl-item__text"><strong>Rae</strong> took command. Comms lead <strong>Sam</strong>, ops lead <strong>Milo</strong>.</div>
+              <div class="tl-item__time">14:04 · from PagerDuty escalation</div></div>
+            <div class="tl-item"><div class="tl-item__dot brand"><i data-i="globe"></i></div>
+              <div class="tl-item__text">Status page set to <strong>Investigating</strong>. 34 linked support tickets auto-updated.</div>
+              <div class="tl-item__time">14:07 · drafted from the issue summary</div></div>
+            <div class="tl-item"><div class="tl-item__dot"><i data-i="branch"></i></div>
+              <div class="tl-item__text">Suspect commit identified — <code class="inline">a91f22c</code>, the promo normaliser change in 4.2.0. Session replay from the original report confirms the path.</div>
+              <div class="tl-item__time">14:19 · replay attached from ATL-4489</div></div>
+            <div class="tl-item"><div class="tl-item__dot ok"><i data-i="refresh"></i></div>
+              <div class="tl-item__text">Rollback to 4.1.9 started. Release gate for 4.2.1 automatically closed until this resolves.</div>
+              <div class="tl-item__time">14:31 · gate: BLOCKED</div></div>
+          </div>
+
+          <div class="row" style="gap:8px;margin-top:16px">
+            <button class="btn btn--sm btn--primary"><i data-i="comment"></i> Post update</button>
+            <button class="btn btn--sm"><i data-i="link"></i> Link another bug</button>
+            <button class="btn btn--sm"><i data-i="check"></i> Mark mitigated</button>
+            <span class="flex1"></span>
+            <span class="t-xs t-dim">Every action mirrors into Slack and the status page</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ POSTMORTEM ============ -->
+      <div class="card">
+        <div class="card__head"><h3>Postmortem → tracked work</h3><span class="sub">· INC-118, resolved 6 Aug</span></div>
+        <div class="card__body">
+          <p class="t-sm t-dim mb16">Action items die in documents. Here every action is an issue from the moment it is written, in the right project, with an owner, a due date and — where it matters — a release gate attached so the next deploy cannot pretend it was done.</p>
+
+          <table class="table table--compact">
+            <thead><tr><th style="min-width:260px">Action</th><th>Owner</th><th class="t-center">Issue</th><th class="t-center">Due</th><th class="t-center">Gate</th></tr></thead>
+            <tbody>
+              <tr><td class="t-sm">Add regression case for hyphenated promo codes</td><td class="t-xs">Priya</td><td class="t-center t-xs t-accent">ATL-4520</td><td class="t-center t-xs t-ok">done</td><td class="t-center t-xs t-dim2">—</td></tr>
+              <tr><td class="t-sm">Alert on cart-reducer error rate, not just 5xx</td><td class="t-xs">Milo</td><td class="t-center t-xs t-accent">ATL-4521</td><td class="t-center t-xs t-warn">2d</td><td class="t-center"><span class="pill pill--critical t-xs">blocks 4.3</span></td></tr>
+              <tr><td class="t-sm">Promo normaliser: reject empty input explicitly</td><td class="t-xs">Rae</td><td class="t-center t-xs t-accent">ATL-4522</td><td class="t-center t-xs t-ok">done</td><td class="t-center t-xs t-dim2">—</td></tr>
+              <tr><td class="t-sm">Backfill Billing component test coverage</td><td class="t-xs">Priya</td><td class="t-center t-xs t-accent">ATL-4523</td><td class="t-center t-xs t-danger">4d late</td><td class="t-center"><span class="pill pill--critical t-xs">blocks 4.3</span></td></tr>
+              <tr><td class="t-sm">Document the rollback runbook for checkout</td><td class="t-xs">Sam</td><td class="t-center t-xs t-accent">ATL-4524</td><td class="t-center t-xs t-dim">9d</td><td class="t-center t-xs t-dim2">—</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout--warn" style="margin-top:14px"><i data-i="alert"></i>
+            <div class="t-xs"><strong>Two actions from INC-118 are blocking 4.3 and one is four days late.</strong> The gate makes that a release problem instead of a retrospective footnote.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ CAUSE ANALYSIS ============ -->
+      <div class="card">
+        <div class="card__head"><h3>What caused our incidents</h3><span class="sub">· 10 incidents, last 90 days</span></div>
+        <div class="card__body">
+          <div class="grid g2">
+            <div>
+              <div class="eyebrow mb0">Origin</div>
+              <div class="stack" style="margin-top:10px">
+                <div class="bar-row"><span class="t-xs t-dim" style="width:130px">Known bug, open</span><div class="meter flex1"><i style="width:60%;background:var(--danger)"></i></div><span class="val">6</span></div>
+                <div class="bar-row"><span class="t-xs t-dim" style="width:130px">New in release</span><div class="meter flex1"><i style="width:20%;background:var(--warn)"></i></div><span class="val">2</span></div>
+                <div class="bar-row"><span class="t-xs t-dim" style="width:130px">Infrastructure</span><div class="meter flex1"><i style="width:10%;background:var(--accent)"></i></div><span class="val">1</span></div>
+                <div class="bar-row"><span class="t-xs t-dim" style="width:130px">Third party</span><div class="meter flex1"><i style="width:10%;background:var(--ink-3)"></i></div><span class="val">1</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="eyebrow mb0">Of the six known bugs</div>
+              <div class="stack" style="margin-top:10px">
+                <div class="row row--between"><span class="t-xs t-dim">Open more than 30 days</span><span class="t-xs num t-danger">3</span></div>
+                <div class="row row--between"><span class="t-xs t-dim">Downgraded at triage</span><span class="t-xs num t-warn">2</span></div>
+                <div class="row row--between"><span class="t-xs t-dim">Had a customer ticket attached</span><span class="t-xs num t-warn">5</span></div>
+                <div class="row row--between"><span class="t-xs t-dim">Would have failed a gate</span><span class="t-xs num t-ok">4</span></div>
+              </div>
+              <p class="hint">Four of six were preventable by a rule Snag already knows how to write. That is the number this page exists to produce.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ RIGHT RAIL ============ -->
+    <div class="stack-lg">
+
+      <div class="card sticky-top">
+        <div class="card__head"><h3>Scope</h3><span class="sub">· deliberately narrow</span></div>
+        <div class="card__body">
+          <div class="eyebrow mb0">Snag owns</div>
+          <div class="stack" style="margin-top:9px">
+            <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Declare an incident from a bug, or auto-declare on a threshold</span></div>
+            <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">The causal link between bugs, releases and incidents</span></div>
+            <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Postmortem actions as gated, tracked issues</span></div>
+            <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Customer and ticket notification on resolve</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="eyebrow mb0">Snag does not build</div>
+          <div class="stack" style="margin-top:9px">
+            <div class="row" style="gap:7px"><i data-i="x" class="t-dim2"></i><span class="t-xs t-dim2">On-call schedules and paging — PagerDuty, incident.io</span></div>
+            <div class="row" style="gap:7px"><i data-i="x" class="t-dim2"></i><span class="t-xs t-dim2">Alerting and metrics — Datadog, Grafana</span></div>
+            <div class="row" style="gap:7px"><i data-i="x" class="t-dim2"></i><span class="t-xs t-dim2">A hosted status page — Statuspage, Better Stack</span></div>
+            <div class="row" style="gap:7px"><i data-i="x" class="t-dim2"></i><span class="t-xs t-dim2">War-room chat — Slack, Teams</span></div>
+          </div>
+          <p class="hint">incident.io and PagerDuty spent 2026 fighting each other over response. Snag has no business in that fight; it has a monopoly on the bug that started it.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Auto-declare rules</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-xs">Checkout crash burst</strong><span class="pill pill--open t-xs">On</span></div>
+              <p class="t-xs t-dim" style="margin-top:5px">S1 or S2 in Checkout affecting &gt; 200 sessions in 10 min → SEV-2, page on-call.</p>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-xs">Crash-rate ceiling</strong><span class="pill pill--open t-xs">On</span></div>
+              <p class="t-xs t-dim" style="margin-top:5px">Crash-free sessions below 99.2% for 15 min → SEV-2 and freeze the release gate.</p>
+            </div>
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-xs">Enterprise blast radius</strong><span class="pill pill--open t-xs">On</span></div>
+              <p class="t-xs t-dim" style="margin-top:5px">One bug, three or more Gold accounts, within 30 min → SEV-3 and notify each CSM.</p>
+            </div>
+          </div>
+          <p class="hint">Rules are dry-runnable against the last 90 days before they go live — the same safety model as automations.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Recent</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="row row--between"><span class="t-xs"><span class="pill pill--critical t-xs">SEV-1</span> INC-118 promo crash</span><span class="t-xs t-dim">6 Aug</span></div>
+            <div class="row row--between"><span class="t-xs"><span class="pill pill--high t-xs">SEV-2</span> INC-117 webhook storm</span><span class="t-xs t-dim">29 Jul</span></div>
+            <div class="row row--between"><span class="t-xs"><span class="pill pill--medium t-xs">SEV-3</span> INC-116 digest delay</span><span class="t-xs t-dim">21 Jul</span></div>
+            <div class="row row--between"><span class="t-xs"><span class="pill pill--high t-xs">SEV-2</span> INC-115 SSO outage</span><span class="t-xs t-dim">14 Jul</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="row row--between"><span class="t-xs t-dim">MTTA</span><span class="t-xs num t-ink">4 min</span></div>
+          <div class="row row--between" style="margin-top:5px"><span class="t-xs t-dim">MTTR</span><span class="t-xs num t-ink">1h 12m</span></div>
+          <div class="row row--between" style="margin-top:5px"><span class="t-xs t-dim">Postmortems on time</span><span class="t-xs num t-warn">70%</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

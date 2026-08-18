@@ -25,10 +25,16 @@ window.SNAG_NAV = [
       desc:"Quarter timeline of initiatives and epics with dependency arrows, health signals and progress bars." },
     { id:"releases",    href:"releases.html",    label:"Releases",    icon:"rocket",
       desc:"Version registry: release notes, regression gates, affected/fixed versions and rollout status." },
+    { id:"test-runs",   href:"test-runs.html",   label:"Test runs",   icon:"play",
+      desc:"QA traceability: runs, case-to-defect links, flaky quarantine, coverage matrix and escape analysis." },
+    { id:"incidents",   href:"incidents.html",   label:"Incidents",   icon:"alert", count:"1",
+      desc:"Incident bridge: declare from a bug, live timeline, status comms and postmortem actions as gated issues." },
   ]},
   { group: "Insight", items: [
     { id:"reports",     href:"reports.html",     label:"Reports",     icon:"chart",
       desc:"Analytics: bug flow, MTTR, escape rate, defect density by component, SLA compliance, cohort ageing." },
+    { id:"customers",   href:"customers.html",   label:"Customer impact", icon:"target",
+      desc:"Accounts behind the bugs: ARR-weighted queue, support ticket sync, priority derivation and notify-on-ship." },
   ]},
   { group: "Projects", items: [
     { id:"projects",    href:"projects.html",    label:"All projects", icon:"folder",
@@ -47,6 +53,10 @@ window.SNAG_NAV = [
       desc:"REST + GraphQL explorer, SDK snippets, personal access tokens, webhook deliveries and replay." },
     { id:"reporter",    href:"reporter-widget.html", label:"Reporter SDK", icon:"monitor",
       desc:"Embeddable in-app bug reporter: screenshot annotation, console/network capture, session metadata." },
+    { id:"capture-anywhere", href:"capture-anywhere.html", label:"Capture anywhere", icon:"camera",
+      desc:"Zero-install capture: browser extension, guest links, reporter status round-trip and capture parity by path." },
+    { id:"agents",      href:"agents.html",      label:"Agents",      icon:"sparkle", count:"5",
+      desc:"Agent control plane: MCP surface, scoped capability grants, approval queue, spend ceilings and attribution." },
   ]},
   { group: "Organisation", items: [
     { id:"team",        href:"team.html",        label:"Team & roles", icon:"users",
@@ -77,5 +87,9 @@ window.SNAG_EXTRA = [
       desc:"Phone-sized frames for inbox, issue detail, quick capture and the on-call triage flow." },
     { id:"gap-analysis",  href:"gap-analysis.html",  label:"Gap analysis", icon:"grid",
       desc:"Feature parity matrix against GitHub Issues, GitLab, Jira and Linear, plus Snag's differentiators." },
+    { id:"competitive-analysis", href:"competitive-analysis.html", label:"Competitive analysis", icon:"layers",
+      desc:"The bug-reporting category: 22 competitors, the re-scored wedge, nine notated shortfalls and the corrected build order." },
+    { id:"pricing",       href:"pricing.html",       label:"Pricing", icon:"tag",
+      desc:"Plans, the feature-gating comparison against the category, cost estimator and the storage retention model." },
   ]},
 ];

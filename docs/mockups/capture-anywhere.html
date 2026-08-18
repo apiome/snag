@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capture anywhere · Snag</title>
+<meta name="description" content="Snag — bug reporting &amp; issue tracking. Zero-install capture mockup.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/snag.css">
+</head>
+<body data-shell="app" data-page="capture-anywhere">
+<main class="main">
+<div class="container container--wide">
+
+  <div class="page-head">
+    <div class="page-head__text">
+      <div class="eyebrow">Zero-install capture</div>
+      <h1>Capture anywhere</h1>
+      <p>The SDK is for the product you own. This is for everything else — a client's staging site, a vendor's dashboard, production before anyone shipped your code. No deploy, no engineering ticket, no account for the reporter.</p>
+    </div>
+    <div class="page-head__actions">
+      <button class="btn btn--sm"><i data-i="link"></i> Copy guest link</button>
+      <button class="btn btn--sm"><i data-i="shield"></i> Deploy by policy</button>
+      <button class="btn btn--primary btn--sm"><i data-i="download"></i> Add to Chrome</button>
+    </div>
+  </div>
+
+  <div class="grid g4 mb20">
+    <div class="stat"><div class="stat__label">Time to first report</div><div class="stat__value">90<span style="font-size:15px;color:var(--ink-3)">s</span></div><div class="stat__delta up">vs 2–3 weeks for SDK</div></div>
+    <div class="stat"><div class="stat__label">Code required</div><div class="stat__value t-grad">0</div><div class="stat__delta up">Works on any URL</div></div>
+    <div class="stat"><div class="stat__label">Captures this week</div><div class="stat__value">418</div><div class="stat__delta up">61% from guests</div></div>
+    <div class="stat"><div class="stat__label">Report completeness</div><div class="stat__value">82<span style="font-size:15px;color:var(--ink-3)">%</span></div><div class="stat__delta flat">SDK path: 91%</div></div>
+  </div>
+
+  <div class="callout callout--warn mb20">
+    <i data-i="alert"></i>
+    <div><strong>Why this exists.</strong> Snag's own gap analysis names its riskiest assumption: that teams will install an SDK into their product. This page removes the dependency on that bet. The extension is the trial; the SDK is the upgrade.</div>
+  </div>
+
+  <!-- ============ THREE PATHS ============ -->
+  <div class="grid g3 mb20">
+    <div class="card card--glow">
+      <div class="card__head"><i data-i="monitor" style="color:var(--accent)"></i><h3>Extension</h3><span class="pill pill--brand t-xs">Default</span></div>
+      <div class="card__body">
+        <p class="t-sm t-dim mb16">The reporter installs once and captures on any site, signed in to Snag. Best for QA, support and agencies working across products they do not control.</p>
+        <div class="stack">
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Console + network from the moment it is armed</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Annotated screenshot and 60 s replay</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Repro steps reconstructed from clicks and keys</span></div>
+          <div class="row" style="gap:7px"><i data-i="x" class="t-dim2"></i><span class="t-xs t-dim2">No app state, no feature flags, no trace IDs</span></div>
+        </div>
+      </div>
+      <div class="card__foot"><span class="t-xs t-dim">Chrome · Edge · Firefox · Safari 17+</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><i data-i="link" style="color:var(--warn)"></i><h3>Guest link</h3><span class="pill pill--outline t-xs">No account</span></div>
+      <div class="card__body">
+        <p class="t-sm t-dim mb16">Send a URL to a client, a beta tester or a customer. They report from a hosted capture page with nothing installed at all.</p>
+        <div class="stack">
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Screenshot upload, screen recording, description</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Browser, OS, viewport, URL, timezone captured</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Reporter can be replied to without signing up</span></div>
+          <div class="row" style="gap:7px"><i data-i="x" class="t-dim2"></i><span class="t-xs t-dim2">No console, no network — the browser will not allow it</span></div>
+        </div>
+      </div>
+      <div class="card__foot"><span class="t-xs t-dim">Expiring links · optional password · rate-limited</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><i data-i="code" style="color:var(--purple)"></i><h3>SDK</h3><span class="pill pill--outline t-xs">Deepest</span></div>
+      <div class="card__body">
+        <p class="t-sm t-dim mb16">Embedded in your own product. Everything the other two paths capture, plus the things only your code knows.</p>
+        <div class="stack">
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Everything above</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Redux/state snapshot, feature flags, release</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Trace and span IDs into your APM</span></div>
+          <div class="row" style="gap:7px"><i data-i="check" class="t-ok"></i><span class="t-xs t-dim">Identified user, plan and account</span></div>
+        </div>
+      </div>
+      <div class="card__foot"><a class="t-xs t-accent" href="reporter-widget.html">Reporter SDK <i data-i="chevron-right"></i></a></div>
+    </div>
+  </div>
+
+  <div class="split split--l">
+    <div class="stack-lg">
+
+      <!-- ============ EXTENSION PREVIEW ============ -->
+      <div class="card">
+        <div class="card__head"><h3>Extension capture</h3><span class="sub">· on a site you cannot deploy to</span>
+          <span class="flex1"></span>
+          <div class="segmented"><button class="on">Capturing</button><button>Annotate</button><button>Review</button></div>
+        </div>
+        <div class="card__body">
+          <div class="panel" style="padding:0;overflow:hidden">
+            <!-- fake browser chrome -->
+            <div class="row" style="gap:8px;padding:9px 12px;background:var(--surface-3);border-bottom:1px solid var(--border)">
+              <span style="width:10px;height:10px;border-radius:50%;background:#FF5F57"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:#FEBC2E"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:#28C840"></span>
+              <div class="input" style="height:26px;font-size:11.5px;flex:1;margin-left:8px;display:flex;align-items:center;color:var(--ink-3)">
+                <i data-i="lock" style="width:11px;height:11px;margin-right:6px"></i> staging.client-portal.example.com/orders/8841
+              </div>
+              <span class="pill pill--brand t-xs"><i data-i="camera"></i> armed</span>
+            </div>
+
+            <div style="position:relative;min-height:230px;background:var(--bg-2);padding:16px">
+              <div class="t-xs t-dim2 mb16">— client's app, not ours, no Snag code on the page —</div>
+              <div class="card" style="max-width:340px;border-color:var(--danger);box-shadow:0 0 0 2px var(--danger-bg)">
+                <div class="card__body">
+                  <div class="row row--between mb0"><strong class="t-sm">Order total</strong><span class="t-danger t-sm">NaN</span></div>
+                  <p class="t-xs t-dim" style="margin-top:6px">Discount applied to a line item that no longer exists.</p>
+                </div>
+              </div>
+              <div style="position:absolute;left:200px;top:74px;width:150px;height:66px;border:2px dashed var(--accent);border-radius:8px;background:rgba(47,182,238,.09)"></div>
+              <div class="tag" style="position:absolute;left:352px;top:92px;border-color:var(--accent);color:var(--accent)">selected region</div>
+
+              <!-- extension popover -->
+              <div class="card card--glow" style="position:absolute;right:14px;top:14px;width:268px">
+                <div class="card__head" style="padding:10px 12px"><i data-i="bug" style="color:var(--accent)"></i><strong class="t-sm">Snag capture</strong><span class="flex1"></span><i data-i="x" class="t-dim"></i></div>
+                <div class="card__body" style="padding:12px">
+                  <input class="input" style="height:32px;font-size:12px" value="Order total shows NaN after discount">
+                  <div class="row row--wrap" style="gap:6px;margin-top:10px">
+                    <span class="tag t-ok"><i data-i="check"></i> screenshot</span>
+                    <span class="tag t-ok"><i data-i="check"></i> console · 3</span>
+                    <span class="tag t-ok"><i data-i="check"></i> network · 1 failed</span>
+                    <span class="tag t-ok"><i data-i="check"></i> replay · 47 s</span>
+                    <span class="tag t-ok"><i data-i="check"></i> 14 steps</span>
+                  </div>
+                  <div class="divider"></div>
+                  <div class="row row--between"><span class="t-xs t-dim">Project</span><span class="t-xs t-ink">Client Portal (CLP)</span></div>
+                  <div class="row row--between" style="margin-top:5px"><span class="t-xs t-dim">Redact</span><span class="t-xs t-ok">emails, card numbers</span></div>
+                  <button class="btn btn--primary btn--sm btn--block" style="margin-top:11px"><i data-i="arrow"></i> Send report</button>
+                  <p class="hint" style="text-align:center">⌥⇧S from anywhere</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid g3" style="margin-top:14px">
+            <div class="panel"><div class="eyebrow mb0">Reconstructed steps</div>
+              <ol class="t-xs t-dim" style="margin:8px 0 0;padding-left:16px;line-height:1.7">
+                <li>Opened /orders/8841</li><li>Clicked "Apply discount"</li><li>Removed line item 3</li><li>Total rendered NaN</li>
+              </ol>
+              <p class="hint">From the DOM event stream — the reporter typed none of this.</p>
+            </div>
+            <div class="panel"><div class="eyebrow mb0">Console</div>
+              <pre class="code" style="margin-top:8px;font-size:10.5px"><span class="e">TypeError</span>: x.reduce of undefined
+  at <span class="f">calcTotal</span> (cart.min.js:1:8842)</pre>
+              <p class="hint">Minified — source maps only if the site publishes them.</p>
+            </div>
+            <div class="panel"><div class="eyebrow mb0">Environment</div>
+              <div class="t-xs t-dim" style="line-height:1.8;margin-top:8px">Chrome 141 · macOS 15.4<br>1512×982 · DPR 2<br>en-GB · Europe/London<br>Referrer captured</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ REPORTER ROUND-TRIP ============ -->
+      <div class="card card--glow">
+        <div class="card__head"><h3>What the reporter sees afterwards</h3><span class="sub">· the loop competitors win on</span></div>
+        <div class="card__body">
+          <p class="t-sm t-dim mb16">A report that vanishes teaches the reporter not to file the next one. Every capture — extension, guest link or SDK — gets a status page the reporter can open without an account, answer questions on, and be notified from when the fix ships.</p>
+
+          <div class="split">
+            <div class="panel">
+              <div class="row row--between mb0"><strong class="t-sm">Your report</strong><span class="pill pill--progress t-xs">In progress</span></div>
+              <div class="t-sm t-ink" style="margin:8px 0">Order total shows NaN after discount</div>
+              <div class="timeline" style="margin-top:12px">
+                <div class="tl-item"><div class="tl-item__dot ok"><i data-i="check"></i></div>
+                  <div class="tl-item__text">Received and matched to a known issue</div><div class="tl-item__time">Tue 14:22</div></div>
+                <div class="tl-item"><div class="tl-item__dot brand"><i data-i="comment"></i></div>
+                  <div class="tl-item__text"><strong>Milo</strong> asked: does it happen with a single line item?</div><div class="tl-item__time">Tue 15:04 · you replied</div></div>
+                <div class="tl-item"><div class="tl-item__dot brand"><i data-i="branch"></i></div>
+                  <div class="tl-item__text">Fix merged, waiting on release 4.2.1</div><div class="tl-item__time">Wed 09:11</div></div>
+                <div class="tl-item"><div class="tl-item__dot"><i data-i="rocket"></i></div>
+                  <div class="tl-item__text t-dim">Ships Thursday — we will email you</div><div class="tl-item__time">Estimated</div></div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="panel">
+                <div class="eyebrow mb0">Reply without an account</div>
+                <textarea class="textarea" style="min-height:70px;margin-top:8px;font-size:12px">Yes — happens with one item too, as long as the discount is percentage-based.</textarea>
+                <div class="row" style="gap:8px;margin-top:8px"><button class="btn btn--sm btn--primary">Send</button><button class="btn btn--sm btn--ghost"><i data-i="clip"></i> Attach</button></div>
+                <p class="hint">Signed link, expires in 30 days, no password. The reply lands as a comment with a <span class="pill pill--outline t-xs">reporter</span> badge.</p>
+              </div>
+              <div class="callout callout--ok">
+                <i data-i="mail"></i>
+                <div class="t-xs"><strong>Fixed in 4.2.1</strong> — the bug you reported on 12 August shipped this morning. <span class="t-dim">Sent automatically to every reporter and every linked support ticket.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ HONEST PARITY ============ -->
+      <div class="card">
+        <div class="card__head"><h3>Capture parity by path</h3><span class="sub">· published, because the limits matter</span></div>
+        <div style="overflow-x:auto">
+        <table class="table" style="min-width:640px">
+          <thead><tr><th style="min-width:220px">Signal</th><th class="t-center">Extension</th><th class="t-center">Guest link</th><th class="t-center">SDK</th><th class="t-xs">Why</th></tr></thead>
+          <tbody>
+            <tr><td>Annotated screenshot</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-center t-ok">●</td><td class="t-xs t-dim2">—</td></tr>
+            <tr><td>Console log buffer</td><td class="t-center t-ok">●</td><td class="t-center t-dim2">○</td><td class="t-center t-ok">●</td><td class="t-xs t-dim2">Needs page context</td></tr>
+            <tr><td>Network / HAR</td><td class="t-center t-ok">●</td><td class="t-center t-dim2">○</td><td class="t-center t-ok">●</td><td class="t-xs t-dim2">Needs page context</td></tr>
+            <tr><td>Session replay</td><td class="t-center t-warn">◐ 60 s</td><td class="t-center t-warn">◐ screen rec</td><td class="t-center t-ok">● 60 s DOM</td><td class="t-xs t-dim2">Extension replay is armed-time only</td></tr>
+            <tr><td>Reconstructed repro steps</td><td class="t-center t-ok">●</td><td class="t-center t-dim2">○</td><td class="t-center t-ok">●</td><td class="t-xs t-dim2">Event stream required</td></tr>
+            <tr><td>App state / feature flags</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-ok">●</td><td class="t-xs t-dim2">Only your code knows</td></tr>
+            <tr><td>Release &amp; trace ID</td><td class="t-center t-dim2">○</td><td class="t-center t-dim2">○</td><td class="t-center t-ok">●</td><td class="t-xs t-dim2">Only your code knows</td></tr>
+            <tr><td>Identified user &amp; account</td><td class="t-center t-warn">◐ reporter</td><td class="t-center t-warn">◐ email</td><td class="t-center t-ok">● full</td><td class="t-xs t-dim2">Feeds customer impact</td></tr>
+            <tr><td>Source-mapped stack</td><td class="t-center t-warn">◐ if public</td><td class="t-center t-dim2">○</td><td class="t-center t-ok">●</td><td class="t-xs t-dim2">Upload maps to fix</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="card__foot"><span class="t-xs t-dim">Every issue records which path produced it. The completeness score is graded against that path, so an extension report is never penalised for what the browser would not give it.</span></div>
+      </div>
+
+    </div>
+
+    <!-- ============ RIGHT RAIL ============ -->
+    <div class="stack-lg">
+      <div class="card sticky-top">
+        <div class="card__head"><h3>Distribution</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Chrome Web Store</strong><span>Public listing, auto-update</span></div><span class="pill pill--open t-xs">Live</span></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Edge &amp; Firefox</strong><span>Same build, separate review</span></div><span class="pill pill--open t-xs">Live</span></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Safari 17+</strong><span>Web extension, notarised</span></div><span class="pill pill--progress t-xs">Beta</span></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Bookmarklet</strong><span>Locked-down browsers, screenshot only</span></div><span class="pill pill--outline t-xs">Fallback</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="eyebrow mb0">Managed rollout</div>
+          <pre class="code" style="margin-top:8px;font-size:10.5px"><span class="c"># Chrome policy — force-install for QA</span>
+ExtensionInstallForcelist:
+  - <span class="s">"snagcapture…;https://clients2.google
+     .com/service/update2/crx"</span>
+SnagWorkspace: <span class="s">"northwind"</span>
+SnagCaptureDefaults: <span class="s">"redact:strict"</span></pre>
+          <p class="hint">MDM push means a QA team is capturing on day one without touching a single product repo.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Privacy on sites you do not own</h3></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Domain allowlist</strong><span>Extension only arms on approved hosts</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Never passive</strong><span>Recording starts on the shortcut, never before</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Strict redaction</strong><span>Inputs masked by default, opt in to reveal</span></div><div class="switch on"></div></div>
+            <div class="switch-row"><div class="switch-row__text"><strong class="t-sm">Review before send</strong><span>Reporter sees the payload first</span></div><div class="switch on"></div></div>
+          </div>
+          <div class="callout callout--info" style="margin-top:12px"><i data-i="shield"></i><div class="t-xs">Capturing a third party's page is a data-handling decision. Snag makes the reporter confirm it, and logs the domain against the workspace's audit trail.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Where captures came from</h3><span class="sub">· 7 days</span></div>
+        <div class="card__body">
+          <div class="stack">
+            <div class="bar-row"><span class="t-xs t-dim" style="width:78px">Extension</span><div class="meter flex1"><i style="width:46%;background:var(--grad-brand)"></i></div><span class="val">192</span></div>
+            <div class="bar-row"><span class="t-xs t-dim" style="width:78px">Guest link</span><div class="meter flex1"><i style="width:38%;background:var(--warn)"></i></div><span class="val">160</span></div>
+            <div class="bar-row"><span class="t-xs t-dim" style="width:78px">SDK</span><div class="meter flex1"><i style="width:12%;background:var(--purple)"></i></div><span class="val">51</span></div>
+            <div class="bar-row"><span class="t-xs t-dim" style="width:78px">Email-in</span><div class="meter flex1"><i style="width:4%;background:var(--ink-3)"></i></div><span class="val">15</span></div>
+          </div>
+          <p class="hint">If the SDK line is the smallest one six months in, the product is still working — that is the point of this page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/shell.js"></script>
+</body>
+</html>

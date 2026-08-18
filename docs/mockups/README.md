@@ -1,7 +1,7 @@
 # Snag — UI mockups
 
 Static, dependency-free HTML mockups for **Snag**, a bug reporting and issue tracking
-application. Thirty screens covering the whole product surface.
+application. Thirty-seven screens covering the whole product surface.
 
 ## Open them
 
@@ -48,7 +48,11 @@ board.html                 Kanban with WIP limits
 cycles.html                Sprints and burndown
 roadmap.html               Quarter timeline
 releases.html              Versions, regressions, release gates
+test-runs.html             QA traceability: runs, case-to-defect links, escape analysis
+incidents.html             Incident bridge: declare from a bug, postmortem to gated issues
+
 reports.html               Analytics
+customers.html             Customer impact: ARR-weighted queue, support sync, notify-on-ship
 
 projects.html              Project portfolio
 project-new.html           Register a project, connect repositories
@@ -59,6 +63,8 @@ integrations.html          GitHub, GitLab, Slack, Sentry, Figma…
 automations.html           No-code rule builder
 api.html                   REST/GraphQL explorer, tokens, webhooks
 reporter-widget.html       Embeddable in-app bug reporter SDK
+capture-anywhere.html      Zero-install capture: extension, guest links, reporter round-trip
+agents.html                Agent control plane: MCP surface, scoped grants, approval queue
 
 workspace-settings.html    Security, billing, residency, audit log
 profile-settings.html      Profile, notifications, appearance, sessions
@@ -66,6 +72,8 @@ profile-settings.html      Profile, notifications, appearance, sessions
 design-system.html         Brand marks, colour, type, components
 mobile.html                Phone frames and responsive rules
 gap-analysis.html          Feature matrix vs GitHub / GitLab / Jira / Linear
+competitive-analysis.html  The bug-reporting category: 22 competitors, 9 notated shortfalls
+pricing.html               Plans, competitor feature-gating comparison, retention model
 
 assets/
   snag.css                 The entire design system, one file, two themes
@@ -81,21 +89,28 @@ assets/
 
 ## Brand
 
-Colours are sampled from `docs/snag1.webp`:
+The logo assets are traced directly from `docs/snag1.jpg`, the source artwork — the mark,
+the SNAG letterforms and the accents are the real shapes, not an approximation of them.
+Colours below are sampled from the same file:
 
 | Token | Hex | Use |
 |---|---|---|
-| Cyan | `#22F0E0` | Gradient start, highlights |
-| Sky | `#28A8E8` | Primary interactive |
-| Blue | `#3B7CF6` | Gradient end, links |
-| Amber | `#FFB43C` | Accent, warnings |
+| Cyan | `#62FBE6` | Gradient start, highlights |
+| Sky | `#41A8E7` | Primary interactive |
+| Blue | `#4B7EE9` | Gradient end, links |
+| Amber | `#FDC451` | Accent, warnings |
 
-Signature gradient: `linear-gradient(135deg, #22F0E0, #28A8E8 46%, #3B7CF6)`.
+Signature gradient: `linear-gradient(135deg, #62FBE6, #41A8E7 48%, #4B7EE9)`.
 
-The mark is a vector reconstruction of the source logo: an angular hexagon enclosing an
-angular "S", pierced diagonally by an arrow that cuts clean negative space through
-whatever it crosses (an SVG mask, so it works on any background), with two amber
-accents flanking the S.
+The mark is an angular hexagonal ring that reads as an "S", split by a diagonal
+double-headed arrow that passes through the centre, with two inner ticks and two amber
+accents. The ring is cyan at the upper left running to blue at the lower right; the arrow
+carries a lighter tint so it separates from the ring it cuts through.
+
+The wordmark is drawn as outlines rather than live text, so it never depends on a font
+being installed — SVGs referenced with `<img src>` cannot load webfonts. Only the lockup's
+tagline and URL remain as `<text>`, pinned to an exact width with `textLength` so they hold
+their measure whatever font resolves.
 
 ## Adding a page
 
